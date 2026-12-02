@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PEPLO — مساعد مبيعات ذكي لمتجرك الإلكتروني</title>
 <meta name="description" content="PEPLO مساعد ذكي يُركَّب على متجرك بسطر واحد: يحاور الزبون بلغته ولهجته، يرشّح من كتالوجك الحقيقي، ويتيح له تجربة المنتج على صورته قبل الشراء.">
-<meta name="theme-color" content="#203B3F">
+<meta name="theme-color" content="#477571">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="PEPLO — مساعد مبيعات ذكي لمتجرك الإلكتروني">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="{% static 'apitokens/landing/apple-touch-icon.png' %}?v={{ asset_v }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'apitokens/landing/landing.css' %}?v={{ asset_v }}">
 <script>
   /* بوابة الحركات: بدون JS أو مع prefers-reduced-motion الصفحة كاملة وثابتة */
@@ -35,7 +35,7 @@
 
 <header class="nav">
   <div class="container nav-in">
-    <a href="#top" class="brand" aria-label="PEPLO">{% include "apitokens/landing/_wordmark.html" %}</a>
+    <a href="#top" class="brand" aria-label="PEPLO"><img class="brand-head" src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260">{% include "apitokens/landing/_wordmark.html" %}</a>
     <nav class="nav-links" aria-label="التنقل">
       <a href="#how">كيف يعمل</a>
       <a href="#chat">المحادثة</a>
@@ -45,7 +45,7 @@
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm nav-login" href="{% url 'portal:login' %}">دخول</a>
-      <a class="btn btn-gold btn-sm" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
+      <a class="btn btn-wine btn-sm" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
     </div>
   </div>
 </header>
@@ -59,11 +59,11 @@
       <h1>مساعد مبيعات يحكي مع زبائنك، ويقنعهم، ويجعلهم يرون أنفسهم بالمنتج</h1>
       <p class="lead">PEPLO مساعد ذكي يُركَّب على متجرك بسطر واحد. يفهم احتياج الزبون بلغته ولهجته، ويرشّح من كتالوجك الحقيقي، ويتيح له تجربة المنتج على صورته قبل الشراء.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
+        <a class="btn btn-wine" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
         {% if demo_enabled %}<a class="btn btn-ghost" href="{% url 'demo-home' %}">جرّب المساعد الآن</a>{% endif %}
       </div>
       <p class="hero-note"><span class="dia" aria-hidden="true"></span>تركيب بسطر واحد <span class="dia" aria-hidden="true"></span>يعمل مع Shopify، WooCommerce، سلة، زد</p>
-      <img class="hero-mark" src="{% static 'apitokens/landing/peplo-mark-cream.webp' %}?v={{ asset_v }}" alt="" width="783" height="900" aria-hidden="true">
+      <img class="hero-mark" src="{% static 'apitokens/landing/peplo-logo.webp' %}?v={{ asset_v }}" alt="" width="733" height="1100" aria-hidden="true">
     </div>
     <div class="hero-visual" aria-hidden="true">
       <span class="spark spark--1"></span><span class="spark spark--2"></span><span class="spark spark--3"></span><span class="spark spark--4"></span>
@@ -109,7 +109,7 @@
 </section>
 
 <!-- ============ II · كيف يعمل ============ -->
-<section class="section section--teal" id="how">
+<section class="section section--dark section--teal" id="how">
   <div class="container">
     <p class="eyebrow"><span class="dia"></span>II</p>
     <h2>ثلاث خطوات، وتبدأ</h2>
@@ -165,7 +165,7 @@
 </section>
 
 <!-- ============ IV · تجربة اللبس ============ -->
-<section class="section section--teal" id="tryon">
+<section class="section section--dark section--teal" id="tryon">
   <div class="container">
     <p class="eyebrow"><span class="dia"></span>IV</p>
     <h2>يرى الزبون المنتج عليه قبل أن يشتري</h2>
@@ -226,7 +226,7 @@
 </section>
 
 <!-- ============ VI · الخصومات ============ -->
-<section class="section section--teal">
+<section class="section section--dark section--teal">
   <div class="container">
     <p class="eyebrow"><span class="dia"></span>VI</p>
     <h2>لا يخترع خصماً، ولا يفاوض على السعر</h2>
@@ -302,10 +302,10 @@
 <!-- ============ CTA ختامي ============ -->
 <section class="cta">
   <div class="container">
-    <img class="cta-mark" src="{% static 'apitokens/landing/peplo-mark-cream.webp' %}?v={{ asset_v }}" alt="" width="783" height="900" loading="lazy">
+    <img class="cta-mark" src="{% static 'apitokens/landing/peplo-logo.webp' %}?v={{ asset_v }}" alt="" width="733" height="1100" loading="lazy">
     <h2>جاهز ليتحدث متجرك مع زبائنه؟</h2>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
+      <a class="btn btn-wine" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
       {% if demo_enabled %}<a class="btn btn-ghost" href="{% url 'demo-home' %}">جرّب المساعد الآن</a>{% endif %}
     </div>
   </div>
@@ -315,7 +315,7 @@
 
 <footer class="footer">
   <div class="container footer-in">
-    <a href="#top" class="brand" aria-label="PEPLO">{% include "apitokens/landing/_wordmark.html" %}</a>
+    <a href="#top" class="brand" aria-label="PEPLO"><img class="brand-head" src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260">{% include "apitokens/landing/_wordmark.html" %}</a>
     <nav aria-label="روابط">
       <a href="{% url 'privacy' %}">الخصوصية</a>
       <a href="{% url 'portal:login' %}">دخول</a>

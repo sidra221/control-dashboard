@@ -45,7 +45,7 @@ class LandingPageTests(TestCase):
         from pathlib import Path
 
         base = Path(__file__).parent / "static" / "apitokens" / "landing"
-        for name in ("tryon-before.webp", "tryon-after.webp", "product-blue-shirt.webp", "peplo-mark-cream.webp",
+        for name in ("tryon-before.webp", "tryon-after.webp", "product-blue-shirt.webp", "peplo-logo.webp", "peplo-head.webp",
                      "favicon.png", "apple-touch-icon.png", "og.png", "landing.js", "landing.css"):
             self.assertTrue((base / name).is_file(), name)
 
