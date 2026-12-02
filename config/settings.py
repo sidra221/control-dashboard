@@ -225,6 +225,8 @@ QUOTA_DAILY_MIN = int(os.environ.get("QUOTA_DAILY_MIN", "5"))
 QUOTA_RESERVATION_TTL_SECONDS = int(os.environ.get("QUOTA_RESERVATION_TTL_SECONDS", "180"))
 # حد عادل للشات لكل زبون باليوم (الشات مشمول بسعر الاشتراك فما بيستهلك من الرصيد).
 CHAT_MAX_MESSAGES_PER_SHOPPER_DAY = int(os.environ.get("CHAT_MAX_MESSAGES_PER_SHOPPER_DAY", "150"))
+# سقف رسائل الشات لكل متجر باليوم (يحدّ كلفة الـLLM)؛ بعده الودجت بيرد برسالة ثابتة بلا استدعاء.
+CHAT_MAX_MESSAGES_PER_STORE_DAY = int(os.environ.get("CHAT_MAX_MESSAGES_PER_STORE_DAY", "2000"))
 # حدود الطلبات (نافذة ثابتة): اسم الحد ← (عدد الطلبات، مدة النافذة بالثواني).
 RATE_LIMITS = {
     "tryon_ip": (6, 60),
@@ -237,4 +239,6 @@ RATE_LIMITS = {
 }
 # قالب واتساب Utility (من لوحة LightOTP) لتنبيه التاجر بالرصيد: 3 متغيّرات body: اسم المتجر، النسبة، المتبقي.
 LIGHTOTP_QUOTA_ALERT_TEMPLATE_ID = os.environ.get("LIGHTOTP_QUOTA_ALERT_TEMPLATE_ID", "").strip()
+# مدة الاحتفاظ ببيانات الزبائن (المحادثات، التجارب، استهلاك الشات) بالأيام؛ الأقدم بيحذفه purge_old_data.
+DATA_RETENTION_DAYS = int(os.environ.get("DATA_RETENTION_DAYS", "365"))
 

@@ -8,7 +8,8 @@ from django.conf import settings
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET
 
-from .models import ZidConnection
+from . import portal_auth
+from .models import MerchantAccount, ZidConnection
 from .services import zid as zid_service
 
 logger = logging.getLogger(__name__)
@@ -17,7 +18,7 @@ STATE_SESSION_KEY = "zid_oauth_state"
 CONNECTION_SESSION_KEY = "zid_connection_id"
 
 
-PRIVACY_POLICY_UPDATED = "2026-11-09"
+PRIVACY_POLICY_UPDATED = "2026-11-18"
 
 
 @require_GET
@@ -52,10 +53,18 @@ def callback(request):
     except zid_service.ZidError:
         logger.exception("zid_installation_failed")
         return render(request, "apitokens/zid_app.html", {"error": "exchange"}, status=502)
-    # بعد التثبيت مباشرة منبلّش أول مزامنة بالخلفية (تاسك المزامنة).
-    from .zid_webhooks import start_initial_sync
+    # بعد التثبيت مباشرة منبلّش أول مزامنة بالخلفية (تاسك المزامنة). رجعة
+    # لـ /zid/app/ بدون جلسة بتمرق من OAuth كمان — إذا الربط كان مفعّل ومتزامن
+    # وإشعاراته مسجّلة ما منعيد المزامنة الكاملة والتسجيل كل زيارة.
+    already_set_up = (
+        getattr(connection, "was_already_active", False)
+        and connection.last_synced_at is not None
+        and connection.webhooks_registered_at is not None
+    )
+    if not already_set_up:
+        from .zid_webhooks import start_initial_sync
 
-    start_initial_sync(connection.pk)
+        start_initial_sync(connection.pk)
     request.session[CONNECTION_SESSION_KEY] = connection.pk
     return redirect("zid-app")
 
@@ -76,3 +85,23 @@ def app(request):
         "apitokens/zid_app.html",
         {"connection": connection, "product_count": connection.merchant.products.count()},
     )
+
+
+@require_GET
+def portal_entry(request):
+    """زر "افتح لوحة متجرك" بصفحة التطبيق: صاحب متجر زد (جلسة OAuth) بيوصل للوحته بدون متجر تجريبي مكرر.
+    بلا حساب ← دعوة جديدة لنفس المتجر وتحويل لصفحة التسجيل (رقم + كود واتساب، بينربط بالمتجر نفسه).
+    عنده حساب ← صفحة الدخول. GET لأن الصفحة غالباً جوّا إطار زد وبتفتح بتبويب جديد؛ الدعوة ما بترجع
+    إلا لمتصفح صاحب الجلسة نفسه."""
+    connection = (
+        ZidConnection.objects.filter(pk=request.session.get(CONNECTION_SESSION_KEY), is_active=True)
+        .select_related("merchant")
+        .first()
+    )
+    if connection is None or not connection.merchant.is_active:
+        return redirect("zid-install")
+    merchant = connection.merchant
+    if MerchantAccount.objects.filter(merchant=merchant).exists():
+        return redirect("portal:login")
+    key = portal_auth.generate_portal_key(merchant)
+    return redirect("portal:enter", key=key)

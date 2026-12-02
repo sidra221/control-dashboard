@@ -31,6 +31,7 @@ urlpatterns = [
     path("zid/install/", zid_views.install, name="zid-install"),
     path("zid/callback/", zid_views.callback, name="zid-callback"),
     path("zid/app/", zid_views.app, name="zid-app"),
+    path("zid/app/portal/", zid_views.portal_entry, name="zid-portal-entry"),
     path("privacy/", zid_views.privacy, name="privacy"),
     # الصفحة التسويقية العامة (PEPLO)
     path("welcome/", landing_views.landing, name="landing"),
