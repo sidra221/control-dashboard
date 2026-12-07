@@ -3,6 +3,7 @@
   "use strict";
   var root = document.documentElement;
   var reduce = root.classList.contains("rm");
+  if (reduce) { Array.prototype.forEach.call(document.querySelectorAll(".hero-waves animate"), function (a) { a.parentNode.removeChild(a); }); }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var supportsIO = "IntersectionObserver" in window;
