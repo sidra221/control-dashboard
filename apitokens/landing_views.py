@@ -17,11 +17,10 @@ def _asset_version():
         return 0
 
 
-@require_GET
-def landing(request):
+def _render(request, template):
     return render(
         request,
-        "apitokens/landing/landing.html",
+        template,
         {
             "whatsapp_url": f"https://wa.me/{settings.SUPPORT_WHATSAPP}" if settings.SUPPORT_WHATSAPP else "",
             # /demo/ بيرجع 404 إذا DEMO_STORE_KEY فاضي، فما منعرض زر الديمو بهالحالة
@@ -32,3 +31,14 @@ def landing(request):
             "page_url": request.build_absolute_uri(request.path),
         },
     )
+
+
+@require_GET
+def landing(request):
+    return _render(request, "apitokens/landing/landing.html")
+
+
+@require_GET
+def landing_v2(request):
+    """النسخة الجديدة من الصفحة (هوية خمرية فاتحة) على رابط منفصل للمقارنة مع /welcome/."""
+    return _render(request, "apitokens/landing/landing_v2.html")

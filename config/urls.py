@@ -35,6 +35,7 @@ urlpatterns = [
     path("privacy/", zid_views.privacy, name="privacy"),
     # الصفحة التسويقية العامة (PEPLO)
     path("welcome/", landing_views.landing, name="landing"),
+    path("welcome/v2/", landing_views.landing_v2, name="landing-v2"),
     path("webhooks/zid/app/", zid_webhooks.app_webhook, name="zid-app-webhook"),
     path("webhooks/zid/store/<str:store_id>/<str:event>/", zid_webhooks.store_webhook, name="zid-store-webhook"),
     # متجر الديمو (متجر وهمي لعرض الويدجت) — 404 إذا DEMO_STORE_KEY فاضي
