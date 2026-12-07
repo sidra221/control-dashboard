@@ -71,24 +71,14 @@
       <p class="hero-note"><span class="dia" aria-hidden="true"></span>تركيب بسطر واحد <span class="dia" aria-hidden="true"></span>يعمل مع Shopify، WooCommerce، سلة، زد</p>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <div class="device">
-        <div class="device-screen">
-          <div class="dev-status"><span>9:41</span><span class="dev-sys"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1-1.1A10.6 10.6 0 0 0 8 .7C5.2.7 2.6 1.8.9 3.5l1 1.1a8.6 8.6 0 0 1 6.1-2.4zm0 3.4c1.4 0 2.7.5 3.7 1.4l1-1.1A7.4 7.4 0 0 0 8 4.1a7.400 7.400 0 0 0-4.700 1.800l1 1.100A5.800 5.800 0 0 1 8 5.600zm0 3.300c.6 0 1.100.2 1.500.6L8 11.100 6.500 9.500c.4-.4.900-.6 1.500-.6z"/></svg><svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="22" height="11" rx="3.200" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div>
-          <div class="dev-head">
-            <span class="dev-av"><img src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260"></span>
-            <span class="dev-title"><b>مساعد المتجر</b><i><span class="dev-dot"></span>متّصل الآن</i></span>
-          </div>
-          <div class="dev-body">
-            <div class="msg msg--user">أبغى قميص صيفي خفيف وميزانيتي ما تتعدى 100 ريال</div>
-            <div class="msg msg--bot">أكيد! هذا قميص هاواي أزرق بأكمام قصيرة بـ 79 ريال، خفيف ومناسب للصيف. تحب تشوفه عليك قبل ما تقرر؟</div>
-            <div class="pcard">
-              <span class="pcard-img"><img src="{% static 'apitokens/landing/product-blue-shirt.webp' %}?v={{ asset_v }}" alt="" width="324" height="420"></span>
-              <span class="pcard-info"><b>قميص هاواي أزرق بأكمام قصيرة</b><i>79 ر.س</i></span>
-              <span class="pcard-btn">جرّبه عليك</span>
-            </div>
-          </div>
-          <div class="dev-input"><span>اكتب رسالتك…</span><i></i></div>
+      <div class="arch-stage">
+        <span class="arch-ring"></span>
+        <div class="arch flt">
+          <img src="{% static 'apitokens/landing/peplo-logo.webp' %}?v={{ asset_v }}" alt="" width="733" height="1100">
         </div>
+        <div class="ab ab--user ab-1">أبغى قميص صيفي خفيف وميزانيتي 100 ريال</div>
+        <div class="ab ab--bot ab-2">ارفع صورتك وشوفه عليك</div>
+        <div class="ab ab--ok ab-3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>جرّبته عليك</div>
       </div>
     </div>
   </div>
@@ -165,15 +155,10 @@
 <section class="section chat-sec" id="chat">
   <div class="container">
     <h2 class="chat-h">محادثة <span class="hl">تبيع</span>، لا بوت أسئلة شائعة</h2>
-    <div class="devices-wrap">
-      <div class="callouts callouts--r">
-        <div class="callout callout--r rv"><span class="co-bubble">يفهم الاحتياج والمناسبة والميزانية.</span><svg class="co-arrow co-arrow--r-t" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M54 6 C30 6 22 30 8 36" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M8 36 l10 -1 M8 36 l4 -9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="callout callout--r rv"><span class="co-bubble">يقترح بديلاً أنسب قبل أن يعرض أي خصم.</span><svg class="co-arrow co-arrow--r-b" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M54 6 C30 6 22 30 8 36" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M8 36 l10 -1 M8 36 l4 -9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="devices">
-      <div class="device-col rv">
-        <span class="dialect-tag">لهجة خليجية</span>
-        <div class="device" aria-hidden="true">
+    <div class="stage">
+      <div class="stage-mid">
+        <span class="stage-disc" aria-hidden="true"></span>
+        <div class="device device--tilt" aria-hidden="true">
           <div class="device-screen">
             {% include "apitokens/landing/_device_status.html" %}
             <div class="dev-head">
@@ -189,31 +174,14 @@
           </div>
         </div>
       </div>
-      <div class="device-col rv">
-        <span class="dialect-tag">لهجة شامية</span>
-        <div class="device" aria-hidden="true">
-          <div class="device-screen">
-            {% include "apitokens/landing/_device_status.html" %}
-            <div class="dev-head">
-              <span class="dev-av"><img src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260"></span>
-              <span class="dev-title"><b>مساعد المتجر</b><i><span class="dev-dot"></span>متّصل الآن</i></span>
-            </div>
-            <div class="dev-body">
-              <div class="msg msg--user">غالي كتير، في شي أرخص بنفس الستايل؟</div>
-              <div class="msg msg--bot">أكيد، هاد طقم كورسيه مع تنورة سودا بـ 299 ريال، ستايل قريب كتير وأرخص. بدك تجرّبه على صورتك؟</div>
-              <div class="pcard pcard--text"><span class="pcard-info"><b>طقم كورسيه مع تنورة سوداء</b><i>299 ر.س</i></span><span class="pcard-btn">جرّبه عليك</span></div>
-            </div>
-            <div class="dev-input"><span>اكتب رسالتك…</span><i></i></div>
-          </div>
-        </div>
+      <div class="stage-right">
+        <svg class="arc-svg" viewBox="0 0 460 640" width="460" height="640" aria-hidden="true"><path d="M71 73 A280 280 0 0 1 71 567" fill="none" stroke="rgba(79,19,43,.09)" stroke-width="28" stroke-linecap="round"/><path d="M71 73 A280 280 0 0 1 71 567" fill="none" stroke="rgba(79,19,43,.35)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
+        <div class="arc-node rv" style="left:86px;top:72px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></span><span class="arc-lbl" dir="rtl">يفهم الاحتياج والمناسبة والميزانية.</span></div>
+        <div class="arc-node rv" style="left:174px;top:204px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/><path d="M18 7v3M6 17v-3"/></svg></span><span class="arc-lbl" dir="rtl">يقترح بديلاً أنسب قبل أن يعرض أي خصم.</span></div>
+        <div class="arc-node rv" style="left:174px;top:368px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="arc-lbl" dir="rtl">يجيب عن سياسات متجرك (شحن، إرجاع) من المعلومات التي تضعها أنت.</span></div>
+        <div class="arc-node rv" style="left:86px;top:500px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="arc-lbl" dir="rtl">يتحدث بلغة الزبون ولهجته.</span></div>
       </div>
     </div>
-      <div class="callouts callouts--l">
-        <div class="callout callout--l rv"><svg class="co-arrow co-arrow--l-t" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M54 6 C30 6 22 30 8 36" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M8 36 l10 -1 M8 36 l4 -9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="co-bubble">يجيب عن سياسات متجرك (شحن، إرجاع) من المعلومات التي تضعها أنت.</span></div>
-        <div class="callout callout--l rv"><svg class="co-arrow co-arrow--l-b" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M54 6 C30 6 22 30 8 36" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M8 36 l10 -1 M8 36 l4 -9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="co-bubble">يتحدث بلغة الزبون ولهجته.</span></div>
-      </div>
-    </div>
-    <p class="caption chat-cap">أمثلة توضيحية لأسلوب الحوار.</p>
   </div>
 </section>
 
@@ -241,11 +209,6 @@
           <span class="ba-tag ba-tag--before">قبل</span>
           <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين صورة الزبون قبل التجربة وبعدها">
         </div>
-        <div class="ba-product">
-          <img src="{% static 'apitokens/landing/product-blue-shirt.webp' %}?v={{ asset_v }}" alt="" width="324" height="420" loading="lazy">
-          <span><b>قميص هاواي أزرق بأكمام قصيرة</b><i>79 ر.س</i></span>
-        </div>
-        <p class="caption">نتيجة حقيقية من PEPLO على موديل افتراضي (صورة مولَّدة بالذكاء الاصطناعي).</p>
       </div>
     </div>
   </div>
@@ -257,14 +220,6 @@
     <p class="eyebrow">لأصحاب المتاجر</p>
     <h2 class="why-h">الناس لا تشتري قماشاً. <span class="hl">تشتري صورتها فيه.</span></h2>
     <div class="why-split">
-      <div class="why-pains">
-        <h3 class="rv">متجرك مفتوح، لكن لا أحد يجيب <span class="hl">لحظة التردّد</span></h3>
-        <ul class="pain-list">
-          <li class="pain rv"><span class="pain-x"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>زائر يتصفّح ويغادر</b><p>كثيرون يغادرون دون سؤال، لأن لا أحد يجيبهم في اللحظة التي يترددون فيها.</p></div></li>
-          <li class="pain rv"><span class="pain-x"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>أسئلة تتكرّر</b><p>المقاس، التوفّر، الشحن، الإرجاع. وفريقك يجيب عن الأسئلة نفسها كل يوم.</p></div></li>
-          <li class="pain rv"><span class="pain-x"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>متجر لا ينام</b><p>الزبون يسأل بعد منتصف الليل، وإن لم يجد من يردّ، يجد متجراً آخر.</p></div></li>
-        </ul>
-      </div>
       <ul class="why-grid">
       <li class="why-card rv"><span class="why-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>مبيعات أكثر</h3><p>التردد من أكبر ما يوقف الشراء أونلاين. حين يرى العميل القطعة عليه، تتحول «ربما» إلى «بدّي أشتريه».</p></li>
       <li class="why-card rv"><span class="why-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><h3>عميل يحب ما اشتراه</h3><p>لحظة يرى نفسه أنيقاً في القطعة هي لحظة الحب. PEPLO يمنحه هذه اللحظة قبل أن يدفع، لا بعد أن يستلم.</p></li>
@@ -275,79 +230,79 @@
   </div>
 </section>
 
-<!-- ============ V · الكتالوج والمنصات ============ -->
-<section class="section platforms" id="platforms">
+<!-- ============ V · التكامل ============ -->
+<section class="section integ" id="platforms">
   <div class="container">
+    <p class="eyebrow">التكامل</p>
     <h2 class="plat-h">قطعة واحدة تناسب <span class="hl">كل المنصات</span></h2>
     <p class="plat-lead">أيًّا كانت منصة متجرك، يركّب PEPLO عليها بنفس التجربة لعملائك.</p>
-    <ul class="plat-grid" aria-label="المنصات المدعومة">
-      <li class="plat-card rv"><b>Shopify</b><span>مزامنة المنتجات تلقائياً</span></li>
-      <li class="plat-card rv"><b>WooCommerce</b><span>مزامنة المنتجات تلقائياً</span></li>
-      <li class="plat-card rv"><b>سلة</b><span>مزامنة المنتجات تلقائياً</span></li>
-      <li class="plat-card rv"><b>زد</b><span>مزامنة المنتجات تلقائياً</span></li>
-    </ul>
-    <p class="plat-csv">أو ارفع منتجاتك بملف <b>CSV</b> إن لم تكن منصتك بالقائمة.</p>
 
-    <div class="flow2 rv" role="group" aria-label="كيف يتصل PEPLO بمتجرك وزبونك">
-      <div class="fnode">
-        <span class="fic fic--teal"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg></span>
-        <b>متجرك</b><small>المنتجات والأسعار</small>
+    <div class="loop rv" role="group" aria-label="دورة المتجر والمساعد والزبون">
+      <svg class="lp-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="round">
+        <defs><linearGradient id="lpg" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#477571"/><stop offset=".5" stop-color="#4F132B"/><stop offset="1" stop-color="#B4506C"/></linearGradient></defs>
+        <path d="M940 160 A122 122 0 0 0 818 38 L182 38 A122 122 0 0 0 60 160 A122 122 0 0 0 182 282 L818 282 A122 122 0 0 0 940 160Z" stroke="url(#lpg)" stroke-width="12" opacity=".08" vector-effect="non-scaling-stroke"/>
+        <path class="lp-flow" d="M940 160 A122 122 0 0 0 818 38 L182 38 A122 122 0 0 0 60 160 A122 122 0 0 0 182 282 L818 282 A122 122 0 0 0 940 160Z" stroke="#4F132B" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="3 11" vector-effect="non-scaling-stroke"/>
+        <g stroke="#4F132B" stroke-width="2.6" vector-effect="non-scaling-stroke"><path d="M574 38l12 -7M574 38l12 7" vector-effect="non-scaling-stroke"/><path d="M425 38l12 -7M425 38l12 7" vector-effect="non-scaling-stroke"/><path d="M720 282l-12 -7M720 282l-12 7" vector-effect="non-scaling-stroke"/></g>
+      </svg>
+      <div class="lp-node lp-node--store">
+        <span class="fic fic--teal"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg></span>
+        <b>متجرك</b>
       </div>
-      <div class="fcon fcon--in" aria-hidden="true"><span class="fbadge">١</span><span class="fbadge">٢</span></div>
-      <div class="fnode fnode--hub">
+      <div class="lp-label lp-label--1"><span class="lp-n">١</span><div><b>تحديث تلقائي</b><span>أي تغيير في المنتج أو السعر ينعكس على المساعد بدون عمل يدوي.</span></div></div>
+      <div class="lp-node lp-node--hub">
         <span class="fic fic--hub"><img src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260" loading="lazy"></span>
-        <b>PEPLO</b><small>المساعد</small>
+        <b>PEPLO</b>
       </div>
-      <div class="fcon fcon--out" aria-hidden="true"><span class="fbadge">٣</span></div>
-      <div class="fnode">
-        <span class="fic fic--wine"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+      <div class="lp-label lp-label--2"><span class="lp-n">٢</span><div><b>تفاصيل المنتج كاملة</b><span>الخيارات (ألوان، مقاسات) والسعر قبل التخفيض.</span></div></div>
+      <div class="lp-node lp-node--cust">
+        <span class="fic fic--wine"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
         <b>زبونك</b><small>على موبايله</small>
       </div>
+      <div class="lp-label lp-label--3"><span class="lp-n">٣</span><div><b>مبيعات مرتبطة بالمحادثة</b><span>تربط الطلب بالمحادثة التي جاءت منها، لتعرف أثر المساعد.</span></div></div>
     </div>
-    <ol class="flegend">
-      <li class="rv"><span class="fbadge">١</span><div><b>تحديث تلقائي</b><span>أي تغيير في المنتج أو السعر ينعكس على المساعد بدون عمل يدوي.</span></div></li>
-      <li class="rv"><span class="fbadge">٢</span><div><b>تفاصيل المنتج كاملة</b><span>يعرض الخيارات المتاحة (ألوان، مقاسات) والسعر قبل التخفيض.</span></div></li>
-      <li class="rv"><span class="fbadge">٣</span><div><b>مبيعات مرتبطة بالمحادثة</b><span>تربط الطلبات الفعلية بالمحادثة التي جاءت منها، لتعرف أثر المساعد.</span></div></li>
-    </ol>
-
-    <h3 class="plat-sub rv">وتركيبه عندك <span class="hl">بثلاث خطوات</span></h3>
-    <ol class="stepper">
-      <li class="stp rv"><span class="stp-n how-n--1">١</span><h3>اربط كتالوجك</h3><p>Shopify أو WooCommerce أو سلة أو زد، أو ارفع ملف CSV. المنتجات والأسعار تتزامن تلقائياً.</p></li>
-      <li class="stp rv"><span class="stp-n how-n--2">٢</span><h3>أضف سطراً واحداً</h3><p>ضع سطر الـ <code>script</code> في موقعك. تنسخه من لوحتك بضغطة.</p></li>
-      <li class="stp rv"><span class="stp-n how-n--3">٣</span><h3>يبدأ البيع</h3><p>يظهر المساعد لزوارك ويبدأ الحوار، وأنت تتابع النتائج من لوحتك.</p></li>
-    </ol>
-    <div class="snippet" dir="ltr"><code>&lt;script src="{{ widget_src }}" data-store-key="YOUR-STORE-KEY"&gt;&lt;/script&gt;</code></div>
-
-    <aside class="privacy-card rv">
-      <span class="privacy-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <div>
-        <h3>صورة عميلك أمانة</h3>
-        <p>نستخدم الصورة لغرض واحد: أن يرى العميل المنتج عليه. لا نخزّنها على خوادمنا، ولا نبيعها ولا نستخدمها للإعلانات أو لتدريب نماذجنا. تُعالَج عند مزوّد خارجي يحتفظ بالنتائج 14 يوماً ثم تُحذف تلقائياً. التفاصيل في <a href="{% url 'privacy' %}">سياسة الخصوصية</a>.</p>
-      </div>
-    </aside>
   </div>
 </section>
 
-<!-- ============ VI · الخصومات ============ -->
-<section class="section section--cream disc">
+<!-- ============ V-b · التركيب ============ -->
+<section class="section inst" id="install">
   <div class="container">
-    <h2 class="disc-h">لا يخترع خصماً، <span class="hl">ولا يفاوض على السعر</span></h2>
-    <div class="dd-grid">
-      <div class="dd-col dd-col--yes rv">
-        <span class="dd-tag">يفعل</span>
-        <ul>
-          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>يعرض أكوادك أنت فقط، من لوحة التحكم، وفي الوقت المناسب.</span></li>
-          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>إذا لم ينطبق خصم، يواصل البيع بإظهار القيمة أو باقتراح بديل أنسب.</span></li>
-          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>أنت من تنشئ الأكواد وتفعّلها، فهامش ربحك تحت سيطرتك.</span></li>
-        </ul>
+    <p class="eyebrow">التركيب</p>
+    <h2 class="inst-h">وتركيبه عندك <span class="hl">بثلاث خطوات</span></h2>
+    <p class="inst-lead">من دون مطوّر ومن دون تغيير في تصميم متجرك.</p>
+
+    <div class="inst-grid">
+      <ol class="tl">
+        <li class="tl-item rv"><span class="tl-n">١</span><div><h3>اربط كتالوجك</h3><p>Shopify أو WooCommerce أو سلة أو زد، أو ارفع ملف CSV. المنتجات والأسعار تتزامن تلقائياً.</p></div></li>
+        <li class="tl-item rv"><span class="tl-n">٢</span><div><h3>أضف سطراً واحداً</h3><p>ضع سطر الـ <code>script</code> في موقعك. تنسخه من لوحتك بضغطة.</p></div></li>
+        <li class="tl-item rv"><span class="tl-n">٣</span><div><h3>يبدأ البيع</h3><p>يظهر المساعد لزوارك ويبدأ الحوار، وأنت تتابع النتائج من لوحتك.</p></div></li>
+      </ol>
+
+      <div class="code rv" dir="ltr">
+        <div class="code-bar"><i></i><i></i><i></i><span>index.html</span><button type="button" class="code-copy" data-copy="&lt;script src=&quot;{{ widget_src }}&quot; data-store-key=&quot;YOUR-STORE-KEY&quot;&gt;&lt;/script&gt;">Copy</button></div>
+        <pre><code><span class="c-d">&lt;</span><span class="c-t">script</span>
+  <span class="c-a">src</span><span class="c-d">=</span><span class="c-s">"{{ widget_src }}"</span>
+  <span class="c-a">data-store-key</span><span class="c-d">=</span><span class="c-s">"YOUR-STORE-KEY"</span><span class="c-d">&gt;&lt;/</span><span class="c-t">script</span><span class="c-d">&gt;</span></code></pre>
+        <div class="code-live" dir="rtl"><span class="live-dot"></span>المساعد يظهر في موقعك فور إضافة السطر</div>
       </div>
-      <div class="dd-col dd-col--no rv">
-        <span class="dd-tag">لا يفعل</span>
-        <ul>
-          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>لا يخترع خصماً من عنده.</span></li>
-          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>لا يفاوض على السعر، مهما أصرّ الزبون.</span></li>
-        </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ صورة عميلك أمانة (عرض كامل) ============ -->
+<section class="section privacy-sec" id="privacy">
+  <div class="container">
+    <div class="pv-grid">
+      <div class="pv-main rv">
+        <span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h2 class="pv-h">صورة عميلك <span class="hl">أمانة</span></h2>
+        <p class="pv-lead">نستخدم الصورة لغرض واحد: أن يرى العميل المنتج عليه.</p>
+        <a class="pv-link" href="{% url 'privacy' %}">اقرأ سياسة الخصوصية</a>
       </div>
+      <ul class="pv-list">
+        <li class="rv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>لا نخزّنها على خوادمنا.</span></li>
+        <li class="rv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>لا نبيعها ولا نستخدمها للإعلانات أو لتدريب نماذجنا.</span></li>
+        <li class="rv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تُعالَج عند مزوّد خارجي يحتفظ بالنتائج 14 يوماً ثم تُحذف تلقائياً.</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -389,11 +344,17 @@
 <section class="cta">
   <div class="container">
     <div class="cta-card rv">
-      <span class="cta-av" aria-hidden="true"><img src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260" loading="lazy"></span>
-      <h2>جاهز ليتحدث متجرك <span class="hl">مع زبائنه؟</span></h2>
+      <svg class="cta-waves" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
+        <path d="M0 220 C220 150 380 290 560 210 S860 130 1000 200" stroke="#477571" stroke-opacity=".32" stroke-width="1.6" vector-effect="non-scaling-stroke"><animate attributeName="d" dur="11s" repeatCount="indefinite" values="M0 220 C220 150 380 290 560 210 S860 130 1000 200;M0 190 C220 270 380 160 560 230 S860 270 1000 170;M0 220 C220 150 380 290 560 210 S860 130 1000 200"/></path>
+        <path d="M0 255 C240 190 400 300 590 240 S880 180 1000 235" stroke="#4F132B" stroke-opacity=".2" stroke-width="1.2" vector-effect="non-scaling-stroke"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M0 255 C240 190 400 300 590 240 S880 180 1000 235;M0 230 C240 300 400 200 590 260 S880 290 1000 215;M0 255 C240 190 400 300 590 240 S880 180 1000 235"/></path>
+        <path d="M0 150 C260 110 420 200 620 150 S880 100 1000 140" stroke="#477571" stroke-opacity=".2" stroke-width="1.1" vector-effect="non-scaling-stroke"><animate attributeName="d" dur="17s" repeatCount="indefinite" values="M0 150 C260 110 420 200 620 150 S880 100 1000 140;M0 130 C260 200 420 110 620 170 S880 190 1000 120;M0 150 C260 110 420 200 620 150 S880 100 1000 140"/></path>
+      </svg>
+      <div class="cta-brand"><span class="brand-badge"><img class="brand-head" src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260" loading="lazy"></span>{% include "apitokens/landing/_wordmark.html" %}</div>
+      <h2>ألبِس متجرك البيبلوس. <span class="hl">جرّبه مجانًا.</span></h2>
+      <p class="cta-sub">تجربة مجانية بكل المزايا.</p>
       <div class="hero-actions">
-        <a class="btn btn-wine" href="{% url 'portal:register' %}">ابدأ تجربتك</a>
-        {% if demo_enabled %}<a class="btn btn-ghost" href="{% url 'demo-home' %}">جرّب المساعد الآن</a>{% endif %}
+        <a class="btn btn-wine" href="{% url 'portal:register' %}">ابدأ التجربة المجانية</a>
+        {% if whatsapp_url %}<a class="btn btn-ghost" href="{{ whatsapp_url }}" rel="noopener">احجز عرضًا مباشرًا</a>{% elif demo_enabled %}<a class="btn btn-ghost" href="{% url 'demo-home' %}">جرّب المساعد الآن</a>{% endif %}
       </div>
     </div>
   </div>

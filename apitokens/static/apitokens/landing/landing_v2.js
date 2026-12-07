@@ -3,7 +3,7 @@
   "use strict";
   var root = document.documentElement;
   var reduce = root.classList.contains("rm");
-  if (reduce) { Array.prototype.forEach.call(document.querySelectorAll(".hero-waves animate"), function (a) { a.parentNode.removeChild(a); }); }
+  if (reduce) { Array.prototype.forEach.call(document.querySelectorAll(".hero-waves animate, .cta-waves animate"), function (a) { a.parentNode.removeChild(a); }); }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var supportsIO = "IntersectionObserver" in window;
@@ -17,6 +17,19 @@
     }, opts || { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
   }
+
+  /* ---------- قسم المحادثة: تصغير تلقائي على الشاشات المتوسطة حتى ما ينقص أو يطلع برا الصفحة ---------- */
+  var stage = $(".stage");
+  function fitStage() {
+    if (!stage) return;
+    var wrap = stage.parentElement;
+    var cs = getComputedStyle(wrap);
+    var avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var scale = window.innerWidth > 1100 ? Math.min(1, avail / 840) : 1;
+    stage.style.zoom = scale < 0.999 ? scale.toFixed(3) : "";
+  }
+  fitStage();
+  window.addEventListener("resize", fitStage);
 
   /* ---------- شريط التقدّم + حالة الـ nav ---------- */
   var nav = $(".nav");
@@ -143,4 +156,16 @@
     });
     visual.addEventListener("mouseleave", function () { floatChat.style.transform = ""; });
   }
+})();
+
+/* نسخ سطر التركيب */
+(function () {
+  var btn = document.querySelector(".code-copy");
+  if (!btn || !navigator.clipboard) { if (btn) btn.hidden = true; return; }
+  btn.addEventListener("click", function () {
+    navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+    });
+  });
 })();
