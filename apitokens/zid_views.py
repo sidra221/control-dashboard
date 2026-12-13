@@ -6,6 +6,7 @@ import secrets
 
 from django.conf import settings
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_GET
 
 from . import portal_auth
@@ -19,6 +20,7 @@ CONNECTION_SESSION_KEY = "zid_connection_id"
 
 
 PRIVACY_POLICY_UPDATED = "2026-11-18"
+TERMS_UPDATED = "2026-12-09"
 
 
 @require_GET
@@ -28,6 +30,24 @@ def privacy(request):
         request,
         "apitokens/privacy.html",
         {"updated": PRIVACY_POLICY_UPDATED, "contact_email": settings.SUPPORT_EMAIL},
+    )
+
+
+@require_GET
+def terms(request):
+    """الشروط والأحكام — مسودة للمراجعة قبل التقديم لسلة/زد. اسم الشركة والقانون الحاكم
+    بيظهروا بس لما ينضبطوا بالإعدادات (ما منخترع معلومات قانونية)."""
+    return render(
+        request,
+        "apitokens/terms.html",
+        {
+            "updated": TERMS_UPDATED,
+            "contact_email": settings.SUPPORT_EMAIL,
+            "product_name": settings.PRODUCT_NAME,
+            "company_name": settings.TERMS_COMPANY_NAME,
+            "governing_law": settings.TERMS_GOVERNING_LAW,
+            "privacy_url": reverse("privacy"),
+        },
     )
 
 

@@ -16,7 +16,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.utils import timezone
 
-from apitokens.models import ApiToken, LlmUsage, QuotaReservation, TryOnEvent
+from apitokens.models import ApiToken, Conversation, LlmUsage, QuotaReservation, TryOnEvent
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +28,8 @@ REASON_QUOTA_EXCEEDED = "quota_exceeded"
 REASON_STORE_DAILY_LIMIT = "store_daily_limit"
 REASON_SHOPPER_LIMIT = "shopper_limit_reached"
 REASON_TOKEN_DISABLED = "token_disabled"
+REASON_CHAT_QUOTA_EXCEEDED = "chat_quota_exceeded"
+REASON_CHAT_SESSION_REQUIRED = "session_id_required"
 REASON_INVALID_TOKEN = "invalid_token"
 
 
@@ -81,6 +83,49 @@ def quota_status(merchant, now=None):
         "exhausted": remaining <= 0,
         "daily_exhausted": daily_remaining is not None and daily_remaining <= 0,
     }
+
+
+# ---------- رصيد المحادثات الشهري ----------
+# المحادثة = جلسة ودجت (Conversation بـ session_id). بتنحسب لما تنبدي (أول رد ناجح)، ورسائلها
+# التانية ببلاش — بس بسقف CHAT_MAX_MESSAGES_PER_CONVERSATION حتى ما تصير جلسة وحدة بلا نهاية.
+# النافذة نفس فترة رصيد الصور، بس محسوبة بالتدحرج من period_start (بدون كتابة): period_start
+# ما بيتجدّد إلا عند أول تجربة صورة، فمتجر ما بيجرّب صور ما لازم يضل عالق بنافذة قديمة.
+
+def chat_window_start(merchant, now=None):
+    now = now or timezone.now()
+    span = timedelta(days=merchant.period_days)
+    elapsed = now - merchant.period_start
+    if elapsed < span:
+        return merchant.period_start
+    return merchant.period_start + span * (elapsed // span)
+
+
+def chat_status(merchant, now=None):
+    now = now or timezone.now()
+    start = chat_window_start(merchant, now)
+    used = Conversation.objects.filter(merchant=merchant, started_at__gte=start).count()
+    quota = merchant.chat_quota
+    return {
+        "quota": quota,
+        "used": used,
+        "remaining": None if not quota else max(quota - used, 0),
+        "unlimited": not quota,
+        "window_start": start,
+        "resets_at": start + timedelta(days=merchant.period_days),
+    }
+
+
+def chat_gate(merchant, session_id, now=None):
+    """None = مسموح، وإلا سبب الرفض. المتجر بلا chat_quota (0) ما عليه شي."""
+    if not merchant.chat_quota:
+        return None
+    if not session_id:
+        return REASON_CHAT_SESSION_REQUIRED
+    if Conversation.objects.filter(merchant=merchant, session_id=session_id).exists():
+        return None  # محادثة قائمة: بتكمّل
+    if chat_status(merchant, now)["used"] >= merchant.chat_quota:
+        return REASON_CHAT_QUOTA_EXCEEDED
+    return None
 
 
 # ---------- حدود الزبون والـIP ----------

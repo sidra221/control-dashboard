@@ -9,6 +9,7 @@ class ApiTokenAdmin(admin.ModelAdmin):
         "label",
         "token",
         "image_quota",
+        "chat_quota",
         "period",
         "images_used",
         "is_active",

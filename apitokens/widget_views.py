@@ -124,6 +124,17 @@ STORE_DAILY_CAP_REPLY = {
     "en": "Sorry, our assistant can't reply right now 🙏 Feel free to browse the products and check back a bit later.",
 }
 
+# رصيد المحادثات الشهري خلص / الجلسة وصلت سقف رسائلها: رد ثابت بدون استدعاء LLM.
+CHAT_QUOTA_REPLY = {
+    "ar": "المعذرة، المساعد وصل للحد الشهري للمحادثات 🙏 تقدر تتصفح المنتجات أو تتواصل مع المتجر مباشرة.",
+    "en": "Sorry, our assistant has reached its monthly chat limit 🙏 Feel free to browse the products or contact the store directly.",
+}
+CONVERSATION_CAP_REPLY = {
+    "ar": "وصلنا للحد الأقصى لرسائل هالمحادثة 🙏 تقدر تبدأ محادثة جديدة أو تتواصل مع المتجر مباشرة.",
+    "en": "We've reached the message limit for this conversation 🙏 You can start a new one or contact the store directly.",
+}
+CONVERSATION_CAP_WINDOW_SECONDS = 7 * 24 * 3600
+
 ARABIC_CHAR_PATTERN = re.compile(r"[؀-ۿ]")
 # عربي مكتوب بحروف لاتينية: أرقام بدل حروف (3=ع، 7=ح، 2=ء...) جوا الكلمة، أو كلمات شائعة.
 ARABIZI_DIGIT_PATTERN = re.compile(r"[a-z][2356789]|[2356789][a-z]", re.IGNORECASE)
@@ -1108,6 +1119,41 @@ def _llm_chat(merchant, *args, **kwargs):
     return result
 
 
+def _fixed_reply_response(clean_messages, replies):
+    return _cors_response(
+        {
+            "ok": True,
+            "reply": replies[_customer_lang(clean_messages)],
+            "recommendation": None,
+            "recommendations": [],
+            "discount_offer": None,
+            "size_advice": None,
+        }
+    )
+
+
+def _chat_quota_gate(merchant, session_id, clean_messages):
+    """رصيد المحادثات الشهري + سقف رسائل الجلسة (للمتاجر اللي إلها chat_quota). None = كمّل."""
+    reason = quota.chat_gate(merchant, session_id)
+    if reason == quota.REASON_CHAT_SESSION_REQUIRED:
+        return _cors_response({"ok": False, "error": reason}, status=400)
+    if reason == quota.REASON_CHAT_QUOTA_EXCEEDED:
+        # تنبيه الستاف مرة وحدة بالنافذة لكل متجر.
+        window = quota.chat_window_start(merchant).date().isoformat()
+        first, _ = ratelimit.hit_key(f"chatquotalog:{merchant.pk}:{window}", 1, 31 * CHAT_DAY_SECONDS)
+        if first:
+            logger.error("chat_monthly_quota_reached merchant=%s quota=%s", merchant.pk, merchant.chat_quota)
+        return _fixed_reply_response(clean_messages, CHAT_QUOTA_REPLY)
+    if merchant.chat_quota:
+        allowed, _ = ratelimit.hit_key(
+            f"chatconv:{merchant.pk}:{session_id}",
+            settings.CHAT_MAX_MESSAGES_PER_CONVERSATION, CONVERSATION_CAP_WINDOW_SECONDS,
+        )
+        if not allowed:
+            return _fixed_reply_response(clean_messages, CONVERSATION_CAP_REPLY)
+    return None
+
+
 def _store_daily_cap_response(merchant, clean_messages):
     # تنبيه الستاف مرة وحدة باليوم لكل متجر: حد بعدّاد 1 على نفس RateBucket (ذرّي بين الـworkers).
     first, _ = ratelimit.hit_key(f"{CHAT_STORE_CAP_LOGGED_KEY}:{merchant.pk}", 1, CHAT_DAY_SECONDS)
@@ -1209,6 +1255,9 @@ def chat(request):
     )
     if not allowed:
         return _store_daily_cap_response(merchant, clean_messages)
+    gated = _chat_quota_gate(merchant, session_id, clean_messages)
+    if gated:
+        return gated
     raw_shown = body.get("shown_skus") if isinstance(body.get("shown_skus"), list) else []
     shown_skus = [str(s)[:64] for s in raw_shown if isinstance(s, (str, int))][:MAX_SHOWN_SKUS]
 

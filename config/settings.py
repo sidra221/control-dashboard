@@ -177,24 +177,35 @@ SALLA_CLIENT_ID = os.environ.get("SALLA_CLIENT_ID", "").strip()
 SALLA_CLIENT_SECRET = os.environ.get("SALLA_CLIENT_SECRET", "").strip()
 SALLA_WEBHOOK_SECRET = os.environ.get("SALLA_WEBHOOK_SECRET", "").strip()
 # رصيد صور التجربة لحساب التاجر اللي بينعمل لحاله عند التركيب — لحد ما تتحدد الباقات.
-SALLA_DEFAULT_IMAGE_QUOTA = int(os.environ.get("SALLA_DEFAULT_IMAGE_QUOTA", "20"))
+SALLA_DEFAULT_IMAGE_QUOTA = int(os.environ.get("SALLA_DEFAULT_IMAGE_QUOTA", "10"))
+# رصيد المحادثات الشهري (باقة Free = 100). 0 = بلا سقف.
+SALLA_DEFAULT_CHAT_QUOTA = int(os.environ.get("SALLA_DEFAULT_CHAT_QUOTA", "100"))
 
 # تطبيق زد (من بوابة الشركاء partner.zid.sa ← General settings ← API keys).
 # التاجر بيضغط "تفعيل" بزد ← /zid/install/ ← موافقة OAuth ← /zid/callback/.
 ZID_CLIENT_ID = os.environ.get("ZID_CLIENT_ID", "").strip()
 ZID_CLIENT_SECRET = os.environ.get("ZID_CLIENT_SECRET", "").strip()
 ZID_WEBHOOK_SECRET = os.environ.get("ZID_WEBHOOK_SECRET", "").strip()
-ZID_DEFAULT_IMAGE_QUOTA = int(os.environ.get("ZID_DEFAULT_IMAGE_QUOTA", "20"))
+ZID_DEFAULT_IMAGE_QUOTA = int(os.environ.get("ZID_DEFAULT_IMAGE_QUOTA", "10"))
+ZID_DEFAULT_CHAT_QUOTA = int(os.environ.get("ZID_DEFAULT_CHAT_QUOTA", "100"))
+ZID_PLAN_CHAT_QUOTAS = json.loads(
+    os.environ.get("ZID_PLAN_CHAT_QUOTAS", "")
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+)
 # رصيد صور التجربة الشهري لكل باقة بزد — المفتاح اسم الباقة (plan_name) أو رقمها
 # (plan_id) متل ما بتطلع ببوابة الشركاء. مؤقت لحد ما تتحدد الباقات النهائية.
 ZID_PLAN_QUOTAS = json.loads(
-    os.environ.get("ZID_PLAN_QUOTAS", "") or '{"Basic": 100, "Growth": 500, "Pro": 1000}'
+    os.environ.get("ZID_PLAN_QUOTAS", "") or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}'
 )
 
 # إيميل الدعم اللي بيظهر بصفحة سياسة الخصوصية (/privacy/).
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "").strip()
 # رقم واتساب التواصل (بصيغة دولية بدون +) — بيظهر بالصفحة التسويقية /welcome/.
 SUPPORT_WHATSAPP = os.environ.get("SUPPORT_WHATSAPP", "966530307054").strip()
+# صفحة الشروط والأحكام (/terms/): اسم المنتج، واسم الشركة والقانون الحاكم (فاضي = ما بيظهروا).
+PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "Control").strip() or "Control"
+TERMS_COMPANY_NAME = os.environ.get("TERMS_COMPANY_NAME", "").strip()
+TERMS_GOVERNING_LAW = os.environ.get("TERMS_GOVERNING_LAW", "").strip()
 # هيدر عنوان الزبون الحقيقي لحد محاولات دخول التاجر (مثلاً HTTP_X_REAL_IP خلف nginx). فاضي = REMOTE_ADDR.
 PORTAL_CLIENT_IP_HEADER = os.environ.get("PORTAL_CLIENT_IP_HEADER", "").strip()
 
@@ -211,7 +222,8 @@ PORTAL_OTP_MAX_SENDS_PER_HOUR = int(os.environ.get("PORTAL_OTP_MAX_SENDS_PER_HOU
 # سقف الحسابات المعلّقة (بدون متجر) من التسجيل العام: فوقه بنرفض التسجيل الجديد.
 PORTAL_MAX_PENDING_ACCOUNTS = int(os.environ.get("PORTAL_MAX_PENDING_ACCOUNTS", "500"))
 # رصيد صور التجربة الشهري للمتجر اللي بينشئه التاجر بنفسه بكود الاشتراك (لحد ما تصير في باقات مدفوعة).
-PORTAL_TRIAL_IMAGE_QUOTA = int(os.environ.get("PORTAL_TRIAL_IMAGE_QUOTA", "20"))
+PORTAL_TRIAL_IMAGE_QUOTA = int(os.environ.get("PORTAL_TRIAL_IMAGE_QUOTA", "10"))
+PORTAL_TRIAL_CHAT_QUOTA = int(os.environ.get("PORTAL_TRIAL_CHAT_QUOTA", "100"))
 # سقف المتاجر التجريبية اللي بتنعمل بكود الاشتراك بآخر 24 ساعة (حماية رصيد الصور والواتساب). فوقه ما منرسل كود.
 PORTAL_MAX_TRIAL_STORES_PER_DAY = int(os.environ.get("PORTAL_MAX_TRIAL_STORES_PER_DAY", "30"))
 
@@ -226,6 +238,8 @@ QUOTA_RESERVATION_TTL_SECONDS = int(os.environ.get("QUOTA_RESERVATION_TTL_SECOND
 # حد عادل للشات لكل زبون باليوم (الشات مشمول بسعر الاشتراك فما بيستهلك من الرصيد).
 CHAT_MAX_MESSAGES_PER_SHOPPER_DAY = int(os.environ.get("CHAT_MAX_MESSAGES_PER_SHOPPER_DAY", "150"))
 # سقف رسائل الشات لكل متجر باليوم (يحدّ كلفة الـLLM)؛ بعده الودجت بيرد برسالة ثابتة بلا استدعاء.
+# سقف رسائل الجلسة الوحدة (7 أيام) للمتاجر اللي إلها رصيد محادثات: بدونه جلسة وحدة بتبقى "محادثة" للأبد.
+CHAT_MAX_MESSAGES_PER_CONVERSATION = int(os.environ.get("CHAT_MAX_MESSAGES_PER_CONVERSATION", "60"))
 CHAT_MAX_MESSAGES_PER_STORE_DAY = int(os.environ.get("CHAT_MAX_MESSAGES_PER_STORE_DAY", "2000"))
 # حدود الطلبات (نافذة ثابتة): اسم الحد ← (عدد الطلبات، مدة النافذة بالثواني).
 RATE_LIMITS = {
