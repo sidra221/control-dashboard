@@ -203,7 +203,7 @@ SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "").strip()
 # رقم واتساب التواصل (بصيغة دولية بدون +) — بيظهر بالصفحة التسويقية /welcome/.
 SUPPORT_WHATSAPP = os.environ.get("SUPPORT_WHATSAPP", "966530307054").strip()
 # صفحة الشروط والأحكام (/terms/): اسم المنتج، واسم الشركة والقانون الحاكم (فاضي = ما بيظهروا).
-PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "Control").strip() or "Control"
+PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "PEPLO").strip() or "PEPLO"
 TERMS_COMPANY_NAME = os.environ.get("TERMS_COMPANY_NAME", "").strip()
 TERMS_GOVERNING_LAW = os.environ.get("TERMS_GOVERNING_LAW", "").strip()
 # هيدر عنوان الزبون الحقيقي لحد محاولات دخول التاجر (مثلاً HTTP_X_REAL_IP خلف nginx). فاضي = REMOTE_ADDR.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Control — مساعد التسوق الذكي</title>
+<title>{{ PRODUCT_NAME }} — مساعد التسوق الذكي</title>
 <style>
   :root { --bg: #f6f6fb; --card: #fff; --text: #1d1b2e; --muted: #6b6880; --accent: #4f46e5; --ok: #0f7b4b; --ok-bg: #e3f6ec; --err: #b42318; --err-bg: #fdecea; }
   @media (prefers-color-scheme: dark) {
@@ -28,7 +28,7 @@
   <div class="card">
   {% if connection %}
     <span class="status ok">الخدمة جاهزة</span>
-    <h1>تم تفعيل Control على متجرك</h1>
+    <h1>تم تفعيل {{ PRODUCT_NAME }} على متجرك</h1>
     <p>يظهر مساعد التسوق الذكي الآن لزوار متجرك: يقترح المنتجات المناسبة، ويتيح تجربة الملابس افتراضياً بصورة العميل.</p>
     <dl>
       <dt>المتجر</dt><dd>{{ connection.store_name|default:connection.store_id }}</dd>
@@ -41,7 +41,7 @@
     <span class="status err">تعذّر التفعيل</span>
     {% if error == "denied" %}
       <h1>لم تتم الموافقة على الصلاحيات</h1>
-      <p>يحتاج Control إلى الاطلاع على منتجات متجرك ليقترحها على عملائك.</p>
+      <p>يحتاج {{ PRODUCT_NAME }} إلى الاطلاع على منتجات متجرك ليقترحها على عملائك.</p>
     {% elif error == "not_configured" %}
       <h1>الخدمة غير متاحة مؤقتاً</h1>
       <p>يُرجى المحاولة لاحقاً.</p>

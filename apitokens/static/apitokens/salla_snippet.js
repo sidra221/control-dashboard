@@ -2,7 +2,7 @@
 // بكل صفحات المتاجر اللي مركّبة التطبيق. نفسه لكل المتاجر: بيعرف رقم المتجر،
 // بيسأل سيرفرنا عن مفتاح الودجت، وبيحمّل embed.js. لازم يضل JS صافي (بلا HTML).
 (function () {
-  var API_BASE = "https://control.datarecovery-sa.com";
+  var API_BASE = "https://peplo-ai.com";
   var LOADER_ID = "control-shopping-widget";
 
   function boot() {
