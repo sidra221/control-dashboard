@@ -372,6 +372,7 @@ class GenericFailureTests(OtpBase):
             resp = self.client.post(RESEND, follow=True)
         return account, resp.content.decode(), cm
 
+    @override_settings(LIGHTOTP_API_KEY="", LIGHTOTP_TEMPLATE_ID="")
     def test_not_configured(self):
         account = self.new_account()
         self.sign_in(account)
