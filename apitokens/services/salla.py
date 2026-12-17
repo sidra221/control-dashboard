@@ -65,6 +65,7 @@ def save_authorization(salla_merchant_id, data):
             merchant = ApiToken.objects.create(
                 label=f"Salla {salla_merchant_id}",
                 image_quota=settings.SALLA_DEFAULT_IMAGE_QUOTA,
+                chat_quota=settings.SALLA_DEFAULT_CHAT_QUOTA,
                 currency="SAR",
             )
             connection = SallaConnection(merchant=merchant, salla_merchant_id=salla_merchant_id)

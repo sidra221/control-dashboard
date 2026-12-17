@@ -416,6 +416,7 @@ def activate_subscription(account, raw_code):
         merchant = ApiToken.objects.create(
             label=otp.store_name or locked.name,
             image_quota=settings.PORTAL_TRIAL_IMAGE_QUOTA,
+            chat_quota=settings.PORTAL_TRIAL_CHAT_QUOTA,
             period=ApiToken.Period.MONTHLY,
         )
         locked.merchant = merchant

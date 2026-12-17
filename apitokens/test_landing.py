@@ -61,3 +61,36 @@ class LandingAssetVersionTests(TestCase):
         refs = re.findall(r'/static/apitokens/landing/[^"\s?]+(\?v=\d+)?', html)
         self.assertTrue(refs)
         self.assertTrue(all(r for r in refs), "every landing asset link has ?v=")
+
+
+class LandingV2Tests(TestCase):
+    """النسخة الجديدة على /welcome/v2/ — منفصلة عن /welcome/ للمقارنة."""
+
+    def test_v2_renders_and_is_separate_from_v1(self):
+        v2 = self.client.get(reverse("landing-v2"))
+        self.assertEqual(v2.status_code, 200)
+        self.assertContains(v2, "landing_v2.css")
+        self.assertContains(v2, "landing_v2.js")
+        self.assertNotContains(v2, "landing/landing.css")
+        v1 = self.client.get(reverse("landing"))
+        self.assertContains(v1, "landing.css")
+        self.assertNotContains(v1, "landing_v2")
+        self.assertNotEqual(reverse("landing"), reverse("landing-v2"))
+
+    def test_v2_not_indexed_and_has_primary_links(self):
+        res = self.client.get(reverse("landing-v2"))
+        self.assertContains(res, 'name="robots" content="noindex, nofollow"')
+        self.assertContains(res, reverse("portal:register"))
+        self.assertContains(res, reverse("portal:login"))
+        self.assertContains(res, reverse("privacy"))
+        self.assertContains(res, "data-ba")
+
+    def test_v2_post_not_allowed(self):
+        self.assertEqual(self.client.post(reverse("landing-v2")).status_code, 405)
+
+    def test_v2_assets_exist(self):
+        from pathlib import Path
+
+        base = Path(__file__).parent / "static" / "apitokens" / "landing"
+        for name in ("landing_v2.css", "landing_v2.js"):
+            self.assertTrue((base / name).is_file(), name)

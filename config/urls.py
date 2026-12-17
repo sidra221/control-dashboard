@@ -33,8 +33,10 @@ urlpatterns = [
     path("zid/app/", zid_views.app, name="zid-app"),
     path("zid/app/portal/", zid_views.portal_entry, name="zid-portal-entry"),
     path("privacy/", zid_views.privacy, name="privacy"),
+    path("terms/", zid_views.terms, name="terms"),
     # الصفحة التسويقية العامة (PEPLO)
     path("welcome/", landing_views.landing, name="landing"),
+    path("welcome/v2/", landing_views.landing_v2, name="landing-v2"),
     path("webhooks/zid/app/", zid_webhooks.app_webhook, name="zid-app-webhook"),
     path("webhooks/zid/store/<str:store_id>/<str:event>/", zid_webhooks.store_webhook, name="zid-store-webhook"),
     # متجر الديمو (متجر وهمي لعرض الويدجت) — 404 إذا DEMO_STORE_KEY فاضي

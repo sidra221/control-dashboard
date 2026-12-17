@@ -2,7 +2,7 @@
 // <script>…</script>)، وزد بتحطه بكل صفحات المتاجر اللي مفعّلة التطبيق. نفسه
 // لكل المتاجر: بيبعت دومين المتجر لسيرفرنا، بياخد مفتاح الودجت، وبيحمّل embed.js.
 (function () {
-  var API_BASE = "https://control.datarecovery-sa.com";
+  var API_BASE = "https://peplo-ai.com";
   var LOADER_ID = "control-shopping-widget";
   if (document.getElementById(LOADER_ID)) return;
 

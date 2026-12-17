@@ -135,11 +135,13 @@ DJANGO_SECRET_KEY=x python manage.py test --settings=config.settings_test
 | `DEMO_STORE_KEY` | — | توكن المتجر اللي بيعرضه `/demo/`؛ فاضي = `/demo/` بيرجع 404 |
 | `SALLA_APP_ID` / `SALLA_CLIENT_ID` / `SALLA_CLIENT_SECRET` | — | بيانات تطبيق سلة من بوابة الشركاء |
 | `SALLA_WEBHOOK_SECRET` | — | سر التحقق من إشعارات سلة؛ فاضي = `/webhooks/salla/` بيرجع 503 |
-| `SALLA_DEFAULT_IMAGE_QUOTA` | `20` | رصيد الصور لمتجر سلة الجديد |
+| `SALLA_DEFAULT_IMAGE_QUOTA` | `10` | رصيد الصور لمتجر سلة الجديد |
+| `SALLA_DEFAULT_CHAT_QUOTA` | `100` | رصيد المحادثات الشهري لمتجر سلة الجديد (المحادثة = جلسة ودجت؛ `0` = بلا سقف) |
 | `ZID_CLIENT_ID` / `ZID_CLIENT_SECRET` | — | بيانات تطبيق زد (OAuth)؛ بدون `ZID_CLIENT_ID` → `/zid/install/` بيرجع 503 |
 | `ZID_WEBHOOK_SECRET` | — | سر هيدر `X-Control-Secret` لإشعارات التطبيق، وكلمة سر Basic Auth لإشعارات المتاجر |
-| `ZID_DEFAULT_IMAGE_QUOTA` | `20` | رصيد متجر زد إذا باقته مش بـ `ZID_PLAN_QUOTAS` |
-| `ZID_PLAN_QUOTAS` | `{"Basic": 100, "Growth": 500, "Pro": 1000}` | JSON: اسم الباقة أو رقمها ← الرصيد الشهري |
+| `ZID_DEFAULT_IMAGE_QUOTA` | `10` | رصيد متجر زد إذا باقته مش بـ `ZID_PLAN_QUOTAS` |
+| `ZID_DEFAULT_CHAT_QUOTA` / `ZID_PLAN_CHAT_QUOTAS` | `100` / `{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}` | رصيد المحادثات الشهري لمتجر زد (بنفس منطق `ZID_PLAN_QUOTAS`) |
+| `ZID_PLAN_QUOTAS` | `{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}` | JSON: اسم الباقة أو رقمها ← الرصيد الشهري |
 | `SUPPORT_EMAIL` | — | إيميل الدعم بصفحة الخصوصية وبالبوابة |
 | `PORTAL_CLIENT_IP_HEADER` | — (= `REMOTE_ADDR`) | هيدر IP الزبون الحقيقي؛ بالإنتاج `HTTP_X_REAL_IP` |
 | `LIGHTOTP_API_KEY` | — | مفتاح LightOTP لإرسال أكواد واتساب |
@@ -149,7 +151,9 @@ DJANGO_SECRET_KEY=x python manage.py test --settings=config.settings_test
 | `PORTAL_OTP_BACKEND` | `lightotp` | `lightotp` أو `console` (تطوير محلي بس) |
 | `PORTAL_OTP_MAX_SENDS_PER_HOUR` | `120` | سقف عام لرسائل الـ OTP بالساعة |
 | `PORTAL_MAX_PENDING_ACCOUNTS` | `500` | سقف الحسابات المعلّقة (بلا متجر) قبل رفض التسجيل الجديد |
-| `PORTAL_TRIAL_IMAGE_QUOTA` | `20` | الرصيد الشهري للمتجر التجريبي من كود الاشتراك |
+| `PORTAL_TRIAL_IMAGE_QUOTA` | `10` | الرصيد الشهري للمتجر التجريبي من كود الاشتراك |
+| `PORTAL_TRIAL_CHAT_QUOTA` | `100` | رصيد المحادثات الشهري للمتجر التجريبي |
+| `CHAT_MAX_MESSAGES_PER_CONVERSATION` | `60` | سقف رسائل الجلسة الوحدة (7 أيام) للمتاجر اللي إلها رصيد محادثات |
 | `PORTAL_MAX_TRIAL_STORES_PER_DAY` | `30` | سقف المتاجر التجريبية الجديدة بآخر 24 ساعة |
 | `TRYON_IP_LIMIT_MULTIPLIER` | `3` | حد الـ IP = هالمضاعف × حد الزبون |
 | `QUOTA_DAILY_SHARE` / `QUOTA_DAILY_MIN` | `0.2` / `5` | السقف اليومي للمتجر (نسبة من رصيد الفترة، بحد أدنى) |

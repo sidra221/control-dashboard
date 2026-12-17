@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشروط والأحكام — {{ product_name }}</title>
+<style>
+  :root { --bg: #f6f6fb; --card: #fff; --text: #1d1b2e; --muted: #5d5a73; --accent: #4f46e5; --rule: #e6e5ef; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14131c; --card: #1e1d2a; --text: #ecebf5; --muted: #a3a1b8; --accent: #a5b4fc; --rule: #2d2b3d; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.8; }
+  main { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+  article { background: var(--card); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; }
+  h1 { font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+  h2 { font-size: 17px; margin: 24px 0 6px; color: var(--accent); }
+  p, li { color: var(--muted); }
+  ul { padding-inline-start: 20px; margin: 6px 0; }
+  .meta { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  [lang="en"] { direction: ltr; text-align: left; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <article>
+    <h1>الشروط والأحكام</h1>
+    <p class="meta">تطبيق {{ product_name }} — مساعد التسوق الذكي{% if company_name %}، تقدّمه {{ company_name }}{% endif %}. آخر تحديث: {{ updated }}</p>
+
+    <h2>القبول</h2>
+    <p>بتثبيت التطبيق أو استخدامه فإنك تقرّ بأنك قرأت هذه الشروط ووافقت عليها نيابةً عن متجرك. إن لم توافق فلا تثبّت التطبيق، ويمكنك إلغاء تثبيته في أي وقت.</p>
+
+    <h2>الخدمة</h2>
+    <p>يضيف التطبيق مساعد محادثة ذكياً إلى متجرك يقترح المنتجات على عملائك ويجيب عن أسئلتهم، ويتيح لهم تجربة الملابس افتراضياً، ويعرض لك تقارير المحادثات والمبيعات. نطوّر الخدمة باستمرار وقد نعدّل مزاياها أو نوقف بعضها.</p>
+
+    <h2>مسؤوليات التاجر</h2>
+    <ul>
+      <li>صحة بيانات متجرك (المنتجات والأسعار والمخزون والسياسات) مسؤوليتك؛ فالمساعد يعتمد عليها في إجاباته.</li>
+      <li>أنت المسؤول عن الالتزام بالأنظمة المعمول بها في نشاطك، ومنها إعلام عملائك بوجود مساعد آلي وبمعالجة صورهم عند استخدام تجربة اللبس.</li>
+      <li>لا يجوز استخدام الخدمة لأي غرض مخالف للأنظمة أو لحقوق الآخرين، أو لمحاولة تعطيلها أو الالتفاف على حدود الاستخدام.</li>
+    </ul>
+
+    <h2>طبيعة الردود المولَّدة بالذكاء الاصطناعي</h2>
+    <p>ردود المساعد وصور تجربة اللبس تُنتَج بنماذج ذكاء اصطناعي، وقد تحتوي على أخطاء أو لا تطابق المنتج الفعلي تماماً. صور التجربة للاسترشاد فقط ولا تُعدّ ضماناً لمقاس أو مظهر. لا يُقدّم المساعد خصومات إلا عبر أكواد الخصم التي تُنشئها أنت في لوحة التحكم.</p>
+
+    <h2>الأرصدة والباقات</h2>
+    <p>يخضع استخدام ميزة تجربة اللبس لرصيد شهري حسب باقتك، وقد نضع حدوداً يومية لحماية الخدمة من الإساءة. الباقات وأسعارها وفترات التجربة كما هي معروضة في صفحة التطبيق على منصة متجرك، ويجري الدفع والفوترة عبر تلك المنصة.</p>
+
+    <h2>الخصوصية والبيانات</h2>
+    <p>تُعالَج البيانات وفق <a href="{{ privacy_url }}">سياسة الخصوصية</a> التي تُعدّ جزءاً من هذه الشروط.</p>
+
+    <h2>الإيقاف والإلغاء</h2>
+    <p>يمكنك إلغاء تثبيت التطبيق في أي وقت، فتتوقف الخدمة وتُحذف مفاتيح الوصول إلى متجرك. ويجوز لنا تعليق الخدمة أو إنهاؤها عند مخالفة هذه الشروط أو إساءة استخدام الخدمة، أو عند توقف المنصة عن تمكيننا من الوصول إلى متجرك.</p>
+
+    <h2>حدود المسؤولية</h2>
+    <p>تُقدَّم الخدمة «كما هي» دون ضمان لخلوها من الأخطاء أو لعملها دون انقطاع. وبالقدر الذي تسمح به الأنظمة، لا نتحمل المسؤولية عن خسائر غير مباشرة أو عن فوات ربح ناتج عن استخدام الخدمة أو تعذّر استخدامها، ولا يتجاوز إجمالي مسؤوليتنا قيمة ما دفعته لنا مقابل الخدمة في الاثني عشر شهراً السابقة للمطالبة.</p>
+
+    <h2>التعديلات</h2>
+    <p>قد نحدّث هذه الشروط، وسيُنشر الإصدار الجديد في هذه الصفحة مع تاريخ التحديث. استمرارك في استخدام الخدمة بعد التحديث يعني موافقتك عليه.</p>
+{% if governing_law %}
+    <h2>القانون الواجب التطبيق</h2>
+    <p>تخضع هذه الشروط لـ {{ governing_law }}.</p>
+{% endif %}
+    <h2>التواصل</h2>
+    <p>لأي استفسار عن هذه الشروط{% if SUPPORT_WHATSAPP_URL %}، تواصل معنا عبر <a href="{{ SUPPORT_WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer">واتساب</a>{% endif %}{% if contact_email %}{% if SUPPORT_WHATSAPP_URL %} أو{% else %}،{% endif %} راسلنا على <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}{% if not SUPPORT_WHATSAPP_URL and not contact_email %}، تواصل معنا عبر قناة الدعم الموضحة في صفحة التطبيق بمتجر التطبيقات{% endif %}.</p>
+  </article>
+
+  <article lang="en">
+    <h1>Terms of Service</h1>
+    <p class="meta">{{ product_name }} — AI shopping assistant{% if company_name %}, provided by {{ company_name }}{% endif %}. Last updated: {{ updated }}</p>
+
+    <h2>Acceptance</h2>
+    <p>By installing or using the app you confirm that you have read and accept these terms on behalf of your store. If you do not agree, do not install the app; you may uninstall it at any time.</p>
+
+    <h2>The service</h2>
+    <p>The app adds an AI chat assistant to your store that recommends products and answers shopper questions, lets shoppers virtually try on clothes, and gives you conversation and sales reports. We keep improving the service and may change or retire features.</p>
+
+    <h2>Merchant responsibilities</h2>
+    <ul>
+      <li>Your store data (products, prices, stock, policies) is your responsibility; the assistant relies on it when it answers.</li>
+      <li>You are responsible for complying with the laws that apply to your business, including informing your shoppers that an automated assistant is used and that their photos are processed when they use virtual try-on.</li>
+      <li>You must not use the service for anything unlawful or that infringes the rights of others, nor attempt to disrupt it or bypass its usage limits.</li>
+    </ul>
+
+    <h2>AI-generated output</h2>
+    <p>The assistant's replies and try-on images are produced by AI models and may contain mistakes or differ from the actual product. Try-on images are illustrative only and are not a guarantee of fit or appearance. The assistant offers discounts only through discount codes that you create in the dashboard.</p>
+
+    <h2>Credits and plans</h2>
+    <p>Virtual try-on is subject to a monthly credit that depends on your plan, and we may apply daily limits to protect the service from abuse. Plans, prices and trial periods are as shown on the app's page on your store platform, and payment and billing are handled through that platform.</p>
+
+    <h2>Privacy and data</h2>
+    <p>Data is processed in accordance with our <a href="{{ privacy_url }}">Privacy Policy</a>, which forms part of these terms.</p>
+
+    <h2>Suspension and termination</h2>
+    <p>You may uninstall the app at any time; the service then stops and the access keys to your store are deleted. We may suspend or end the service if these terms are breached, if the service is abused, or if the platform stops giving us access to your store.</p>
+
+    <h2>Limitation of liability</h2>
+    <p>The service is provided "as is" without any warranty that it will be error-free or uninterrupted. To the extent permitted by law, we are not liable for indirect losses or lost profits arising from use of, or inability to use, the service, and our total liability is limited to the amount you paid us for the service in the twelve months before the claim.</p>
+
+    <h2>Changes</h2>
+    <p>We may update these terms; the new version will be published on this page with its update date. Continued use after an update means you accept it.</p>
+{% if governing_law %}
+    <h2>Governing law</h2>
+    <p>These terms are governed by {{ governing_law }}.</p>
+{% endif %}
+    <h2>Contact</h2>
+    <p>For questions about these terms{% if SUPPORT_WHATSAPP_URL %}, contact us on <a href="{{ SUPPORT_WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>{% endif %}{% if contact_email %}{% if SUPPORT_WHATSAPP_URL %} or{% else %},{% endif %} email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}{% if not SUPPORT_WHATSAPP_URL and not contact_email %}, use the support channel listed on the app's page in the App Market{% endif %}.</p>
+  </article>
+</main>
+</body>
+</html>

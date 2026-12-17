@@ -1934,7 +1934,7 @@ class ZidInstallTests(TestCase):
         self.assertEqual(conn.merchant.label, "بوتيك الورد")
         mock_sync.assert_called_once_with(conn.pk)
         page = self.client.get("/zid/app/").content.decode()
-        self.assertIn("تم تفعيل Control على متجرك", page)
+        self.assertIn("تم تفعيل PEPLO على متجرك", page)
 
     def test_wrong_state_rejected_without_spending_the_code(self):
         self.start()

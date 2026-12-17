@@ -120,6 +120,7 @@ def complete_installation(code):
             merchant = ApiToken.objects.create(
                 label=(store.get("title") or f"Zid {store_id}")[:120],
                 image_quota=settings.ZID_DEFAULT_IMAGE_QUOTA,
+                chat_quota=settings.ZID_DEFAULT_CHAT_QUOTA,
                 currency="SAR",
             )
             connection = ZidConnection(merchant=merchant, store_id=store_id)
@@ -276,6 +277,15 @@ def plan_quota(subscription):
     return settings.ZID_DEFAULT_IMAGE_QUOTA
 
 
+def plan_chat_quota(subscription):
+    """رصيد المحادثات الشهري للباقة، من ZID_PLAN_CHAT_QUOTAS (بالرقم أو بالاسم)."""
+    quotas = settings.ZID_PLAN_CHAT_QUOTAS or {}
+    for key in (subscription.plan_id, subscription.plan_name):
+        if key and str(key) in quotas:
+            return int(quotas[str(key)])
+    return settings.ZID_DEFAULT_CHAT_QUOTA
+
+
 def record_subscription_event(payload):
     """بيسجّل حالة الاشتراك (حتى لو التاجر لسا ما كمّل OAuth) وبيطبّقها على
     حسابه إذا موجود. منفرّق بين الأحداث بـ event_name بس (توصية زد)."""
@@ -321,6 +331,10 @@ def apply_subscription(connection, subscription=None, new_period=False):
         if merchant.image_quota != quota:
             merchant.image_quota = quota
             fields.append("image_quota")
+        chat_quota = plan_chat_quota(subscription)
+        if merchant.chat_quota != chat_quota:
+            merchant.chat_quota = chat_quota
+            fields.append("chat_quota")
         if new_period:
             # فترة اشتراك جديدة (تفعيل/تجديد/ترقية) = رصيد جديد.
             merchant.images_used = 0

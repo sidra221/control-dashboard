@@ -33,6 +33,11 @@ class ApiToken(models.Model):
         "الفترة", max_length=10, choices=Period.choices, default=Period.MONTHLY,
     )
     images_used = models.PositiveIntegerField("المستهلك بالفترة الحالية", default=0)
+    chat_quota = models.PositiveIntegerField(
+        "عدد المحادثات المسموح بها كل فترة",
+        default=0,
+        help_text="المحادثة = جلسة ودجت وحدة (session_id). 0 = بلا سقف (متاجر قديمة أو يدوية). الفترة نفسها فترة رصيد الصور.",
+    )
     period_start = models.DateTimeField("بداية الفترة الحالية", default=timezone.now)
     is_active = models.BooleanField("فعّال", default=True)
     suspended_by_staff = models.BooleanField(
