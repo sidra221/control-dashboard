@@ -1017,3 +1017,64 @@ h1, h2, h3 { color: var(--ink); }
 
 .cta-deco { display: none; }
 .cta-waves { height: 70%; }
+
+
+/* =================== الباقة الغنية للحركات =================== */
+/* 1) الهايلايت يترسم */
+.js:not(.rm) .hl { background-repeat: no-repeat; background-position: right bottom; background-size: 0% 100%; transition: background-size 1s cubic-bezier(.2, .7, .2, 1) .2s; }
+.js:not(.rm) .hl.is-in { background-size: 100% 100%; }
+
+/* 3) محادثة الموبايل: ظهور متتابع مع "عم يكتب" */
+.js:not(.rm) .stage .dev-body > .msg, .js:not(.rm) .stage .dev-body > .pcard { animation: none; opacity: 0; transform: translateY(14px) scale(.97); transition: opacity .45s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.js:not(.rm) .stage .dev-body > .is-on { opacity: 1; transform: none; }
+.dev-typing { justify-self: end; opacity: 0; transform: scale(.8); transform-origin: right bottom; transition: opacity .25s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.dev-typing.is-on { opacity: 1; transform: none; }
+
+/* 5) مشاهد كيف يعمل */
+.js:not(.rm) .how-vis--chat > * { opacity: 0; transform: translateY(12px) scale(.97); transition: opacity .4s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+.js:not(.rm) .how-vis--chat > .is-on { opacity: 1; transform: none; }
+.how-vis--photo .how-photo { position: relative; }
+.how-vis--photo .how-photo::after { content: ""; position: absolute; left: 0; right: 0; top: -12%; height: 14%; background: linear-gradient(180deg, transparent, rgba(71, 117, 113, .55), transparent); box-shadow: 0 0 22px 6px rgba(71, 117, 113, .35); pointer-events: none; opacity: 0; }
+.js:not(.rm) .how-vis--photo .how-photo::after { animation: scan 3.2s ease-in-out infinite; }
+@keyframes scan { 0% { top: -14%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.js:not(.rm) .how-vis--result .how-photo img { animation: res-wipe 7s ease-in-out infinite; }
+.js:not(.rm) .how-vis--result .how-chip { animation: chip-pop 7s ease-in-out infinite; }
+@keyframes res-wipe { 0%, 6% { clip-path: inset(0 0 0 100%); } 26%, 88% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes chip-pop { 0%, 24% { opacity: 0; transform: translateY(12px) scale(.9); } 34%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* 4) الكود */
+.code-caret { display: inline-block; width: 8px; height: 1.05em; margin-inline-start: 2px; vertical-align: text-bottom; background: #F0A9BC; animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.code-copy.is-copied { background: #86B79B; border-color: #86B79B; color: #17352A; animation: copy-pop .5s cubic-bezier(.34, 1.56, .64, 1); }
+.code-copy.is-copied::before { content: "✓ "; }
+@keyframes copy-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
+
+/* 6) بارالاكس */
+.arch { translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -8px); transition: translate .35s ease-out; }
+.ab { translate: calc(var(--mx, 0) * 18px) calc(var(--my, 0) * 12px); transition: translate .35s ease-out; }
+.arch-ring { translate: calc(var(--mx, 0) * -24px) calc(var(--my, 0) * -16px); transition: translate .35s ease-out; }
+@media (min-width: 1101px) {
+  .device--tilt { transform: perspective(1500px) rotateY(calc(-17deg + var(--ds, 0) * 11deg)) rotateX(calc(5deg + var(--ds, 0) * -3deg)) rotateZ(6deg); transition: transform .25s ease-out; }
+  .stage-disc { translate: 0 calc(var(--ds, 0) * 30px); }
+}
+
+/* 7) المضمار: نبضة على كل عقدة بالتتابع */
+.lp-node .fic::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--wine); opacity: 0; pointer-events: none; }
+.js:not(.rm) .lp-node .fic::after { animation: node-ping 6s ease-out infinite; }
+.js:not(.rm) .lp-node--hub .fic::after { animation-delay: 1.5s; border-color: var(--teal); }
+.js:not(.rm) .lp-node--cust .fic::after { animation-delay: 3s; }
+@keyframes node-ping { 0% { opacity: .75; transform: scale(1); } 22% { opacity: 0; transform: scale(1.55); } 100% { opacity: 0; transform: scale(1.55); } }
+
+/* 8) الخصوصية: علامات ✓ ترسم نفسها */
+.js:not(.rm) .pv-list li svg path { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .7s ease .4s; }
+.js:not(.rm) .pv-list li.is-in svg path { stroke-dashoffset: 0; }
+
+/* 9) لمعة دورية على أزرار الـ CTA */
+.js:not(.rm) .hero .btn-wine::after, .js:not(.rm) .cta .btn-wine::after { animation: btn-shine 5s ease-in-out infinite; }
+@keyframes btn-shine { 0%, 62% { transform: translateX(120%); } 82%, 100% { transform: translateX(-120%); } }
+
+/* الموبايل: الدائرة الكريمية وراء الهاتف ما تطلع برا عرض الشاشة */
+@media (max-width: 1100px) { .stage-disc { width: min(340px, 90%); height: min(340px, 90vw); } }
+
+/* حماية: ما نسمح بتمرير أفقي لو عنصر متحرّك طلع شوي برا العرض لحظة التحميل */
+html { overflow-x: hidden; }
