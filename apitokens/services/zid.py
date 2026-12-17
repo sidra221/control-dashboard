@@ -252,6 +252,13 @@ ACTIVATING_EVENTS = {
     "app.market.subscription.renew",
     "app.market.subscription.upgrade",
 }
+# زد بتبعت التجربة المجانية أحياناً كـ install/authorized (plan_type = "Free Trial")
+# بدل subscription.active — منعاملها كتفعيل بس لما تكون تجربة.
+TRIAL_EVENTS = {
+    "app.market.application.install",
+    "app.market.application.authorized",
+}
+TRIAL_PLAN_TYPE = "Free Trial"
 ENDING_EVENTS = {
     "app.market.subscription.suspended",
     "app.market.subscription.expired",
@@ -268,22 +275,28 @@ def _parse_date(value):
         return None
 
 
+def _plan_lookup(quotas, subscription, default, kind):
+    """بيدوّر على الباقة بالرقم أو بالاسم (بدون حساسية لحالة الأحرف والمسافات).
+    اسم مش معروف = رصيد افتراضي، بس منسجّل تحذير حتى ما يتخنق متجر دافع بصمت."""
+    normalized = {str(k).strip().casefold(): v for k, v in (quotas or {}).items()}
+    for key in (subscription.plan_id, subscription.plan_name):
+        if key and str(key).strip().casefold() in normalized:
+            return int(normalized[str(key).strip().casefold()])
+    logger.warning(
+        "zid_unknown_plan kind=%s store=%s plan_id=%r plan_name=%r — using default %s",
+        kind, getattr(subscription, "store_id", ""), subscription.plan_id, subscription.plan_name, default,
+    )
+    return default
+
+
 def plan_quota(subscription):
     """رصيد الصور الشهري للباقة، من ZID_PLAN_QUOTAS (بالرقم أو بالاسم)."""
-    quotas = settings.ZID_PLAN_QUOTAS or {}
-    for key in (subscription.plan_id, subscription.plan_name):
-        if key and str(key) in quotas:
-            return int(quotas[str(key)])
-    return settings.ZID_DEFAULT_IMAGE_QUOTA
+    return _plan_lookup(settings.ZID_PLAN_QUOTAS, subscription, settings.ZID_DEFAULT_IMAGE_QUOTA, "image")
 
 
 def plan_chat_quota(subscription):
     """رصيد المحادثات الشهري للباقة، من ZID_PLAN_CHAT_QUOTAS (بالرقم أو بالاسم)."""
-    quotas = settings.ZID_PLAN_CHAT_QUOTAS or {}
-    for key in (subscription.plan_id, subscription.plan_name):
-        if key and str(key) in quotas:
-            return int(quotas[str(key)])
-    return settings.ZID_DEFAULT_CHAT_QUOTA
+    return _plan_lookup(settings.ZID_PLAN_CHAT_QUOTAS, subscription, settings.ZID_DEFAULT_CHAT_QUOTA, "chat")
 
 
 def record_subscription_event(payload):
@@ -298,13 +311,24 @@ def record_subscription_event(payload):
     subscription, _ = ZidSubscription.objects.get_or_create(store_id=store_id)
     subscription.store_uuid = str(payload.get("store_uuid") or subscription.store_uuid)[:64]
     subscription.last_event = event[:80]
-    renewed = event in ACTIVATING_EVENTS
+    renewed = event in ACTIVATING_EVENTS or (
+        event in TRIAL_EVENTS and payload.get("plan_type") == TRIAL_PLAN_TYPE
+    )
+    new_end = _parse_date(payload.get("end_date"))
+    if (
+        event in ENDING_EVENTS and subscription.is_active
+        and new_end and subscription.end_date and new_end < subscription.end_date
+    ):
+        # حدث انتهاء متأخر لفترة قديمة وصل بعد تجديد — ما منعطّل متجر دافع.
+        logger.info("zid_stale_ending_event store=%s event=%s", store_id, event)
+        subscription.save(update_fields=["last_event", "store_uuid", "updated_at"])
+        return subscription
     if renewed:
         subscription.is_active = True
         subscription.plan_id = str(payload.get("plan_id") or "")[:32]
         subscription.plan_name = (payload.get("plan_name") or "")[:120]
         subscription.plan_type = (payload.get("plan_type") or "")[:32]
-        subscription.end_date = _parse_date(payload.get("end_date"))
+        subscription.end_date = new_end
     elif event in ENDING_EVENTS:
         subscription.is_active = False
     subscription.save()
@@ -313,6 +337,27 @@ def record_subscription_event(payload):
     if connection is not None:
         apply_subscription(connection, subscription, new_period=renewed)
     return subscription
+
+
+EXPIRY_GRACE = timedelta(days=2)
+
+
+def expire_overdue_subscriptions(now=None):
+    """شبكة أمان لو ضاع إشعار الانتهاء: أي اشتراك فعّال عدّى end_date بأكتر من
+    يومين بينقفل وبينطبّق على حساب التاجر. بيرجّع عدد الاشتراكات المقفولة."""
+    from ..models import ZidSubscription
+
+    cutoff = (now or timezone.now()) - EXPIRY_GRACE
+    count = 0
+    for subscription in ZidSubscription.objects.filter(is_active=True, end_date__lt=cutoff):
+        subscription.is_active = False
+        subscription.last_event = "sweep.expired"
+        subscription.save(update_fields=["is_active", "last_event", "updated_at"])
+        connection = ZidConnection.objects.filter(store_id=subscription.store_id).select_related("merchant").first()
+        if connection is not None:
+            apply_subscription(connection, subscription)
+        count += 1
+    return count
 
 
 def apply_subscription(connection, subscription=None, new_period=False):

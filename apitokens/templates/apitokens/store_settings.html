@@ -40,6 +40,11 @@
         <input type="number" id="image_quota" name="image_quota" min="1" max="{{ limits.quota }}" required value="{{ form.image_quota }}" dir="ltr">
       </div>
       <div class="field">
+        <label for="chat_quota">{{ T.store_settings_chat_quota }}</label>
+        <input type="number" id="chat_quota" name="chat_quota" min="0" max="{{ limits.quota }}" required value="{{ form.chat_quota }}" dir="ltr">
+        <small>{{ T.store_settings_chat_quota_note }}</small>
+      </div>
+      <div class="field">
         <label for="period">{{ T.store_settings_period }}</label>
         <select id="period" name="period">
           {% for value, display in periods %}

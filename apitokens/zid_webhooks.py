@@ -44,7 +44,9 @@ def app_webhook(request):
         zid_service.deactivate(
             store_id=str(payload.get("store_id") or ""), store_uuid=str(payload.get("store_uuid") or ""),
         )
-    elif event.startswith("app.market.subscription."):
+    elif event.startswith("app.market.subscription.") or (
+        event in zid_service.TRIAL_EVENTS and payload.get("plan_type") == zid_service.TRIAL_PLAN_TYPE
+    ):
         zid_service.record_subscription_event(payload)
     else:
         # authorized / install / rated / private.plan.request: التثبيت نفسه
