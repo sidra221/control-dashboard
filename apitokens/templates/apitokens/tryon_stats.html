@@ -1,7 +1,7 @@
 {% extends "apitokens/base.html" %}
 {% load tryon_chart %}
 
-{% block title %}{{ T.tryon_stats_title_prefix }}{{ merchant.label }} — Control{% endblock %}
+{% block title %}{{ T.tryon_stats_title_prefix }}{{ merchant.label }} — {{ PRODUCT_NAME }}{% endblock %}
 {% block page_title %}{{ T.tryon_stats_title_prefix }}{{ merchant.label }}{% endblock %}
 {% block page_sub %}{{ T.tryon_stats_sub }}{% endblock %}
 {% block header_links %}
