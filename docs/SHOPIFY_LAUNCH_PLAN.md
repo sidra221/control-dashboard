@@ -67,6 +67,6 @@
 
 ## 8. ملاحظات التنفيذ
 
-- الكود: `apitokens/services/shopify.py` (قسم التطبيق العام)، `shopify_views.py`، `shopify_webhooks.app_webhook`، الهجرة `0027_shopify_public_app`. الاختبارات: `test_shopify_oauth.py`, `test_shopify_webhooks_app.py`.
+- الكود: `apitokens/services/shopify.py` (قسم التطبيق العام)، `shopify_views.py`، `shopify_webhooks.app_webhook`، الهجرة `0028_shopify_public_app`. الاختبارات: `test_shopify_oauth.py`, `test_shopify_webhooks_app.py`.
 - webhook المنتجات القديم `/webhooks/shopify/<token>/` بيستخدم `SHOPIFY_API_SECRET` إذا ما في secret للربط (متاجر OAuth).
 - **غير مُختبر ضد Shopify حقيقي** (بلا بيانات اعتماد): صيغة طلب refresh (`grant_type=refresh_token`) وبارامترات OAuth مبنية على التوثيق العام وبعض التفاصيل (مثل grant_type للـ refresh) لازم تتأكد على development store. شكل payload لـ `app_subscriptions/update` مبني على التوثيق/المجتمع (`app_subscription.{admin_graphql_api_id,name,status}`).

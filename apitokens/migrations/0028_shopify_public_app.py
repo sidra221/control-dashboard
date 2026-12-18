@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('apitokens', '0026_chat_quota'),
+        ('apitokens', '0027_salla_subscription'),
     ]
 
     operations = [
