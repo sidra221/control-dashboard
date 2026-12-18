@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "position": {
+      "label": "Widget position",
+      "right": "Right",
+      "left": "Left"
+    }
+  }
+}
