@@ -308,6 +308,29 @@ class SallaConnection(models.Model):
         return f"{self.store_name or self.salla_merchant_id} ({self.merchant.label})"
 
 
+class SallaSubscription(models.Model):
+    """آخر حالة لاشتراك متجر سلة بباقاتنا. منفصل عن الربط لأنه إشعار الاشتراك
+    ممكن يوصل قبل app.store.authorize (أو بعد إلغاء التطبيق)."""
+
+    salla_merchant_id = models.CharField(max_length=32, unique=True)
+    subscription_id = models.CharField(max_length=32, blank=True, default="")
+    plan_name = models.CharField("الباقة", max_length=120, blank=True, default="")
+    plan_type = models.CharField(max_length=32, blank=True, default="")
+    price = models.CharField("السعر قبل الضريبة", max_length=32, blank=True, default="")
+    is_trial = models.BooleanField("تجربة مجانية", default=False)
+    is_active = models.BooleanField("الاشتراك فعّال", default=False)
+    end_date = models.DateTimeField(null=True, blank=True)
+    last_event = models.CharField(max_length=80, blank=True, default="")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "اشتراك سلة"
+        verbose_name_plural = "اشتراكات سلة"
+
+    def __str__(self):
+        return f"{self.salla_merchant_id} — {self.plan_name or '-'}"
+
+
 class ZidConnection(models.Model):
     """ربط تاجر (ApiToken) بمتجر زد. بينعمل لحاله بعد موافقة OAuth لما التاجر
     يفعّل تطبيقنا من متجر تطبيقات زد.

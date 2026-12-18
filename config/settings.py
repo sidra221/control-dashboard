@@ -181,6 +181,16 @@ SALLA_DEFAULT_IMAGE_QUOTA = int(os.environ.get("SALLA_DEFAULT_IMAGE_QUOTA", "10"
 # رصيد المحادثات الشهري (باقة Free = 100). 0 = بلا سقف.
 SALLA_DEFAULT_CHAT_QUOTA = int(os.environ.get("SALLA_DEFAULT_CHAT_QUOTA", "100"))
 
+# أرصدة باقات سلة. المفتاح اسم الباقة (plan_name) بدون حساسية للأحرف، أو سعرها
+# قبل الضريبة كرقم ("20" أو "14.99") لأنه plan_name ممكن يوصل فاضي بإشعارات سلة.
+SALLA_PLAN_QUOTAS = json.loads(
+    os.environ.get("SALLA_PLAN_QUOTAS", "") or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}'
+)
+SALLA_PLAN_CHAT_QUOTAS = json.loads(
+    os.environ.get("SALLA_PLAN_CHAT_QUOTAS", "")
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+)
+
 # تطبيق زد (من بوابة الشركاء partner.zid.sa ← General settings ← API keys).
 # التاجر بيضغط "تفعيل" بزد ← /zid/install/ ← موافقة OAuth ← /zid/callback/.
 ZID_CLIENT_ID = os.environ.get("ZID_CLIENT_ID", "").strip()

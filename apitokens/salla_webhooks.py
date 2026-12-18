@@ -42,7 +42,12 @@ def webhook(request):
         except salla_service.SallaError:
             logger.exception("salla_authorize_failed merchant=%s", salla_merchant_id)
             return HttpResponse(status=400)
+        # اشتراك وصل قبل التركيب: منطبّقه هلأ (بدون تصفير الرصيد).
+        salla_service.apply_subscription(connection)
         start_initial_sync(connection.pk)
+        return HttpResponse(status=200)
+    if salla_service.is_subscription_event(event):
+        salla_service.record_subscription_event(payload)
         return HttpResponse(status=200)
     if event == "app.uninstalled":
         salla_service.deactivate(salla_merchant_id)
