@@ -416,9 +416,17 @@ class ShopifyConnection(models.Model):
         help_text="الدومين اللي بيشوفه الزبون (مش myshopify) — لروابط المنتجات",
     )
     api_secret = models.CharField(
-        "API Secret", max_length=255,
-        help_text="من إعدادات التطبيق الخاص بـ Shopify — بيستخدم للتحقق من الـ webhooks",
+        "API Secret", max_length=255, blank=True, default="",
+        help_text=(
+            "من إعدادات التطبيق الخاص بـ Shopify — بيستخدم للتحقق من الـ webhooks. "
+            "فاضي لمتاجر التطبيق العام (بنستخدم SHOPIFY_API_SECRET)."
+        ),
     )
+    # تثبيت التطبيق العام (OAuth): توكن منتهي (ساعة) + refresh token (90 يوم).
+    refresh_token = models.CharField(max_length=255, blank=True, default="")
+    refresh_token_expires_at = models.DateTimeField(null=True, blank=True)
+    scopes = models.CharField(max_length=512, blank=True, default="")
+    uninstalled_at = models.DateTimeField("تاريخ إلغاء التثبيت", null=True, blank=True)
     is_active = models.BooleanField("فعّال", default=True)
     last_synced_at = models.DateTimeField("آخر مزامنة", null=True, blank=True)
     created_at = models.DateTimeField("تاريخ الربط", auto_now_add=True)
@@ -429,6 +437,26 @@ class ShopifyConnection(models.Model):
 
     def __str__(self):
         return f"{self.shop_domain} ({self.merchant.label})"
+
+
+class ShopifySubscription(models.Model):
+    """آخر حالة لاشتراك متجر بباقاتنا على Shopify (app_subscriptions/update).
+    منفصل عن الربط حتى يوصل الحدث بأي ترتيب. الاسم = اسم الباقة (Free/Starter/Growth/Pro)."""
+
+    shop_domain = models.CharField(max_length=255, unique=True)
+    subscription_id = models.CharField(max_length=128, blank=True, default="")
+    plan_name = models.CharField("الباقة", max_length=120, blank=True, default="")
+    status = models.CharField(max_length=32, blank=True, default="")
+    is_active = models.BooleanField("الاشتراك فعّال", default=False)
+    last_event = models.CharField(max_length=80, blank=True, default="")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "اشتراك Shopify"
+        verbose_name_plural = "اشتراكات Shopify"
+
+    def __str__(self):
+        return f"{self.shop_domain} — {self.plan_name or '-'} ({self.status or '-'})"
 
 
 def generate_webhook_secret():

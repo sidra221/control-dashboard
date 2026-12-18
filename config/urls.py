@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apitokens import demo_views, landing_views
-from apitokens import salla_webhooks, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
+from apitokens import salla_webhooks, shopify_views, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
 
 admin.site.site_header = "Control — kie.ai Tokens"
 admin.site.site_title = "Control"
@@ -17,6 +17,12 @@ urlpatterns = [
     path("widget/page-product/", widget_views.page_product, name="widget-page-product"),
     path("widget/salla-key/<str:store_id>/", widget_views.salla_store_key, name="widget-salla-key"),
     path("widget/zid-key/", widget_views.zid_store_key, name="widget-zid-key"),
+    # webhooks التطبيق العام (خصوصية، uninstall، اشتراكات) — قبل مسار <token> حتى ما يبتلعها.
+    path("webhooks/shopify/app/", shopify_webhooks.app_webhook, name="shopify-app-webhook"),
+    path("shopify/app/", shopify_views.launch, name="shopify-app"),
+    path("shopify/install/", shopify_views.launch, name="shopify-install"),
+    path("shopify/callback/", shopify_views.callback, name="shopify-callback"),
+    path("shopify/portal/", shopify_views.portal_entry, name="shopify-portal-entry"),
     path(
         "webhooks/shopify/<str:token>/",
         shopify_webhooks.product_webhook,

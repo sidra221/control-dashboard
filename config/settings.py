@@ -208,6 +208,22 @@ ZID_PLAN_QUOTAS = json.loads(
     os.environ.get("ZID_PLAN_QUOTAS", "") or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}'
 )
 
+# تطبيق Shopify العام (Dev Dashboard / Partner). الـ secret بيوقّع webhooks التطبيق
+# وطلبات OAuth. فاضي = نقاط التطبيق العام بترجع 503 (الربط اليدوي القديم مش متأثر).
+SHOPIFY_CLIENT_ID = os.environ.get("SHOPIFY_CLIENT_ID", "").strip()
+SHOPIFY_API_SECRET = os.environ.get("SHOPIFY_API_SECRET", "").strip()
+SHOPIFY_SCOPES = os.environ.get("SHOPIFY_SCOPES", "read_products,read_orders,read_legal_policies").strip()
+SHOPIFY_DEFAULT_IMAGE_QUOTA = int(os.environ.get("SHOPIFY_DEFAULT_IMAGE_QUOTA", "10"))
+SHOPIFY_DEFAULT_CHAT_QUOTA = int(os.environ.get("SHOPIFY_DEFAULT_CHAT_QUOTA", "100"))
+# الباقات بحسب الاسم متل ما بتتعرّف ببوابة Shopify (docs/PRICING.md).
+SHOPIFY_PLAN_QUOTAS = json.loads(
+    os.environ.get("SHOPIFY_PLAN_QUOTAS", "") or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}'
+)
+SHOPIFY_PLAN_CHAT_QUOTAS = json.loads(
+    os.environ.get("SHOPIFY_PLAN_CHAT_QUOTAS", "")
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+)
+
 # إيميل الدعم اللي بيظهر بصفحة سياسة الخصوصية (/privacy/).
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "").strip()
 # رقم واتساب التواصل (بصيغة دولية بدون +) — بيظهر بالصفحة التسويقية /welcome/.
