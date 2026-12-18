@@ -32,7 +32,7 @@
 | G5 `app_subscriptions/update` + ربط الباقات بالرصيد (ShopifySubscription) | **منفّذ** |
 | G6 تنظيف بيانات المتجر عند `shop/redact` وبيانات الزبون عند `customers/redact` | **منفّذ** |
 | G7 Billing: إنشاء الاشتراك | **قرار**: Managed Pricing (أقل كود، الباقات تُعرَّف في Partner Dashboard بنفس الأسماء Free/Starter/Growth/Pro، الـ webhook يصلنا). بديل Manual: `appSubscriptionCreate` + `returnUrl` + `test:true` للاختبار، لم يُبنَ. |
-| G8 Theme app extension (app embed block) لتركيب الودجت | **غير منفّذ** — مشروع Shopify CLI منفصل (القسم 5) |
+| G8 Theme app extension (app embed block) لتركيب الودجت | **Scaffold جاهز** في `shopify-app/` (غير مُختبر على Shopify CLI ولا متجر حقيقي؛ القسم 5) |
 | G9 Embedded UI + session tokens | **قرار**: نبدأ بـ `embedded = false` (رابط التطبيق يفتح لوحة PEPLO بتبويب جديد، يتحقق من HMAC لرابط الإطلاق). إذا رفضتها المراجعة: shell صغير بـ App Bridge + token exchange. |
 | G10 Listing: سياسة خصوصية `/privacy/` و`/terms/` موجودتين؛ ناقص: لقطات شاشة، screencast، demo store، emergency contact، SUPPORT_EMAIL مضبوط |  بشري |
 | G11 مراجعة نص `/privacy/` ليذكر Shopify وسياسة الاحتفاظ والحذف (30 يوم) | بشري/مراجعة |
@@ -47,13 +47,13 @@
 
 1. (كود، تم) G1-G6 + اختبارات.
 2. (بشري) إنشاء التطبيق في Partner Dashboard / Dev Dashboard وتعبئة `SHOPIFY_*` (القسم 6). تحديث `.env` الإنتاج.
-3. (مشروع CLI) `shopify app init` ملف toml: scopes `read_products,read_orders,read_legal_policies`، `embedded=false`، `redirect_urls`، `compliance_topics` + `app/uninstalled` + `app_subscriptions/update` للـ uri أعلاه، ثم `shopify app deploy`.
-4. (CLI) Theme app extension (القسم 5).
-5. (كود لاحق) endpoint `widget/shopify-key/<shop>/` يشبه `salla-key` حتى الـ embed block يجلب مفتاح الودجت من النطاق (لم يُبنَ لأن لا مستهلك له قبل الخطوة 4).
+3. (مشروع CLI، قالب جاهز `shopify-app/shopify.app.toml` بـ placeholders) `shopify app init` ملف toml: scopes `read_products,read_orders,read_legal_policies`، `embedded=false`، `redirect_urls`، `compliance_topics` + `app/uninstalled` + `app_subscriptions/update` للـ uri أعلاه، ثم `shopify app deploy`.
+4. (CLI، scaffold تم، يحتاج `shopify app deploy` واختبار) Theme app extension (القسم 5).
+5. (كود، تم) endpoint `/widget/shopify-key/?shop=<x>.myshopify.com` + اختبارات `test_widget_shopify_key.py`.
 6. اختبار على development store: تثبيت، uninstall، reinstall، تغيير باقة (test charge)، `shopify app webhook trigger` للمواضيع الثلاثة.
 7. تعبئة الإدراج + بيانات المراجعة + screencast، ثم التقديم. توقّع جولات مراجعة.
 
-## 5. Theme app extension (مخطط فقط، لا يُزيَّف)
+## 5. Theme app extension (scaffold في `shopify-app/`، لم يُختبر)
 
 `extensions/peplo-widget/` بمشروع Shopify CLI: `shopify.extension.toml` (type=theme), `blocks/peplo_embed.liquid` بـ `{% schema %}` target `body` (App embed)، يحقن `<script src="https://<SITE_BASE_URL>/static/...widget.js" defer>` مع `data-shop="{{ shop.permanent_domain }}"`، والودجت يجلب store key من الخطوة 4-5. التاجر يفعّل الـ embed من Theme editor (نضع deep link: `https://{shop}/admin/themes/current/editor?context=apps&activateAppId={client_id}/peplo_embed`). التحقق من تعديل ودجت JS ليدعم `data-shop` مطلوب.
 
@@ -70,3 +70,9 @@
 - الكود: `apitokens/services/shopify.py` (قسم التطبيق العام)، `shopify_views.py`، `shopify_webhooks.app_webhook`، الهجرة `0028_shopify_public_app`. الاختبارات: `test_shopify_oauth.py`, `test_shopify_webhooks_app.py`.
 - webhook المنتجات القديم `/webhooks/shopify/<token>/` بيستخدم `SHOPIFY_API_SECRET` إذا ما في secret للربط (متاجر OAuth).
 - **غير مُختبر ضد Shopify حقيقي** (بلا بيانات اعتماد): صيغة طلب refresh (`grant_type=refresh_token`) وبارامترات OAuth مبنية على التوثيق العام وبعض التفاصيل (مثل grant_type للـ refresh) لازم تتأكد على development store. شكل payload لـ `app_subscriptions/update` مبني على التوثيق/المجتمع (`app_subscription.{admin_graphql_api_id,name,status}`).
+
+### حالة القسم 5 (2026-12-18)
+
+- منفّذ: `shopify-app/extensions/peplo-widget/` (toml، `blocks/peplo_embed.liquid` بـ target `body`، locales en/ar)، والـ block يستدعي `/widget/shopify-key/` ثم يحقن `embed.js` مع `data-store-key` (لا حاجة لتعديل embed.js، ما في `data-shop`). الأوامر في `shopify-app/README.md`.
+- تم التحقق من shopify.dev: بنية المجلدات، `type = "theme"`، targets (`head`/`compliance_head`/`body` للـ embed)، مفاتيح الـ schema، deep link `context=apps&activateAppId={client_id}/{handle}`، صيغة `shopify.app.toml` و`compliance_topics`.
+- **لم يُتحقق/لم يُختبر:** (1) تشغيل CLI فعلياً أو deploy أو التثبيت على متجر؛ (2) ترجمة `t:` لعناوين settings بالـ schema (الوثائق لا تشرح الصيغة والمنتدى فيه تقارير مشاكل؛ اسم الـ block حرفي عمداً)؛ (3) أن `app_subscriptions/update` مسموح بالـ toml (الصفحة تعرضه كمثال فقط)؛ (4) `api_version = "2026-10"` كأحدث إصدار مستقر؛ (5) أسماء ملفات locales (`en.default.json`، `ar.json`، `ar.schema.json`) مستنتجة من أمثلة الوثائق؛ (6) deep link مع `/current` غير موثوق حسب المنتدى؛ (7) ما إذا كانت المراجعة تقبل `embedded = false` وfetch من الـ embed بدل app proxy.
