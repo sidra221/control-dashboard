@@ -1,26 +1,28 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="{{ LANG }}" dir="{{ DIR }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{% block title %}{{ T.portal_home_title }}{% endblock %}</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="{% static 'apitokens/landing/favicon.png' %}">
+<link rel="apple-touch-icon" href="{% static 'apitokens/landing/apple-touch-icon.png' %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f4f8;
-    --bg-soft: #eceefb;
+    --bg: #fbf6ec;
+    --bg-soft: #FBF1E1;
     --card: #ffffff;
-    --border: #e4e6ef;
-    --text: #1a1d29;
-    --muted: #6b7083;
-    --accent: #6366f1;
-    --accent-dark: #4f46e5;
-    --accent-soft: #eef0ff;
+    --border: #e6dccb;
+    --text: #2b1a22;
+    --muted: #6a5a5f;
+    --accent: #477571;
+    --accent-dark: #365a57;
+    --accent-soft: #FBF1E1;
     --on-accent: #ffffff;
+    --heading: #4F132B;
     --success-bg: #ecfdf5;
     --success-text: #047857;
     --warn-bg: #fffbeb;
@@ -28,22 +30,23 @@
     --error-bg: #fef2f2;
     --error-text: #b91c1c;
     --chart-orders: #059669;
-    --shadow: 0 1px 2px rgba(20, 20, 50, 0.04), 0 8px 24px -12px rgba(20, 20, 50, 0.10);
+    --shadow: 0 1px 2px rgba(79, 19, 43, 0.05), 0 8px 24px -12px rgba(79, 19, 43, 0.10);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #11121b;
-      --bg-soft: #171926;
-      --card: #191b28;
-      --border: #2b2e3f;
-      --text: #eef0f8;
-      --muted: #9095ab;
-      --accent: #818cf8;
-      --accent-dark: #a5b4fc;
-      --accent-soft: #23253a;
-      /* الأزرار الأساسية بالداكن فاتحة (lavender): نص أبيض عليها ما بينقرا */
-      --on-accent: #1e1b4b;
+      --bg: #121918;
+      --bg-soft: #18221f;
+      --card: #1a2321;
+      --border: #2c3a37;
+      --text: #f6eddc;
+      --muted: #a8b5b1;
+      --accent: #86b9b4;
+      --accent-dark: #a9d3ce;
+      --accent-soft: #223532;
+      /* الأزرار الأساسية بالداكن فاتحة (تيل فاتح): نص أبيض عليها ما بينقرا */
+      --on-accent: #10201e;
+      --heading: #f6eddc;
       --success-bg: #082f24;
       --success-text: #34d399;
       --warn-bg: #3a2a08;
@@ -62,7 +65,7 @@
       radial-gradient(1200px 400px at 50% -120px, var(--bg-soft), transparent),
       var(--bg);
     color: var(--text);
-    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
     padding: 32px 16px 64px;
     line-height: 1.5;
   }
@@ -75,11 +78,11 @@
   }
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .brand-mark {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 18px; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; background: #4F132B;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
+  .brand-mark img { height: 32px; width: auto; display: block; }
+  header h1, .card h2 { color: var(--heading); }
   header h1 { font-size: 20px; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
   header .sub { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
   .header-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -89,7 +92,7 @@
     cursor: pointer; border: none; background: var(--card); color: var(--muted);
     font-size: 12.5px; font-weight: 600; padding: 8px 12px; transition: all .15s ease;
   }
-  .lang-switch button.active { background: var(--accent); color: #fff; }
+  .lang-switch button.active { background: var(--accent); color: var(--on-accent); }
   .lang-switch button:not(.active):hover { color: var(--accent); }
   .logout-form { margin: 0; }
   .btn-ghost {
@@ -185,7 +188,7 @@
 <div class="wrap">
   {% block header %}<header>
     <div class="brand">
-      <div class="brand-mark">C</div>
+      <div class="brand-mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="PEPLO" width="275" height="260"></div>
       <div>
         <h1>{% block page_title %}{{ T.portal_home_title }}{% endblock %}</h1>
         <p class="sub">{% block page_sub %}{% endblock %}</p>
