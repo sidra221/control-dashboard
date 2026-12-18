@@ -1,0 +1,55 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#2B1A1F;font-family:"Noto Kufi Arabic",system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px}h1{font-size:24px;margin:0 0 6px}.sub{color:#5A4248;margin-bottom:26px}
+.blk{margin-bottom:56px}.blk>h2{font-size:19px;border-bottom:2px solid #F6DDB6;padding-bottom:6px;margin:0 0 22px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+h3{margin:0 0 6px;font-size:19px}p{margin:0;font-size:15px;color:#5A4248;line-height:1.85}
+svg{display:block}
+/* A: نظيف — أيقونة مربعة ملونة صلبة */
+.A .c{background:#fff;border:1px solid rgba(79,19,43,.14);border-radius:22px;padding:28px 22px 30px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.A .c:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(79,19,43,.5)}
+.A .i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;margin-bottom:18px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.A .c:hover .i{transform:rotate(-8deg) scale(1.08)}
+/* B: بلوكات ألوان صلبة (bento) */
+.B .g{grid-template-columns:repeat(4,1fr)}
+.B .c{border-radius:26px;padding:28px 22px 30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.B .c h3,.B .c p{color:inherit}.B .c p{opacity:.88}
+.B .i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);margin-bottom:46px}
+.B .c:nth-child(1){background:#4F132B;color:#FBF1E1}
+.B .c:nth-child(2){background:#477571;color:#fff}
+.B .c:nth-child(3){background:#F7E0C2;color:#4F132B}.B .c:nth-child(3) .i{background:rgba(79,19,43,.1)}
+.B .c:nth-child(4){background:#7A2A45;color:#FBF1E1}
+.B .c::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.12);inset:auto auto -50px -40px}
+.B .c:nth-child(3)::after{border-color:rgba(79,19,43,.1)}
+/* C: أيقونة نص خارج البطاقة + رقم */
+.C .g{padding-top:34px}
+.C .c{background:#fff;border:1px solid rgba(79,19,43,.14);border-radius:22px;padding:48px 22px 28px;position:relative;text-align:center}
+.C .i{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 7px #fff,0 14px 24px -10px rgba(79,19,43,.5)}
+.C .c::before{content:attr(data-n);position:absolute;top:10px;right:16px;font-weight:700;font-size:26px;color:rgba(79,19,43,.1)}
+.tag{display:inline-block;background:#2B1A1F;color:#fff;font-weight:700;font-size:13px;padding:3px 14px;border-radius:999px;margin-bottom:14px}
+</style></head><body><div class="wrap">
+<h1>3 اتجاهات لبطاقات "لأصحاب المتاجر"</h1><p class="sub">نفس المحتوى، وكل اتجاه بتصميم مختلف. أيقونات بألوان من هوية PEPLO (خمري، تيل، توتي).</p>
+
+<div class="blk A"><span class="tag">أ · نظيف وبسيط</span><h2>بطاقات بيضا + أيقونة مربعة بلون صلب، وحركة عند المرور</h2><div class="g">
+<div class="c"><div class="i" style="background:#4F132B"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>مبيعات أكثر</h3><p>التردد من أكبر ما يوقف الشراء أونلاين. حين يرى العميل القطعة عليه، تتحول «ربما» إلى «بدّي أشتريه».</p></div>
+<div class="c"><div class="i" style="background:#477571"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><h3>عميل يحب ما اشتراه</h3><p>لحظة يرى نفسه أنيقاً في القطعة هي لحظة الحب. PEPLO يمنحه هذه اللحظة قبل أن يدفع، لا بعد أن يستلم.</p></div>
+<div class="c"><div class="i" style="background:#B4506C"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M8 12l3 3 5-6"/></svg></div><h3>مرتجعات أقل</h3><p>كل مرتجع شحنة ذهاب وعودة وهامش ربح يضيع. حين يعرف العميل شكل القطعة عليه مسبقاً، تقل المفاجآت عند الاستلام.</p></div>
+<div class="c"><div class="i" style="background:#2F4F5C"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v11"/><path d="M9 21h6"/></svg></div><h3>سهلة كدبوس الكتف</h3><p>كما كان دبوس واحد يكفي لتثبيت البيبلوس: سطر واحد في موقعك، والمساعد يقرأ منتجاتك ويظهر لعملائك.</p></div>
+</div></div>
+
+<div class="blk B"><span class="tag">ب · بلوكات ألوان صلبة</span><h2>كل بطاقة بلون كامل (خمري، تيل، كريمي، توتي) ونص فاتح</h2><div class="g">
+<div class="c"><div class="i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><h3>مبيعات أكثر</h3><p>حين يرى العميل القطعة عليه، تتحول «ربما» إلى «بدّي أشتريه».</p></div></div>
+<div class="c"><div class="i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><div><h3>عميل يحب ما اشتراه</h3><p>يرى نفسه أنيقاً في القطعة قبل أن يدفع، لا بعد أن يستلم.</p></div></div>
+<div class="c"><div class="i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M8 12l3 3 5-6"/></svg></div><div><h3>مرتجعات أقل</h3><p>حين يعرف العميل شكل القطعة عليه مسبقاً، تقل المفاجآت عند الاستلام.</p></div></div>
+<div class="c"><div class="i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v11"/><path d="M9 21h6"/></svg></div><div><h3>سهلة كدبوس الكتف</h3><p>سطر واحد في موقعك، والمساعد يقرأ منتجاتك ويظهر لعملائك.</p></div></div>
+</div></div>
+
+<div class="blk C"><span class="tag">ج · أيقونة طالعة فوق البطاقة</span><h2>الأيقونة بدائرة ملونة نص خارج البطاقة، ورقم باهت بالزاوية</h2><div class="g">
+<div class="c" data-n="٠١"><div class="i" style="background:#4F132B"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>مبيعات أكثر</h3><p>حين يرى العميل القطعة عليه، تتحول «ربما» إلى «بدّي أشتريه».</p></div>
+<div class="c" data-n="٠٢"><div class="i" style="background:#477571"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><h3>عميل يحب ما اشتراه</h3><p>يرى نفسه أنيقاً في القطعة قبل أن يدفع، لا بعد أن يستلم.</p></div>
+<div class="c" data-n="٠٣"><div class="i" style="background:#B4506C"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M8 12l3 3 5-6"/></svg></div><h3>مرتجعات أقل</h3><p>حين يعرف العميل شكل القطعة عليه مسبقاً، تقل المفاجآت عند الاستلام.</p></div>
+<div class="c" data-n="٠٤"><div class="i" style="background:#2F4F5C"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v11"/><path d="M9 21h6"/></svg></div><h3>سهلة كدبوس الكتف</h3><p>سطر واحد في موقعك، والمساعد يقرأ منتجاتك ويظهر لعملائك.</p></div>
+</div></div>
+</div></body></html>
