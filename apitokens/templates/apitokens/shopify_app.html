@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ PRODUCT_NAME }}</title>
+<style>
+  body { margin: 0; background: #f6f6fb; color: #1d1b2e; font-family: "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 520px; margin: 64px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 4px 24px rgba(0,0,0,.06); }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #6b6880; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    {% if error == "not_configured" %}
+      <h1>{{ PRODUCT_NAME }} is temporarily unavailable</h1>
+      <p>Please try again later.</p>
+    {% elif error == "denied" %}
+      <h1>Permissions were not approved</h1>
+      <p>{{ PRODUCT_NAME }} needs to read your products to recommend them to your customers. Please reinstall the app from Shopify to try again.</p>
+    {% elif error == "session" %}
+      <h1>Please open {{ PRODUCT_NAME }} from your Shopify admin</h1>
+      <p>Go to Apps in your Shopify admin and open {{ PRODUCT_NAME }}.</p>
+    {% elif error == "exchange" %}
+      <h1>Installation could not be completed</h1>
+      <p>Something went wrong while connecting your store. Please try again from your Shopify admin.</p>
+    {% else %}
+      <h1>This link is invalid or has expired</h1>
+      <p>Please open {{ PRODUCT_NAME }} again from your Shopify admin.</p>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

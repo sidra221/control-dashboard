@@ -36,7 +36,7 @@ class ProductAdmin(admin.ModelAdmin):
 @admin.register(ShopifyConnection)
 class ShopifyConnectionAdmin(admin.ModelAdmin):
     list_display = ("shop_domain", "merchant", "is_active", "last_synced_at", "created_at")
-    exclude = ("access_token", "token_expires_at")
+    exclude = ("access_token", "token_expires_at", "refresh_token", "refresh_token_expires_at")
     list_filter = ("is_active",)
     search_fields = ("shop_domain", "merchant__label")
     readonly_fields = ("last_synced_at", "created_at")
