@@ -33,7 +33,7 @@
 | G6 تنظيف بيانات المتجر عند `shop/redact` وبيانات الزبون عند `customers/redact` | **منفّذ** |
 | G7 Billing: إنشاء الاشتراك | **قرار**: Managed Pricing (أقل كود، الباقات تُعرَّف في Partner Dashboard بنفس الأسماء Free/Starter/Growth/Pro، الـ webhook يصلنا). بديل Manual: `appSubscriptionCreate` + `returnUrl` + `test:true` للاختبار، لم يُبنَ. |
 | G8 Theme app extension (app embed block) لتركيب الودجت | **Scaffold جاهز** في `shopify-app/` (غير مُختبر على Shopify CLI ولا متجر حقيقي؛ القسم 5) |
-| G9 Embedded UI + session tokens | **قرار**: نبدأ بـ `embedded = false` (رابط التطبيق يفتح لوحة PEPLO بتبويب جديد، يتحقق من HMAC لرابط الإطلاق). إذا رفضتها المراجعة: shell صغير بـ App Bridge + token exchange. |
+| G9 Embedded UI + session tokens | **قرار**: نبدأ بـ `embedded = false` (رابط التطبيق يفتح لوحة PEPLO بتبويب جديد، يتحقق من HMAC لرابط الإطلاق). إذا رفضتها المراجعة: shell صغير بـ App Bridge + token exchange. التقييم الكامل: docs/SHOPIFY_EMBEDDED_ASSESSMENT.md. |
 | G10 Listing: سياسة خصوصية `/privacy/` و`/terms/` موجودتين؛ ناقص: لقطات شاشة، screencast، demo store، emergency contact، SUPPORT_EMAIL مضبوط |  بشري |
 | G11 مراجعة نص `/privacy/` ليذكر Shopify وسياسة الاحتفاظ والحذف (30 يوم) | بشري/مراجعة |
 | G12 مسار `customers/data_request`: لا نخزّن هوية زبون Shopify (الـ widget يستخدم session_id مجهول)، فقط نربط المحادثات بأرقام الطلبات. نسجّل الطلب ونرد 200؛ التسليم للتاجر يدوي (إيميل) إن وُجدت محادثات | منفّذ جزئياً |
