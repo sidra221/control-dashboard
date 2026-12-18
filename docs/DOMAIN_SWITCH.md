@@ -13,6 +13,19 @@
 - أضيفوا `peplo-ai.com` لـ `server_name` (أو block جديد بنفس الإعدادات: `X-Real-IP` و`X-Forwarded-Proto` و`Host` والـ timeouts الطويلة لتجربة اللبس — راجعوا OPERATIONS.md).
 - **لا** تحوّلوا الدومين القديم بـ 301 هلق: الودجت وwebhooks بتستدعيه.
 
+### أوامر جاهزة (تنفّذ بعد ما `dig +short peplo-ai.com` يرجّع IP السيرفر)
+على السيرفر، الإعداد الحالي بـ `/etc/nginx/sites-enabled/control-dashboard` (block للدومين القديم فيه `/static/` وحد embed.js بكاش 5 دقائق وproxy لـ `127.0.0.1:8002`). أسهل طريقة: انسخوا الملف لملف جديد بنفس المحتوى باسم `peplo`، وبدّلوا `server_name` فقط، واحذفوا أسطر `ssl_*` اللي بيديرها certbot، ثم:
+```bash
+cp /etc/nginx/sites-enabled/control-dashboard /etc/nginx/sites-available/peplo
+# عدّلوا peplo: server_name peplo-ai.com www.peplo-ai.com; وشيلوا أسطر listen 443/ssl_* والـ block تبع 301
+ln -s /etc/nginx/sites-available/peplo /etc/nginx/sites-enabled/peplo
+nginx -t && systemctl reload nginx
+certbot --nginx -d peplo-ai.com -d www.peplo-ai.com
+nginx -t && systemctl reload nginx
+curl -sI https://peplo-ai.com/privacy/ | head -1
+```
+(إذا الدومين خلف Cloudflare proxy، شهادة certbot بتحتاج DNS مباشر أو تحدي DNS؛ أو استخدموا Cloudflare Full (strict) مع شهادة Origin.)
+
 ## 3) `.env` الإنتاج
 ```
 DJANGO_ALLOWED_HOSTS=peplo-ai.com,control.datarecovery-sa.com,localhost,127.0.0.1
