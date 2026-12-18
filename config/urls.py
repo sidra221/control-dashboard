@@ -16,6 +16,7 @@ urlpatterns = [
     path("widget/event/", widget_views.event, name="widget-event"),
     path("widget/page-product/", widget_views.page_product, name="widget-page-product"),
     path("widget/salla-key/<str:store_id>/", widget_views.salla_store_key, name="widget-salla-key"),
+    path("widget/shopify-key/", widget_views.shopify_store_key, name="widget-shopify-key"),
     path("widget/zid-key/", widget_views.zid_store_key, name="widget-zid-key"),
     # webhooks التطبيق العام (خصوصية، uninstall، اشتراكات) — قبل مسار <token> حتى ما يبتلعها.
     path("webhooks/shopify/app/", shopify_webhooks.app_webhook, name="shopify-app-webhook"),
