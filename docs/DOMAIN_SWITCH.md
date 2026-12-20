@@ -49,3 +49,9 @@ Webhook URL = `https://peplo-ai.com/webhooks/salla/`، وسنيبت التطبي
 - `https://peplo-ai.com/privacy/` و`/terms/` و`/welcome/` بيفتحوا، `/static/apitokens/embed.js` بينزل.
 - محادثة قصيرة بالودجت على متجر تجريبي عبر السنيبت الجديد.
 - بعد ما كل شي ينتقل بأسبوعين: قرّروا إذا بدكم تسكّرون الدومين القديم.
+
+## الحالة (2026-12-20)
+- DNS (A لـ `peplo-ai.com` و`www`) موجّه للسيرفر. nginx (`/etc/nginx/sites-available/peplo`) وشهادة Let's Encrypt (تنتهي 2027-03-20، تجديد تلقائي) شغّالين. `.env` محدّث (ALLOWED_HOSTS وCSRF وSITE_BASE_URL وPRODUCT_NAME).
+- سلة: رابط الـ webhook والسنيبت اتبدّلوا لـ `https://peplo-ai.com` (محفوظين ببوابة الشركاء).
+- باقي: زد (بانتظار بيانات الشراكة)، شوبيفاي (بانتظار حساب الشركاء)، وكاش Cloudflare لو لزم.
+- الدومين القديم لسا شغّال بالتوازي.
