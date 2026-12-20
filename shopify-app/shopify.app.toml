@@ -8,7 +8,7 @@
 client_id = "REPLACE_WITH_CLIENT_ID"
 name = "PEPLO"
 # Placeholder: your PEPLO server base URL (same value as SITE_BASE_URL).
-application_url = "https://peplo.example.com/shopify/app/"
+application_url = "https://peplo-ai.com/shopify/app/"
 embedded = false
 
 [access_scopes]
@@ -16,7 +16,7 @@ embedded = false
 scopes = "read_products,read_orders,read_legal_policies"
 
 [auth]
-redirect_urls = ["https://peplo.example.com/shopify/callback/"]
+redirect_urls = ["https://peplo-ai.com/shopify/callback/"]
 
 [webhooks]
 # Verify the current stable version on shopify.dev before deploying.
@@ -27,4 +27,4 @@ api_version = "2026-10"
   [[webhooks.subscriptions]]
   topics = ["app/uninstalled", "app_subscriptions/update"]
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-  uri = "https://peplo.example.com/webhooks/shopify/app/"
+  uri = "https://peplo-ai.com/webhooks/shopify/app/"
