@@ -44,6 +44,14 @@
     <h2>الحماية والاحتفاظ</h2>
     <p>تُنقل البيانات عبر اتصال مشفّر (HTTPS)، وتُحفظ مفاتيح الوصول إلى متجرك على خوادمنا فقط. نحتفظ ببيانات المتجر طوال مدة استخدامه للخدمة، أما محادثات الزبائن وسجلات تجربة اللبس فتُحذف تلقائياً بعد مرور اثني عشر شهراً، وتُحذف رموز التحقق بعد استخدامها بمدة وجيزة. عند إلغاء تثبيت التطبيق نوقف الخدمة ونحذف مفاتيح الوصول فوراً، ويمكن للتاجر طلب حذف بيانات متجره بالكامل في أي وقت.</p>
 
+    <h2 id="platforms">المتاجر ومنصات التجارة وطلبات الحذف</h2>
+    <p>يتصل {{ PRODUCT_NAME }} بمتجرك عبر منصات التجارة (سلة وزد وShopify) وبالصلاحيات التي توافق عليها عند التثبيت فقط. لا نخزّن هوية الزبون (الاسم أو البريد أو الهاتف)، فالمحادثات تُربط بمعرّف جلسة مجهول، ونحتفظ لأغراض منع إساءة الاستخدام بمعرّف مجهول وبصمة مشفّرة (hash) لعنوان الشبكة في سجلات تجربة اللبس.</p>
+    <ul>
+      <li><strong>إلغاء التثبيت:</strong> نوقف الخدمة ونلغي مفاتيح الوصول فور وصول إشعار الإلغاء من المنصة.</li>
+      <li><strong>حذف بيانات المتجر:</strong> بعد إلغاء التثبيت، أو عند وصول طلب حذف بيانات المتجر من المنصة (في Shopify يصل بعد نحو 48 ساعة من الإلغاء)، نحذف الربط والمنتجات والمحادثات وسجلات تجربة اللبس الخاصة بالمتجر. ننفّذ الحذف خلال 30 يوماً كحد أقصى من طلب الحذف.</li>
+      <li><strong>طلبات الزبائن (Shopify):</strong> عند وصول طلب حذف بيانات زبون نمسح محادثاته المرتبطة بأرقام الطلبات المحددة ونزيل معرّفه المجهول وبصمة الشبكة من سجلات التجربة. وعند طلب الاطلاع على بيانات زبون نسجّل الطلب ونزوّد التاجر بما لدينا مرتبطاً بأرقام الطلبات.</li>
+    </ul>
+
     <h2 id="tryon">معالجة صور تجربة اللبس</h2>
     <p>تتيح خاصية «تجربة اللبس» للعميل رفع صورته لرؤية المنتج عليه. وفيما يلي كيف نعالج الصور التي يرفعها العملاء:</p>
     <ul>
@@ -80,6 +88,14 @@
 
     <h2>Security and retention</h2>
     <p>Data is transferred over HTTPS, and your store's access keys are kept on our servers only. We keep store data for as long as the store uses the service; shopper conversations and try-on records are deleted automatically after 12 months, and verification codes shortly after they are used. On uninstall we stop the service and delete the access keys immediately; merchants can request full deletion of their store's data at any time.</p>
+
+    <h2 id="platforms-en">Stores, commerce platforms and deletion requests</h2>
+    <p>{{ PRODUCT_NAME }} connects to your store through commerce platforms (Salla, Zid and Shopify), and only with the permissions you approve at install. We do not store shopper identity (name, email or phone): conversations are linked to an anonymous session ID, and for abuse prevention we keep an anonymous identifier and a hash of the network address in try-on logs.</p>
+    <ul>
+      <li><strong>Uninstall:</strong> we stop the service and revoke access keys as soon as the platform's uninstall notice arrives.</li>
+      <li><strong>Store data deletion:</strong> after uninstall, or when the platform's store-data deletion request arrives (on Shopify, about 48 hours after uninstall), we delete the store's connection, products, conversations and try-on records. We complete deletion within 30 days of the request at the latest.</li>
+      <li><strong>Shopper requests (Shopify):</strong> on a shopper data-deletion request we clear the conversations linked to the order numbers given and remove the anonymous identifier and network hash from try-on logs. On a data-access request we record it and provide the merchant with what we hold, linked to those order numbers.</li>
+    </ul>
 
     <h2 id="tryon-en">Try-on photo processing</h2>
     <p>The try-on feature lets a shopper upload a photo to see a product on themselves. Here is how we handle the photos shoppers upload:</p>
