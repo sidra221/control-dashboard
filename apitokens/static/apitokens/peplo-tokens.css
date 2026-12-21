@@ -1,6 +1,7 @@
 /* PEPLO design tokens: مصدر واحد للألوان بكل اللوحات (ستاف، تاجر، صفحات عامة).
    تركواز #477571 · كريمي #FBF1E1 · نبيذي #4F132B · الخط Noto Kufi Arabic */
 :root {
+  color-scheme: light dark;
   --brand-teal: #477571;
   --brand-cream: #FBF1E1;
   --brand-plum: #4F132B;
@@ -60,3 +61,6 @@
 .peplo-brand { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 28px auto 0; padding: 0 16px; color: var(--heading); font-weight: 800; font-size: 18px; }
 .peplo-brand span.mark { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-plum); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .peplo-brand img { height: 28px; width: auto; display: block; }
+
+/* روابط ضمن النصوص: ما تظهر بأزرق المتصفح الافتراضي */
+.card-note a, .support-link { color: var(--accent-dark); font-weight: 700; }

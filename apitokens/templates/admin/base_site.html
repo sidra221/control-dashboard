@@ -4,6 +4,9 @@
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ PRODUCT_NAME }}{% endblock %}
 
 {% block extrastyle %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'apitokens/peplo-tokens.css' %}">
 <link rel="icon" type="image/png" href="{% static 'apitokens/landing/favicon.png' %}">
 <style>
@@ -29,6 +32,7 @@
     --object-tools-hover-bg: var(--accent-dark);
     --body-bg: var(--bg);
     --body-fg: var(--text);
+    --darkened-bg: var(--bg-soft);
     --font-family-primary: var(--font);
   }
   body, input, select, textarea, button { font-family: var(--font); }
