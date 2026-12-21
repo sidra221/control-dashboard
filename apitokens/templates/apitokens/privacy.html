@@ -1,27 +1,25 @@
-<!doctype html>
+{% load static %}<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سياسة الخصوصية — {{ PRODUCT_NAME }}</title>
+<link rel="stylesheet" href="{% static 'apitokens/peplo-tokens.css' %}">
 <style>
-  :root { --bg: #fbf6ec; --card: #fff; --text: #2b1a22; --muted: #6a5a5f; --accent: #4F132B; --rule: #e6dccb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121918; --card: #1a2321; --text: #f6eddc; --muted: #a8b5b1; --accent: #86b9b4; --rule: #2c3a37; }
-  }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.8; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.8; }
   main { max-width: 760px; margin: 40px auto; padding: 0 16px; }
-  article { background: var(--card); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; }
+  article { background: var(--card); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); }
   h1 { font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
-  h2 { font-size: 17px; margin: 24px 0 6px; color: var(--accent); }
+  h2 { font-size: 17px; margin: 24px 0 6px; color: var(--heading); }
   p, li { color: var(--muted); }
   ul { padding-inline-start: 20px; margin: 6px 0; }
-  .meta { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  .meta { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 12px; }
   [lang="en"] { direction: ltr; text-align: left; }
-  a { color: var(--accent); }
+  a { color: var(--accent-dark); }
 </style>
 </head>
 <body>
+<div class="peplo-brand"><span class="mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"></span>{{ PRODUCT_NAME }}</div>
 <main>
   <article>
     <h1>سياسة الخصوصية</h1>

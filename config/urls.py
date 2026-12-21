@@ -1,11 +1,12 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
 from apitokens import demo_views, landing_views
 from apitokens import salla_webhooks, shopify_views, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
 
-admin.site.site_header = "Control — kie.ai Tokens"
-admin.site.site_title = "Control"
+admin.site.site_header = settings.PRODUCT_NAME
+admin.site.site_title = settings.PRODUCT_NAME
 admin.site.index_title = "لوحة التحكم"
 
 urlpatterns = [

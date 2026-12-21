@@ -88,7 +88,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "apitokens" / "templates"],  # override قوالب admin بهوية PEPLO
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

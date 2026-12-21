@@ -49,10 +49,10 @@
 
 {% block extra_style %}
   .stats { grid-template-columns: repeat(3, 1fr); }
-  details.convo { border-top: 1px solid var(--line, #e5e5e5); padding: 10px 0; }
+  details.convo { border-top: 1px solid var(--border); padding: 10px 0; }
   details.convo summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; }
   .thread { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
   .thread .m { max-width: 80%; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; }
-  .thread .m.user { align-self: flex-start; background: var(--accent-soft, #eef0ff); }
-  .thread .m.assistant { align-self: flex-end; background: var(--surface-2, #f3f3f3); }
+  .thread .m.user { align-self: flex-start; background: var(--accent-soft); }
+  .thread .m.assistant { align-self: flex-end; background: var(--bg-soft); }
 {% endblock %}
