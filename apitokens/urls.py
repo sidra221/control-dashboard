@@ -5,7 +5,7 @@ from . import views
 app_name = "apitokens"
 
 urlpatterns = [
-    path("", views.dashboard, name="dashboard"),
+    path("dashboard/", views.dashboard, name="dashboard"),
     path("set-language/", views.set_language, name="set-language"),
     path("<int:pk>/toggle/", views.toggle_active, name="toggle"),
     path("<int:pk>/portal-link/", views.portal_link, name="portal-link"),

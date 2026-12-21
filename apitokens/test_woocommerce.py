@@ -8,6 +8,7 @@ from decimal import Decimal
 import socket
 from unittest.mock import Mock, patch
 
+from django.urls import reverse
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
@@ -672,7 +673,7 @@ class ConnectViewTests(PublicDnsMixin, TestCase):
         self.assertFalse(WooCommerceConnection.objects.exists())
 
     def test_dashboard_links_the_woocommerce_page(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get(reverse("apitokens:dashboard")).content.decode()
         self.assertIn(self.url, html)
 
 

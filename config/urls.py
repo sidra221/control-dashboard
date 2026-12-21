@@ -53,5 +53,7 @@ urlpatterns = [
     path("demo/cart/", demo_views.cart, name="demo-cart"),
     path("demo/checkout/", demo_views.checkout, name="demo-checkout"),
     path("portal/", include("apitokens.portal_urls")),
+    # الجذر = الصفحة التسويقية (v2). لوحة الستاف صارت على /dashboard/ (باقي مساراتها بدون تغيير).
+    path("", landing_views.landing_v2, name="home"),
     path("", include("apitokens.urls")),
 ]

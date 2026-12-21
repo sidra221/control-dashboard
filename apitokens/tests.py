@@ -15,6 +15,7 @@ Fix 3 (المقاسات/المخزون/الإرجاع/الشحن) تعليمات
 import json
 from unittest.mock import patch
 
+from django.urls import reverse
 from django.test import Client, TestCase
 
 from .models import ApiToken, DiscountCode, Product, SallaConnection
@@ -1873,7 +1874,7 @@ class SallaDashboardTests(TestCase):
         self.assertIn("SALLA_WEBHOOK_SECRET", html)
 
     def test_dashboard_marks_salla_stores(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get(reverse("apitokens:dashboard")).content.decode()
         self.assertIn("/salla/", html)
 
     @patch("apitokens.views.catalog_service.sync_salla", return_value=12)
@@ -2241,7 +2242,7 @@ class ZidDashboardTests(TestCase):
         self.assertNotIn(">8467<", html)
 
     def test_dashboard_marks_zid_stores(self):
-        self.assertIn("/zid/", self.client.get("/").content.decode())
+        self.assertIn("/zid/", self.client.get(reverse("apitokens:dashboard")).content.decode())
 
     @patch("apitokens.views.catalog_service.sync_zid", return_value=9)
     def test_manual_resync(self, mock_sync):

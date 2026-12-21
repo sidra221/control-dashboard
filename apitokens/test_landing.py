@@ -94,3 +94,18 @@ class LandingV2Tests(TestCase):
         base = Path(__file__).parent / "static" / "apitokens" / "landing"
         for name in ("landing_v2.css", "landing_v2.js"):
             self.assertTrue((base / name).is_file(), name)
+
+
+class RootLandingTests(TestCase):
+    """الجذر / = صفحة الهبوط v2؛ لوحة الستاف على /dashboard/ ومحمية."""
+
+    def test_root_serves_landing_v2_publicly(self):
+        res = self.client.get("/")
+        self.assertEqual(res.status_code, 200)
+        self.assertTemplateUsed(res, "apitokens/landing/landing_v2.html")
+
+    def test_staff_dashboard_moved_and_still_protected(self):
+        self.assertEqual(reverse("apitokens:dashboard"), "/dashboard/")
+        res = self.client.get("/dashboard/")
+        self.assertEqual(res.status_code, 302)
+        self.assertIn("/admin/login/", res["Location"])
