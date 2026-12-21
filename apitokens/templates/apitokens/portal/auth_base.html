@@ -1,4 +1,4 @@
-{% extends "apitokens/portal/base.html" %}
+{% extends "apitokens/portal/base.html" %}{% load static %}
 {# تخطيط صفحات الدخول والتسجيل: موسّط، بدون هيدر لوحة التحكم #}
 
 {% block body_class %}auth{% endblock %}
@@ -36,7 +36,12 @@
   .pw-toggle[aria-pressed=true] .eye-off { display: block; }
   html[dir=rtl] .field input[dir=ltr] { text-align: right; }
   .field input::placeholder { color: var(--muted); opacity: .55; }
-  .btn-primary.block { padding: 13px 22px; font-size: 15px; transition: transform .1s ease, opacity .15s ease; }
+  /* زر بلون التركواز الأساسي للهوية (نفس زر دخول الأدمن) بدل التدرج الفاتح بالوضع الداكن */
+  .btn-primary.block { padding: 13px 22px; font-size: 15px; background: var(--brand-teal); color: #fff; transition: transform .1s ease, opacity .15s ease, background .15s ease; }
+  .btn-primary.block:hover { background: #3a6360; }
+  .auth-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; color: var(--heading); font-weight: 800; font-size: 20px; }
+  .auth-logo .mark { width: 44px; height: 44px; border-radius: 50%; background: var(--brand-plum); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .auth-logo img { height: 30px; width: auto; display: block; }
   .btn-primary.block:hover { opacity: .94; }
   .btn-primary.block:active { transform: translateY(1px); }
   .btn-primary.block:disabled { opacity: .6; cursor: progress; }
@@ -53,6 +58,7 @@
 
 {% block header %}
   <div class="auth-brand">
+    <div class="auth-logo"><span class="mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"></span>{{ PRODUCT_NAME }}</div>
     <h1>{% block page_title %}{% endblock %}</h1>
     <p class="sub">{% block page_sub %}{% endblock %}</p>
   </div>
