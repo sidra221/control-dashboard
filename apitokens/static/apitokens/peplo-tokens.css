@@ -1,0 +1,66 @@
+/* PEPLO design tokens: مصدر واحد للألوان بكل اللوحات (ستاف، تاجر، صفحات عامة).
+   تركواز #477571 · كريمي #FBF1E1 · نبيذي #4F132B · الخط Noto Kufi Arabic */
+:root {
+  color-scheme: light dark;
+  --brand-teal: #477571;
+  --brand-cream: #FBF1E1;
+  --brand-plum: #4F132B;
+
+  --bg: #fbf6ec;
+  --bg-soft: #FBF1E1;
+  --card: #ffffff;
+  --border: #e6dccb;
+  --text: #2b1a22;
+  --muted: #6a5a5f;
+  --accent: #477571;
+  --accent-dark: #365a57;
+  --accent-soft: #FBF1E1;
+  --accent-glow: rgba(71, 117, 113, 0.45);
+  --on-accent: #ffffff;
+  --heading: #4F132B;
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-border: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-text: #b45309;
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --chart-orders: #059669;
+  --shadow: 0 1px 2px rgba(79, 19, 43, 0.05), 0 8px 24px -12px rgba(79, 19, 43, 0.10);
+  --font: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121918;
+    --bg-soft: #18221f;
+    --card: #1a2321;
+    --border: #2c3a37;
+    --text: #f6eddc;
+    --muted: #a8b5b1;
+    --accent: #86b9b4;
+    --accent-dark: #a9d3ce;
+    --accent-soft: #223532;
+    --accent-glow: rgba(134, 185, 180, 0.35);
+    /* أزرار أساسية فاتحة بالداكن: نص غامق عليها */
+    --on-accent: #10201e;
+    --heading: #f6eddc;
+    --success-bg: #082f24;
+    --success-text: #34d399;
+    --success-border: #0f5132;
+    --warn-bg: #3a2a08;
+    --warn-text: #fbbf24;
+    --error-bg: #3b1212;
+    --error-text: #fca5a5;
+    --chart-orders: #34d399;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* شريط الشعار للصفحات العامة (zid/shopify/privacy/terms) */
+.peplo-brand { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 28px auto 0; padding: 0 16px; color: var(--heading); font-weight: 800; font-size: 18px; }
+.peplo-brand span.mark { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-plum); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.peplo-brand img { height: 28px; width: auto; display: block; }
+
+/* روابط ضمن النصوص: ما تظهر بأزرق المتصفح الافتراضي */
+.card-note a, .support-link { color: var(--accent-dark); font-weight: 700; }

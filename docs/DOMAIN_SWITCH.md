@@ -13,6 +13,19 @@
 - أضيفوا `peplo-ai.com` لـ `server_name` (أو block جديد بنفس الإعدادات: `X-Real-IP` و`X-Forwarded-Proto` و`Host` والـ timeouts الطويلة لتجربة اللبس — راجعوا OPERATIONS.md).
 - **لا** تحوّلوا الدومين القديم بـ 301 هلق: الودجت وwebhooks بتستدعيه.
 
+### أوامر جاهزة (تنفّذ بعد ما `dig +short peplo-ai.com` يرجّع IP السيرفر)
+على السيرفر، الإعداد الحالي بـ `/etc/nginx/sites-enabled/control-dashboard` (block للدومين القديم فيه `/static/` وحد embed.js بكاش 5 دقائق وproxy لـ `127.0.0.1:8002`). أسهل طريقة: انسخوا الملف لملف جديد بنفس المحتوى باسم `peplo`، وبدّلوا `server_name` فقط، واحذفوا أسطر `ssl_*` اللي بيديرها certbot، ثم:
+```bash
+cp /etc/nginx/sites-enabled/control-dashboard /etc/nginx/sites-available/peplo
+# عدّلوا peplo: server_name peplo-ai.com www.peplo-ai.com; وشيلوا أسطر listen 443/ssl_* والـ block تبع 301
+ln -s /etc/nginx/sites-available/peplo /etc/nginx/sites-enabled/peplo
+nginx -t && systemctl reload nginx
+certbot --nginx -d peplo-ai.com -d www.peplo-ai.com
+nginx -t && systemctl reload nginx
+curl -sI https://peplo-ai.com/privacy/ | head -1
+```
+(إذا الدومين خلف Cloudflare proxy، شهادة certbot بتحتاج DNS مباشر أو تحدي DNS؛ أو استخدموا Cloudflare Full (strict) مع شهادة Origin.)
+
 ## 3) `.env` الإنتاج
 ```
 DJANGO_ALLOWED_HOSTS=peplo-ai.com,control.datarecovery-sa.com,localhost,127.0.0.1
@@ -36,3 +49,9 @@ Webhook URL = `https://peplo-ai.com/webhooks/salla/`، وسنيبت التطبي
 - `https://peplo-ai.com/privacy/` و`/terms/` و`/welcome/` بيفتحوا، `/static/apitokens/embed.js` بينزل.
 - محادثة قصيرة بالودجت على متجر تجريبي عبر السنيبت الجديد.
 - بعد ما كل شي ينتقل بأسبوعين: قرّروا إذا بدكم تسكّرون الدومين القديم.
+
+## الحالة (2026-12-20)
+- DNS (A لـ `peplo-ai.com` و`www`) موجّه للسيرفر. nginx (`/etc/nginx/sites-available/peplo`) وشهادة Let's Encrypt (تنتهي 2027-03-20، تجديد تلقائي) شغّالين. `.env` محدّث (ALLOWED_HOSTS وCSRF وSITE_BASE_URL وPRODUCT_NAME).
+- سلة: رابط الـ webhook والسنيبت اتبدّلوا لـ `https://peplo-ai.com` (محفوظين ببوابة الشركاء).
+- باقي: زد (بانتظار بيانات الشراكة)، شوبيفاي (بانتظار حساب الشركاء)، وكاش Cloudflare لو لزم.
+- الدومين القديم لسا شغّال بالتوازي.

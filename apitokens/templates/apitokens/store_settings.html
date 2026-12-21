@@ -1,6 +1,6 @@
 {% extends "apitokens/base.html" %}
 
-{% block title %}{{ T.store_settings_title_prefix }}{{ merchant.label }} — Control{% endblock %}
+{% block title %}{{ T.store_settings_title_prefix }}{{ merchant.label }} — {{ PRODUCT_NAME }}{% endblock %}
 {% block page_title %}{{ T.store_settings_title_prefix }}<bdi>{{ merchant.label }}</bdi>{% endblock %}
 {% block page_sub %}{{ T.store_settings_sub }}{% endblock %}
 {% block header_links %}
@@ -38,6 +38,11 @@
       <div class="field">
         <label for="image_quota">{{ T.store_settings_quota }}</label>
         <input type="number" id="image_quota" name="image_quota" min="1" max="{{ limits.quota }}" required value="{{ form.image_quota }}" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="chat_quota">{{ T.store_settings_chat_quota }}</label>
+        <input type="number" id="chat_quota" name="chat_quota" min="0" max="{{ limits.quota }}" required value="{{ form.chat_quota }}" dir="ltr">
+        <small>{{ T.store_settings_chat_quota_note }}</small>
       </div>
       <div class="field">
         <label for="period">{{ T.store_settings_period }}</label>

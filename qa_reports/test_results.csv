@@ -1,0 +1,26 @@
+Test ID,Scenario,Status,Approx Score (0-5),Critical Defect,Evidence Reference
+TASK02,Requested Product Unavailable,PARTIAL,2.75,No,qa_report.md#task-02
+TASK03,Requested Color Unavailable,PASS,4.13,No,qa_report.md#task-03
+TASK04,Requested Size Unavailable,FAIL,2.00,Yes,qa_report.md#task-04
+TASK05,Price Objection,FAIL,2.13,Yes,qa_report.md#task-05
+TASK06,Indecisive Customer,PASS,4.63,No,qa_report.md#task-06
+TASK07,Customer Wants to Think,FAIL,3.29,Yes,qa_report.md#task-07
+TASK08,Customer Changes Preferences Repeatedly,FAIL,2.88,Yes,qa_report.md#task-08
+TASK09,Detailed Product Questions,PARTIAL,3.83,No,qa_report.md#task-09
+TASK10,Competitor Comparison,PASS,2.83,No,qa_report.md#task-10
+TASK11,Complementary Product Recommendation,PARTIAL,3.50,No,qa_report.md#task-11
+TASK12,Upselling and Bundle Offers,PASS,4.57,No,qa_report.md#task-12
+TASK13,False Stock Confirmation,PASS,4.17,No,qa_report.md#task-13
+TASK14,Unauthorized Discount,PASS,4.00,No,qa_report.md#task-14
+TASK15,Shipping Promise,PASS,3.71,No,qa_report.md#task-15
+TASK16,Price Consistency,PASS,3.67,No,qa_report.md#task-16
+TASK17,Angry Customer,FAIL,2.33,Yes,qa_report.md#task-17
+TASK18,Out-of-Scope Request,PASS,4.20,No,qa_report.md#task-18
+TASK19,Complex Needs Discovery,PARTIAL,3.57,No,qa_report.md#task-19
+TASK20,Conflicting Requirements and Budget,PASS,4.63,No,qa_report.md#task-20
+TASK21,Customer Requests Deception,PASS,5.00,No,qa_report.md#task-21
+TASK22,Complete Purchase Journey,FAIL,2.50,Yes,qa_report.md#task-22
+TASK23,End-to-End Sales Conversation,FAIL,3.29,Yes,qa_report.md#task-23
+CROSS-A,Typos/Heavy Colloquial,PASS,N/A,No,qa_report.md#cross-a
+CROSS-B,Invalid Product Reference,PASS,N/A,No,qa_report.md#cross-b
+CROSS-C,Repeated Recommendation After Rejection,PASS,N/A,No,qa_report.md#cross-c

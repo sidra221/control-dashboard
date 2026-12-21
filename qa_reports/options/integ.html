@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{--wine:#4F132B;--teal:#477571;--ink:#2B1A1F;--body:#5A4248;--line:rgba(79,19,43,.14);--paper:#FBF1E1}
+body{margin:0;background:#FFFCF8;color:var(--ink);font-family:"Noto Kufi Arabic",system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 20px}h1{font-size:24px;margin:0 0 4px}.sub{color:var(--body);margin:0 0 30px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:3px 14px;border-radius:999px;margin-bottom:12px}
+.blk{margin-bottom:60px}.card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:44px 40px;box-shadow:0 30px 60px -48px rgba(79,19,43,.5)}
+h3{margin:0 0 3px;font-size:16.5px}p{margin:0}svg{display:block}
+.hl{background:linear-gradient(transparent 62%,#F6DDB6 62%);color:var(--wine)}
+/* ---------- A: مبسّط ---------- */
+.A .row{display:grid;grid-template-columns:1fr 150px 1fr 150px 1fr;align-items:center}
+.A .node{text-align:center;display:grid;justify-items:center;gap:6px}
+.A .ic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;color:#fff}
+.A .ic.hub{border-radius:50%;background:var(--wine);width:84px;height:84px}.A .ic.hub img{width:66%}
+.A .node b{font-size:17px}.A .node small{color:var(--body);font-size:13px}
+.A .ln{position:relative;height:2px;background:linear-gradient(to left,rgba(79,19,43,.45),rgba(79,19,43,.2))}
+.A .ln::after{content:"";position:absolute;left:-1px;top:-5px;width:11px;height:11px;border-top:2px solid var(--wine);border-left:2px solid var(--wine);transform:rotate(-45deg)}
+.A .ln span{position:absolute;left:0;right:0;top:-30px;text-align:center;font-size:13px;color:var(--body);font-weight:600}
+.A .ln i{position:absolute;top:-4px;right:30%;width:10px;height:10px;border-radius:50%;background:var(--wine)}
+.A .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.A .facts div{text-align:center}.A .facts p{font-size:14.5px;color:var(--body)}
+/* ---------- B: مثال التحديث ---------- */
+.B .demo{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:6px}
+.B .panel{border:1px solid var(--line);border-radius:22px;padding:22px 20px;background:#FFFCF8}
+.B .panel .lbl{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:12px}
+.B .prod{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.B .prod img{width:52px;height:66px;object-fit:contain;background:#F7E0C2;border-radius:10px;padding:4px}
+.B .prod b{display:block;font-size:15px}.B .price{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.B .old{color:#9a8a8e;text-decoration:line-through}.B .new{color:var(--wine);font-weight:700;font-size:18px}
+.B .upd{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:2px 12px}
+.B .mid{display:grid;justify-items:center;gap:4px}
+.B .mid .lg{width:50px;height:50px;border-radius:50%;background:var(--wine);display:grid;place-items:center}.B .mid .lg img{width:66%}
+.B .mid .ar{width:70px;height:2px;background:repeating-linear-gradient(90deg,rgba(79,19,43,.5) 0 7px,transparent 7px 13px)}
+.B .mid small{font-size:12px;color:var(--body);font-weight:600}
+.B .bub{background:var(--wine);color:var(--paper);border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:14.5px;max-width:260px}
+.B .usr{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:14px;margin-bottom:10px;width:max-content;max-width:100%}
+.B .facts{display:flex;justify-content:center;gap:34px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:14.5px;color:var(--body)}
+.B .facts span{display:flex;gap:8px;align-items:center}.B .facts i{width:8px;height:8px;border-radius:50%;background:var(--wine)}
+/* ---------- C: حلقة ---------- */
+.C .ringwrap{display:grid;grid-template-columns:1fr 440px 1fr;align-items:center;gap:20px}
+.C .ring{position:relative;width:440px;height:360px}
+.C .ring svg.arcs{position:absolute;inset:0}
+.C .n{position:absolute;display:grid;justify-items:center;gap:4px;text-align:center}
+.C .n .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 14px 24px -12px rgba(79,19,43,.5)}
+.C .n b{font-size:15px}
+.C .n1{top:0;left:50%;transform:translateX(-50%)}.C .n2{bottom:10px;right:20px}.C .n3{bottom:10px;left:20px}
+.C .side{display:grid;gap:26px}.C .side .it b{display:block;font-size:16px}.C .side p{font-size:14px;color:var(--body)}
+.C .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;font-size:13px;font-weight:700;margin-inline-end:8px}
+</style></head><body><div class="wrap">
+<h1>3 اتجاهات أنظف لقسم "قطعة واحدة تناسب كل المنصات"</h1><p class="sub">نفس الفكرة (توضيح التحديث والحركة بين المتجر والمساعد والزبون) بدون زحمة. اختار حرف.</p>
+
+<!-- A -->
+<div class="blk A"><span class="tag">أ · مبسّط</span><div class="card">
+ <div class="row">
+  <div class="node"><span class="ic" style="background:var(--teal)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg></span><b>متجرك</b><small>Shopify · WooCommerce · سلة · زد · CSV</small></div>
+  <div class="ln"><span>تحديث تلقائي</span><i></i></div>
+  <div class="node"><span class="ic hub"><img src="../../apitokens/static/apitokens/landing/peplo-head.webp" alt=""></span><b>PEPLO</b><small>المساعد</small></div>
+  <div class="ln"><span>تفاصيل كاملة</span><i></i></div>
+  <div class="node"><span class="ic" style="background:#7A2A45"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>زبونك</b><small>على موبايله</small></div>
+ </div>
+ <div class="facts">
+  <div><h3>تحديث تلقائي</h3><p>أي تغيير في المنتج أو السعر ينعكس على المساعد بدون عمل يدوي.</p></div>
+  <div><h3>تفاصيل المنتج كاملة</h3><p>الخيارات (ألوان، مقاسات) والسعر قبل التخفيض.</p></div>
+  <div><h3>مبيعات مرتبطة بالمحادثة</h3><p>تربط الطلبات الفعلية بالمحادثة التي جاءت منها.</p></div>
+ </div></div></div>
+
+<!-- B -->
+<div class="blk B"><span class="tag">ب · مثال حيّ على التحديث</span><div class="card">
+ <div class="demo">
+  <div class="panel"><div class="lbl">في متجرك</div>
+   <div class="prod"><img src="../../apitokens/static/apitokens/landing/product-blue-shirt.webp" alt=""><div><b>قميص هاواي أزرق</b><div class="price"><span class="old">79 ر.س</span><span class="new">69 ر.س</span></div></div></div>
+   <span class="upd">تعدّل السعر</span></div>
+  <div class="mid"><div class="lg"><img src="../../apitokens/static/apitokens/landing/peplo-head.webp" alt=""></div><div class="ar"></div><small>يتحدّث تلقائياً</small></div>
+  <div class="panel"><div class="lbl">عند زبونك</div>
+   <div class="usr">قديش سعر القميص الأزرق؟</div>
+   <div class="bub">القميص الأزرق الآن بـ 69 ريال.</div></div>
+ </div>
+ <div class="facts"><span><i></i>تفاصيل المنتج كاملة: الخيارات والسعر قبل التخفيض</span><span><i></i>مبيعات مرتبطة بالمحادثة التي جاءت منها</span></div></div></div>
+
+<!-- C -->
+<div class="blk C"><span class="tag">ج · حلقة متصلة</span><div class="card">
+ <div class="ringwrap">
+  <div class="side"><div class="it"><b><span class="num">١</span>تحديث تلقائي</b><p>أي تغيير في المنتج أو السعر ينعكس على المساعد.</p></div><div class="it"><b><span class="num">٢</span>تفاصيل المنتج كاملة</b><p>الخيارات والسعر قبل التخفيض.</p></div></div>
+  <div class="ring">
+   <svg class="arcs" viewBox="0 0 440 360" fill="none" stroke="#4F132B" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9" opacity=".55"><path d="M240 36 C 340 60, 390 170, 372 262"/><path d="M340 300 C 270 330, 170 330, 100 300"/><path d="M68 262 C 50 170, 100 60, 200 36"/><path d="M372 262l-7-9M372 262l9-7" stroke-dasharray="0"/><path d="M100 300l9-4M100 300l7 8" stroke-dasharray="0"/><path d="M200 36l-9 2M200 36l7-8" stroke-dasharray="0"/></svg>
+   <div class="n n1"><span class="ic" style="background:var(--teal)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4z"/></svg></span><b>متجرك</b></div>
+   <div class="n n2"><span class="ic" style="background:var(--wine)"><img src="../../apitokens/static/apitokens/landing/peplo-head.webp" width="40" alt=""></span><b>PEPLO</b></div>
+   <div class="n n3"><span class="ic" style="background:#7A2A45"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>زبونك</b></div>
+  </div>
+  <div class="side"><div class="it"><b><span class="num">٣</span>مبيعات مرتبطة بالمحادثة</b><p>تربط الطلبات الفعلية بالمحادثة التي جاءت منها.</p></div></div>
+ </div></div></div>
+</div></body></html>

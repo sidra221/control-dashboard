@@ -1,0 +1,30 @@
+# TEMPLATE. Replace every placeholder before use. Do not commit real secrets
+# (the client secret never goes in this file; it lives in the server .env).
+#
+# Easiest path: run `shopify app config link` so the CLI fills client_id for
+# you from your Partner / Dev Dashboard app, then keep the rest of this file.
+
+# Placeholder: the app's Client ID from the Dev Dashboard / Partner Dashboard.
+client_id = "REPLACE_WITH_CLIENT_ID"
+name = "PEPLO"
+# Placeholder: your PEPLO server base URL (same value as SITE_BASE_URL).
+application_url = "https://peplo-ai.com/shopify/app/"
+embedded = false
+
+[access_scopes]
+# Managed installation: Shopify shows the consent screen for these scopes.
+scopes = "read_products,read_orders,read_legal_policies"
+
+[auth]
+redirect_urls = ["https://peplo-ai.com/shopify/callback/"]
+
+[webhooks]
+# Verify the current stable version on shopify.dev before deploying.
+api_version = "2026-10"
+
+  # Mandatory privacy webhooks + uninstall + plan changes, all handled by one
+  # endpoint that dispatches on the X-Shopify-Topic header.
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled", "app_subscriptions/update"]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://peplo-ai.com/webhooks/shopify/app/"

@@ -1,13 +1,19 @@
 import base64
 import hashlib
 import hmac
+import logging
 import re
 import time
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
+from urllib.parse import parse_qsl, urlencode
 
 import requests
+from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
+
+logger = logging.getLogger(__name__)
 
 # نسخ الـ API بتنطفي بعد ~12 شهر — 2026-07 مدعومة لمنتصف 2027.
 API_VERSION = "2026-07"
@@ -60,6 +66,8 @@ def exchange_client_credentials(shop_domain, client_id, client_secret):
 def get_access_token(connection):
     """برجّع توكن صالح للاتصال، وبيجدّده لحاله لو التطبيق من نوع client
     credentials وقرّب ينتهي (منجدّد قبلها بـ 10 دقايق)."""
+    if connection.refresh_token:
+        return _get_public_app_token(connection)
     if not connection.client_id:
         return connection.access_token
     now = timezone.now()
@@ -358,9 +366,334 @@ def conversation_id_from_order(payload):
 
 
 def verify_webhook_hmac(body_bytes, hmac_header, api_secret):
-    if not hmac_header:
+    # بدون secret الـ HMAC بيتحسب بمفتاح فاضي وأي حدا بيقدر يزوّره.
+    if not hmac_header or not api_secret:
         return False
     digest = hmac.new(api_secret.encode("utf-8"), body_bytes, hashlib.sha256).digest()
     computed = base64.b64encode(digest)
     # bytes: هيدر فيه حروف غير ASCII كان بيرمي TypeError (500) بدل 401.
     return hmac.compare_digest(computed, hmac_header.strip().encode("utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# التطبيق العام (Shopify App Store): OAuth، توكنات منتهية، uninstall، اشتراكات،
+# وطلبات الخصوصية الإلزامية. التفاصيل: docs/SHOPIFY_LAUNCH_PLAN.md
+# ---------------------------------------------------------------------------
+
+SHOP_DOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.myshopify\.com$")
+LAUNCH_MAX_AGE_SECONDS = 3600
+TOKEN_REFRESH_MARGIN = timedelta(minutes=5)
+FREE_PLAN_NAME = "Free"
+# أي حالة من هدول بتعني إنه الاشتراك المدفوع خلص (PENDING بنتجاهلها).
+SUBSCRIPTION_ENDED_STATUSES = {"CANCELLED", "DECLINED", "EXPIRED", "FROZEN"}
+
+
+def is_configured():
+    return bool(settings.SHOPIFY_CLIENT_ID and settings.SHOPIFY_API_SECRET)
+
+
+def is_valid_shop_domain(shop):
+    return bool(shop) and len(shop) <= 255 and bool(SHOP_DOMAIN_RE.match(shop))
+
+
+def verify_query_hmac(query_string, secret, max_age_seconds=LAUNCH_MAX_AGE_SECONDS):
+    """التحقق من توقيع الرابط اللي بتبعته Shopify (callback/إطلاق التطبيق): hex
+    HMAC-SHA256 لباقي البارامترات مرتبة أبجدياً. timestamp لازم يكون حديث (ضد الإعادة)."""
+    if not secret:
+        return False
+    pairs = parse_qsl(query_string or "", keep_blank_values=True)
+    params = dict(pairs)
+    provided = params.pop("hmac", "")
+    if not provided:
+        return False
+    message = "&".join(f"{k}={v}" for k, v in sorted(params.items()))
+    digest = hmac.new(secret.encode("utf-8"), message.encode("utf-8"), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(digest.encode("utf-8"), provided.strip().lower().encode("utf-8")):
+        return False
+    if max_age_seconds:
+        try:
+            age = abs(time.time() - int(params.get("timestamp", "")))
+        except ValueError:
+            return False
+        if age > max_age_seconds:
+            return False
+    return True
+
+
+def authorize_url(shop, state, redirect_uri):
+    query = {"client_id": settings.SHOPIFY_CLIENT_ID, "redirect_uri": redirect_uri, "state": state}
+    if settings.SHOPIFY_SCOPES:
+        query["scope"] = settings.SHOPIFY_SCOPES
+    return f"https://{shop}/admin/oauth/authorize?{urlencode(query)}"
+
+
+def _token_request(shop, data):
+    try:
+        resp = requests.post(
+            f"https://{shop}/admin/oauth/access_token",
+            data={"client_id": settings.SHOPIFY_CLIENT_ID, "client_secret": settings.SHOPIFY_API_SECRET, **data},
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+    except requests.RequestException as exc:
+        raise ShopifyError(f"token_request_failed: {exc}") from exc
+    if not resp.ok:
+        # الكود والتوكنات ما منسجّلهم أبداً.
+        logger.error("shopify_token_failed shop=%s status=%s", shop, resp.status_code)
+        raise ShopifyError(f"token_failed:{resp.status_code}")
+    tokens = resp.json()
+    if not tokens.get("access_token"):
+        raise ShopifyError("token_response_incomplete")
+    return tokens
+
+
+TOKEN_FIELDS = ["access_token", "token_expires_at", "refresh_token", "refresh_token_expires_at", "scopes"]
+
+
+def _apply_tokens(connection, tokens):
+    now = timezone.now()
+    connection.access_token = tokens["access_token"]
+    expires_in = int(tokens.get("expires_in") or 0)
+    connection.token_expires_at = now + timedelta(seconds=expires_in) if expires_in else None
+    if tokens.get("refresh_token"):
+        connection.refresh_token = tokens["refresh_token"]
+        refresh_ttl = int(tokens.get("refresh_token_expires_in") or 0)
+        connection.refresh_token_expires_at = now + timedelta(seconds=refresh_ttl) if refresh_ttl else None
+    if tokens.get("scope"):
+        connection.scopes = tokens["scope"][:512]
+
+
+def _get_public_app_token(connection):
+    """توكن التطبيق العام: بيعيش ساعة. التجديد بيرجّع refresh token جديد، فمنجدّد
+    جوا قفل وإذا عملية تانية جدّدت قبلنا منستخدم نتيجتها."""
+    now = timezone.now()
+    if (
+        connection.access_token
+        and connection.token_expires_at
+        and connection.token_expires_at - TOKEN_REFRESH_MARGIN > now
+    ):
+        return connection.access_token
+    from ..models import ShopifyConnection
+
+    stale = connection.refresh_token
+    with transaction.atomic():
+        locked = ShopifyConnection.objects.select_for_update().get(pk=connection.pk)
+        if not locked.is_active:
+            raise ShopifyError("connection_inactive")
+        if locked.refresh_token == stale:
+            tokens = _token_request(
+                locked.shop_domain, {"grant_type": "refresh_token", "refresh_token": locked.refresh_token},
+            )
+            _apply_tokens(locked, tokens)
+            locked.save(update_fields=TOKEN_FIELDS)
+    for field in TOKEN_FIELDS:
+        setattr(connection, field, getattr(locked, field))
+    return connection.access_token
+
+
+def complete_installation(shop, code):
+    """callback: بدّل الكود بتوكن منتهي (expiring=1)، جيب معلومات المتجر، وأنشئ/حدّث
+    التاجر والربط. إعادة تثبيت بتفعّل الربط من جديد (بدون ما تلغي إيقاف الإدارة)."""
+    from ..models import ApiToken, ShopifyConnection
+
+    tokens = _token_request(shop, {"code": code, "expiring": "1"})
+    info = get_shop_info(shop, tokens["access_token"])
+    with transaction.atomic():
+        connection = (
+            ShopifyConnection.objects.select_for_update().select_related("merchant")
+            .filter(shop_domain=shop).first()
+        )
+        was_already_active = connection is not None and connection.is_active
+        if connection is None:
+            merchant = ApiToken.objects.create(
+                label=(info["name"] or shop)[:120],
+                image_quota=settings.SHOPIFY_DEFAULT_IMAGE_QUOTA,
+                chat_quota=settings.SHOPIFY_DEFAULT_CHAT_QUOTA,
+                currency=info["currency"][:8],
+            )
+            connection = ShopifyConnection(merchant=merchant, shop_domain=shop)
+        _apply_tokens(connection, tokens)
+        connection.primary_domain = info["primary_domain"][:255]
+        connection.is_active = True
+        connection.uninstalled_at = None
+        connection.save()
+        merchant = connection.merchant
+        if not merchant.is_active and not merchant.suspended_by_staff:
+            merchant.is_active = True
+            merchant.save(update_fields=["is_active"])
+    # اشتراك وصل قبل ما يكتمل التثبيت، أو إعادة تثبيت بعد uninstall.
+    apply_subscription(connection, new_period=not was_already_active)
+    connection.was_already_active = was_already_active
+    return connection
+
+
+def deactivate(shop):
+    """app/uninstalled: Shopify بتلغي التوكنات فوراً — منوقف الربط والودجت. بيانات
+    المتجر بتنمسح لاحقاً عند shop/redact (بعد 48 ساعة)."""
+    from ..models import ShopifyConnection
+
+    connection = ShopifyConnection.objects.filter(shop_domain=shop).select_related("merchant").first()
+    if connection is None:
+        return None
+    connection.is_active = False
+    connection.access_token = ""
+    connection.refresh_token = ""
+    connection.token_expires_at = None
+    connection.refresh_token_expires_at = None
+    connection.uninstalled_at = timezone.now()
+    connection.save(update_fields=[
+        "is_active", "access_token", "refresh_token", "token_expires_at",
+        "refresh_token_expires_at", "uninstalled_at",
+    ])
+    connection.merchant.is_active = False
+    connection.merchant.save(update_fields=["is_active"])
+    return connection
+
+
+def plan_quota(plan_name):
+    quotas = settings.SHOPIFY_PLAN_QUOTAS or {}
+    if plan_name and plan_name in quotas:
+        return int(quotas[plan_name])
+    return settings.SHOPIFY_DEFAULT_IMAGE_QUOTA
+
+
+def plan_chat_quota(plan_name):
+    quotas = settings.SHOPIFY_PLAN_CHAT_QUOTAS or {}
+    if plan_name and plan_name in quotas:
+        return int(quotas[plan_name])
+    return settings.SHOPIFY_DEFAULT_CHAT_QUOTA
+
+
+def record_subscription_event(shop, payload, topic="app_subscriptions/update"):
+    """app_subscriptions/update: بيسجّل حالة الاشتراك وبيطبّقها على التاجر. الحدث
+    بيجي بـ {"app_subscription": {admin_graphql_api_id, name, status, ...}}."""
+    from ..models import ShopifyConnection, ShopifySubscription
+
+    data = payload.get("app_subscription") or {}
+    status = str(data.get("status") or "").upper()
+    sub_id = str(data.get("admin_graphql_api_id") or data.get("id") or "")[:128]
+    if not shop or not status:
+        return None
+    subscription, _ = ShopifySubscription.objects.get_or_create(shop_domain=shop)
+    previous = (subscription.plan_name, subscription.subscription_id, subscription.is_active)
+    subscription.last_event = topic[:80]
+    if status == "ACTIVE":
+        subscription.is_active = True
+        subscription.plan_name = (data.get("name") or "")[:120]
+        subscription.subscription_id = sub_id
+        subscription.status = status
+    elif status in SUBSCRIPTION_ENDED_STATUSES:
+        # إلغاء اشتراك قديم بعد ترقية (حدث متأخر) ما لازم يطفي الجديد.
+        if (
+            subscription.is_active and sub_id and subscription.subscription_id
+            and sub_id != subscription.subscription_id
+        ):
+            return subscription
+        subscription.is_active = False
+        subscription.status = status
+    else:
+        subscription.status = status[:32]
+    subscription.save()
+
+    connection = ShopifyConnection.objects.filter(shop_domain=shop).select_related("merchant").first()
+    if connection is not None:
+        changed = previous != (subscription.plan_name, subscription.subscription_id, subscription.is_active)
+        apply_subscription(connection, subscription, new_period=subscription.is_active and changed)
+    return subscription
+
+
+def apply_subscription(connection, subscription=None, new_period=False):
+    """بيطبّق الباقة على رصيد التاجر. اشتراك منتهي = رجوع لرصيد Free (مش إيقاف،
+    Free باقة حقيقية). متجر بلا أي اشتراك مسجّل (ربط يدوي قديم) بيضل متل ما هو."""
+    from ..models import ShopifySubscription
+
+    if subscription is None:
+        subscription = ShopifySubscription.objects.filter(shop_domain=connection.shop_domain).first()
+    merchant = connection.merchant
+    fields = []
+    if subscription is not None:
+        plan = subscription.plan_name if subscription.is_active else FREE_PLAN_NAME
+        for field, quota in (("image_quota", plan_quota(plan)), ("chat_quota", plan_chat_quota(plan))):
+            if getattr(merchant, field) != quota:
+                setattr(merchant, field, quota)
+                fields.append(field)
+        if new_period:
+            merchant.images_used = 0
+            merchant.period_start = timezone.now()
+            fields += ["images_used", "period_start"]
+    should_be_active = connection.is_active and not merchant.suspended_by_staff
+    if merchant.is_active != should_be_active:
+        merchant.is_active = should_be_active
+        fields.append("is_active")
+    if fields:
+        merchant.save(update_fields=fields)
+
+
+# --- طلبات الخصوصية الإلزامية -------------------------------------------------
+
+
+def _conversations_for_orders(shop, order_ids):
+    from ..models import Conversation, ShopifyConnection
+
+    connection = ShopifyConnection.objects.filter(shop_domain=shop).first()
+    ids = [str(o) for o in (order_ids or []) if o]
+    if connection is None or not ids:
+        return Conversation.objects.none()
+    return Conversation.objects.filter(merchant_id=connection.merchant_id, order_id__in=ids)
+
+
+def handle_data_request(shop, payload):
+    """customers/data_request: ما منخزّن هوية زبون Shopify (الودجت بيستخدم session_id
+    مجهول)؛ بس منربط محادثات بأرقام الطلبات. منسجّل الطلب والعدد، والتسليم للتاجر
+    (مش بالرد) بيصير يدوياً من الدعم إذا في محادثات. برجّع عدد المحادثات."""
+    count = _conversations_for_orders(shop, payload.get("orders_requested")).count()
+    logger.warning(
+        "shopify_data_request shop=%s data_request_id=%s conversations=%s",
+        shop, (payload.get("data_request") or {}).get("id"), count,
+    )
+    return count
+
+
+def handle_customer_redact(shop, payload):
+    """customers/redact: منمسح نصوص محادثات الزبون وتوصياتها، وبصمات زبونها بالتجارب
+    (shopper_id/ip_hash) للجلسات نفسها. رقم الطلب والمبلغ بيضلوا (إحصائيات بلا هوية)."""
+    from ..models import TryOnEvent
+
+    conversations = _conversations_for_orders(shop, payload.get("orders_to_redact"))
+    sessions = list(conversations.values_list("session_id", flat=True))
+    merchant_ids = set(conversations.values_list("merchant_id", flat=True))
+    updated = conversations.update(
+        messages=[], recommended_skus=[], acted_skus=[], discount_code="", platform_cart_id="",
+    )
+    if sessions:
+        TryOnEvent.objects.filter(merchant_id__in=merchant_ids, session_id__in=sessions).update(
+            shopper_id="", ip_hash="",
+        )
+    logger.info("shopify_customer_redact shop=%s conversations=%s", shop, updated)
+    return updated
+
+
+def handle_shop_redact(shop):
+    """shop/redact (بعد 48 ساعة من الحذف): منحذف كل بيانات المتجر. إذا التاجر رجع
+    ثبّت التطبيق بين الحدثين (ربط فعّال) ما منحذف شي. حساب التاجر (ApiToken) بينحذف
+    بس إذا ما عنده ربط منصة تانية. برجّع True إذا انحذف شي."""
+    from ..models import ShopifyConnection, ShopifySubscription
+
+    connection = ShopifyConnection.objects.filter(shop_domain=shop).select_related("merchant").first()
+    if connection is not None and connection.is_active:
+        logger.info("shopify_shop_redact_skipped_reinstalled shop=%s", shop)
+        return False
+    with transaction.atomic():
+        ShopifySubscription.objects.filter(shop_domain=shop).delete()
+        if connection is None:
+            return False
+        merchant = connection.merchant
+        other = any(
+            hasattr(merchant, rel) for rel in ("salla_connection", "zid_connection", "woocommerce_connection")
+        )
+        if other:
+            logger.warning("shopify_shop_redact_partial shop=%s merchant=%s", shop, merchant.pk)
+            connection.delete()
+        else:
+            merchant.delete()  # CASCADE: الربط، المنتجات، المحادثات، التجارب...
+    logger.info("shopify_shop_redact_done shop=%s", shop)
+    return True

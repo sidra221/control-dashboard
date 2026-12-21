@@ -24,7 +24,7 @@
 
     <form method="post" action="{% url 'portal:accept' %}">
       {% csrf_token %}
-      {% if error %}<p role="alert" style="color:#b91c1c;font-weight:700">{{ T.portal_accept_error }}</p>{% endif %}
+      {% if error %}<p role="alert" style="color:var(--error-text);font-weight:700">{{ T.portal_accept_error }}</p>{% endif %}
       <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer">
         <input type="checkbox" name="agree" value="1" style="margin-top:4px">
         <span>{{ T.portal_accept_checkbox }}</span>

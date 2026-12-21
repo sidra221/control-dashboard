@@ -1,0 +1,65 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ PRODUCT_NAME }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'apitokens/peplo-tokens.css' %}">
+<link rel="icon" type="image/png" href="{% static 'apitokens/landing/favicon.png' %}">
+<style>
+  :root {
+    --primary: var(--brand-plum);
+    --secondary: var(--brand-teal);
+    --accent: var(--brand-teal);
+    --primary-fg: #fff;
+    --header-bg: var(--brand-plum);
+    --header-color: var(--brand-cream);
+    --header-branding-color: var(--brand-cream);
+    --header-link-color: var(--brand-cream);
+    --breadcrumbs-bg: var(--brand-teal);
+    --breadcrumbs-fg: #fff;
+    --breadcrumbs-link-fg: #fff;
+    --link-fg: var(--accent-dark);
+    --link-hover-color: var(--brand-plum);
+    --button-bg: var(--brand-teal);
+    --button-hover-bg: var(--accent-dark);
+    --default-button-bg: var(--brand-plum);
+    --default-button-hover-bg: #3a0e20;
+    --object-tools-bg: var(--brand-teal);
+    --object-tools-hover-bg: var(--accent-dark);
+    --body-bg: var(--bg);
+    --body-fg: var(--text);
+    --darkened-bg: var(--bg-soft);
+    --font-family-primary: var(--font);
+  }
+  body, input, select, textarea, button { font-family: var(--font); }
+  #branding h1 { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  #branding h1 img { height: 28px; width: auto; }
+  .module h2, .module caption, .inline-group h2 { background: var(--brand-teal); }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #223532;
+      --secondary: #2c4a46;
+      --header-bg: #18221f;
+      --breadcrumbs-bg: #223532;
+      --link-fg: #86b9b4;
+      --link-hover-color: #a9d3ce;
+      --body-bg: var(--bg);
+      --body-fg: var(--text);
+      --button-bg: #477571;
+      --default-button-bg: #86b9b4;
+      --default-button-hover-bg: #a9d3ce;
+    }
+    .module h2, .module caption, .inline-group h2 { background: #2c4a46; }
+  }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"> {{ PRODUCT_NAME }}</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

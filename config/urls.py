@@ -1,11 +1,12 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
 from apitokens import demo_views, landing_views
-from apitokens import salla_webhooks, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
+from apitokens import salla_webhooks, shopify_views, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
 
-admin.site.site_header = "Control — kie.ai Tokens"
-admin.site.site_title = "Control"
+admin.site.site_header = settings.PRODUCT_NAME
+admin.site.site_title = settings.PRODUCT_NAME
 admin.site.index_title = "لوحة التحكم"
 
 urlpatterns = [
@@ -16,7 +17,14 @@ urlpatterns = [
     path("widget/event/", widget_views.event, name="widget-event"),
     path("widget/page-product/", widget_views.page_product, name="widget-page-product"),
     path("widget/salla-key/<str:store_id>/", widget_views.salla_store_key, name="widget-salla-key"),
+    path("widget/shopify-key/", widget_views.shopify_store_key, name="widget-shopify-key"),
     path("widget/zid-key/", widget_views.zid_store_key, name="widget-zid-key"),
+    # webhooks التطبيق العام (خصوصية، uninstall، اشتراكات) — قبل مسار <token> حتى ما يبتلعها.
+    path("webhooks/shopify/app/", shopify_webhooks.app_webhook, name="shopify-app-webhook"),
+    path("shopify/app/", shopify_views.launch, name="shopify-app"),
+    path("shopify/install/", shopify_views.launch, name="shopify-install"),
+    path("shopify/callback/", shopify_views.callback, name="shopify-callback"),
+    path("shopify/portal/", shopify_views.portal_entry, name="shopify-portal-entry"),
     path(
         "webhooks/shopify/<str:token>/",
         shopify_webhooks.product_webhook,
@@ -45,5 +53,7 @@ urlpatterns = [
     path("demo/cart/", demo_views.cart, name="demo-cart"),
     path("demo/checkout/", demo_views.checkout, name="demo-checkout"),
     path("portal/", include("apitokens.portal_urls")),
+    # الجذر = الصفحة التسويقية (v2). لوحة الستاف صارت على /dashboard/ (باقي مساراتها بدون تغيير).
+    path("", landing_views.landing_v2, name="home"),
     path("", include("apitokens.urls")),
 ]

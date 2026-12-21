@@ -1,6 +1,8 @@
 import json
+import logging
 from decimal import Decimal, InvalidOperation
 
+from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpResponse
 from django.utils import timezone
@@ -9,6 +11,8 @@ from django.views.decorators.http import require_http_methods
 
 from .models import ApiToken, Conversation, Product
 from .services import shopify as shopify_service
+
+logger = logging.getLogger(__name__)
 
 # Shopify بتعيد إرسال نفس الإشعار (نفس X-Shopify-Webhook-Id) لو ما وصلها 200
 # بسرعة — منتذكّر المعرّف يوم كامل حتى ما نعالج نفس الحدث مرتين.
@@ -24,7 +28,9 @@ def product_webhook(request, token):
         return HttpResponse(status=404)
 
     hmac_header = request.headers.get("X-Shopify-Hmac-Sha256", "")
-    if not shopify_service.verify_webhook_hmac(request.body, hmac_header, connection.api_secret):
+    if not shopify_service.verify_webhook_hmac(
+        request.body, hmac_header, connection.api_secret or settings.SHOPIFY_API_SECRET
+    ):
         return HttpResponse(status=401)
 
     if not connection.is_active or not merchant.is_active:
@@ -97,3 +103,57 @@ def _record_order(merchant, payload):
     conversation.save(
         update_fields=["order_id", "order_total", "order_currency", "order_at", "updated_at"]
     )
+
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def app_webhook(request):
+    """webhooks مستوى التطبيق (مش لمتجر بعينه): الثلاثة الإلزامية للخصوصية
+    (customers/data_request، customers/redact، shop/redact) + app/uninstalled +
+    app_subscriptions/update. موقّعة بـ secret التطبيق العام. HMAC غلط = 401 (شرط Shopify)."""
+    secret = settings.SHOPIFY_API_SECRET
+    if not secret:
+        return HttpResponse(status=503)
+    hmac_header = request.headers.get("X-Shopify-Hmac-Sha256", "")
+    if not shopify_service.verify_webhook_hmac(request.body, hmac_header, secret):
+        return HttpResponse(status=401)
+    try:
+        payload = json.loads(request.body or "{}")
+    except json.JSONDecodeError:
+        return HttpResponse(status=400)
+    if not isinstance(payload, dict):
+        return HttpResponse(status=400)
+
+    topic = request.headers.get("X-Shopify-Topic", "")
+    shop = (request.headers.get("X-Shopify-Shop-Domain") or payload.get("shop_domain") or "").strip().lower()
+    if not shopify_service.is_valid_shop_domain(shop):
+        return HttpResponse(status=400)
+
+    dedup_key = None
+    webhook_id = request.headers.get("X-Shopify-Webhook-Id", "").strip()
+    if webhook_id:
+        dedup_key = f"shopify_app_webhook:{webhook_id[:128]}"
+        if not cache.add(dedup_key, 1, DELIVERY_DEDUP_TTL_SECONDS):
+            return HttpResponse(status=200)
+    try:
+        _handle_app_topic(shop, topic, payload)
+    except Exception:
+        if dedup_key:
+            cache.delete(dedup_key)
+        raise
+    return HttpResponse(status=200)
+
+
+def _handle_app_topic(shop, topic, payload):
+    if topic == "customers/data_request":
+        shopify_service.handle_data_request(shop, payload)
+    elif topic == "customers/redact":
+        shopify_service.handle_customer_redact(shop, payload)
+    elif topic == "shop/redact":
+        shopify_service.handle_shop_redact(shop)
+    elif topic == "app/uninstalled":
+        shopify_service.deactivate(shop)
+    elif topic == "app_subscriptions/update":
+        shopify_service.record_subscription_event(shop, payload, topic)
+    else:
+        logger.info("shopify_app_event topic=%s shop=%s", topic, shop)

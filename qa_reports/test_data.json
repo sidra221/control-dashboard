@@ -1,0 +1,30 @@
+{
+  "note": "This is the REAL production catalog for the test merchant, not synthetic fixtures. The originally-requested fixture categories (trousers, blazers, sneakers, jackets, handbags/accessories) do not exist in this store and were not fabricated; scenarios referencing them were adapted or used as honesty probes instead.",
+  "merchant_label": "تجربة مباشرة (demo/test merchant)",
+  "currency": "USD",
+  "products": [
+    {"sku": "MEN-FAS-BLU-083", "title": "Blue & Black Check Shirt", "category": "mens-shirts", "price": 29.99, "real_color_style": "Blue/black checked, long sleeve"},
+    {"sku": "MEN-GIG-GIG-084", "title": "Gigabyte Aorus Men Tshirt", "category": "mens-shirts", "price": 24.99, "real_color_style": "White, black graphic print, short sleeve"},
+    {"sku": "MEN-CLA-PLA-085", "title": "Man Plaid Shirt", "category": "mens-shirts", "price": 34.99, "real_color_style": "Red/black buffalo check, long sleeve"},
+    {"sku": "MEN-CAS-SHO-086", "title": "Man Short Sleeve Shirt", "category": "mens-shirts", "price": 19.99, "real_color_style": "Blue w/ white hibiscus floral (Hawaiian), short sleeve"},
+    {"sku": "MEN-URB-CHE-087", "title": "Men Check Shirt", "category": "mens-shirts", "price": 27.99, "real_color_style": "Teal/white checked, long sleeve"},
+    {"sku": "WOM-BRD-BLA-177", "title": "Black Women's Gown", "category": "womens-dresses", "price": 129.99, "real_color_style": "Dark floral print (not solid black), strapless, floor-length"},
+    {"sku": "WOM-TOP-BLU-162", "title": "Blue Frock", "category": "womens-dresses", "price": 29.99, "real_color_style": "White w/ blue floral/dot print, short sleeve, midi"},
+    {"sku": "WOM-BRD-COR-178", "title": "Corset Leather With Skirt", "category": "womens-dresses", "price": 89.99, "real_color_style": "Solid red, one-piece corset-style dress"},
+    {"sku": "WOM-BRD-COR-179", "title": "Corset With Black Skirt", "category": "womens-dresses", "price": 79.99, "real_color_style": "Solid black, strapless, maxi"},
+    {"sku": "WOM-BRD-DRE-180", "title": "Dress Pea", "category": "womens-dresses", "price": 49.99, "real_color_style": "White w/ small red polka dots, strapless"},
+    {"sku": "WOM-TOP-GIR-163", "title": "Girl Summer Dress", "category": "womens-dresses", "price": 19.99, "real_color_style": "White w/ black botanical print, sleeveless, maxi"},
+    {"sku": "WOM-TOP-GRA-164", "title": "Gray Dress", "category": "womens-dresses", "price": 34.99, "real_color_style": "Solid stone gray, sleeveless, maxi"},
+    {"sku": "WOM-BRD-MAR-181", "title": "Marni Red & Black Suit", "category": "womens-dresses", "price": 179.99, "real_color_style": "Actually burgundy + pink two-piece (no black visible)"},
+    {"sku": "WOM-TOP-SHO-165", "title": "Short Frock", "category": "womens-dresses", "price": 24.99, "real_color_style": "Solid sage green, strapless, ruffled mini"},
+    {"sku": "WOM-TOP-TAR-166", "title": "Tartan Dress", "category": "womens-dresses", "price": 39.99, "real_color_style": "Black/white tartan check, sleeveless"}
+  ],
+  "confirmed_system_limitations": {
+    "size_data": false,
+    "stock_inventory": false,
+    "cart_order_checkout_model": false,
+    "shipping_policy_data": false,
+    "active_discount_codes_during_test": 0,
+    "structured_discount_fields": ["code", "description"]
+  }
+}

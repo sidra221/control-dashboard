@@ -23,6 +23,7 @@ def valid_post(**overrides):
     data = {
         "label": "New Name",
         "image_quota": "250",
+        "chat_quota": "40",
         "period": "weekly",
         "currency": "sar",
         "tryons_per_shopper": "5",
@@ -122,6 +123,7 @@ class SettingsSaveTests(StaffBase):
         self.store.refresh_from_db()
         self.assertEqual(self.store.label, "New Name")
         self.assertEqual(self.store.image_quota, 250)
+        self.assertEqual(self.store.chat_quota, 40)
         self.assertEqual(self.store.period, "weekly")
         self.assertEqual(self.store.currency, "SAR")
         self.assertEqual(self.store.tryons_per_shopper, 5)
@@ -131,12 +133,14 @@ class SettingsSaveTests(StaffBase):
 
     def test_each_field_saved_individually(self):
         base = {
-            "label": "Alpha Store", "image_quota": "100", "period": "monthly", "currency": "",
+            "label": "Alpha Store", "image_quota": "100", "chat_quota": "0", "period": "monthly", "currency": "",
             "tryons_per_shopper": "3", "store_info": "",
         }
         cases = [
             ("label", "Renamed", "Renamed"),
             ("image_quota", "7", 7),
+            ("chat_quota", "60", 60),
+            ("chat_quota", "0", 0),
             ("period", "daily", "daily"),
             ("currency", " usd ", "USD"),
             ("currency", "", ""),
@@ -153,10 +157,40 @@ class SettingsSaveTests(StaffBase):
                 self.assertEqual(getattr(self.store, field), expected)
                 base[field] = raw
 
+    def test_chat_quota_rejects_invalid_values_and_saves_nothing(self):
+        self.store.chat_quota = 9
+        self.store.save()
+        for raw in ("-1", "abc", "", "1.5", "٣", "1000001"):
+            with self.subTest(raw=raw):
+                resp = self.client.post(self.settings_url(), valid_post(chat_quota=raw))
+                self.assertEqual(resp.status_code, 400)
+                self.store.refresh_from_db()
+                self.assertEqual(self.store.chat_quota, 9)
+                self.assertEqual(self.store.label, "Alpha Store")
+
+    def test_chat_quota_omitted_keeps_current_value(self):
+        self.store.chat_quota = 9
+        self.store.save()
+        data = valid_post()
+        del data["chat_quota"]
+        self.assertEqual(self.client.post(self.settings_url(), data).status_code, 302)
+        self.store.refresh_from_db()
+        self.assertEqual(self.store.chat_quota, 9)
+
+    def test_chat_quota_field_shown_prefilled_and_labels_bilingual(self):
+        self.store.chat_quota = 33
+        self.store.save()
+        resp = self.client.get(self.settings_url())
+        self.assertContains(resp, 'name="chat_quota"')
+        self.assertContains(resp, 'value="33"')
+        self.assertContains(resp, TRANSLATIONS["store_settings_chat_quota"]["en"])
+        for key in ("store_settings_chat_quota", "store_settings_chat_quota_note", "store_settings_err_chat_quota"):
+            self.assertTrue(TRANSLATIONS[key]["ar"] and TRANSLATIONS[key]["en"])
+
     def test_unchanged_submission_reports_no_changes(self):
         self.store.currency = "SAR"
         self.store.save()
-        data = valid_post(label="Alpha Store", image_quota="100", period="monthly", tryons_per_shopper="3", store_info="")
+        data = valid_post(label="Alpha Store", image_quota="100", chat_quota="0", period="monthly", tryons_per_shopper="3", store_info="")
         resp = self.client.post(self.settings_url(), data)
         self.assertEqual(resp.status_code, 302)
         self.assertIn(TRANSLATIONS["store_settings_msg_unchanged"]["en"], msgs(resp))

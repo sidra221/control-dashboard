@@ -754,7 +754,7 @@ STORE_TOPUP_MAX = 1_000_000
 STORE_SEARCH_MAX = 120
 _CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
 STORE_STATUS_FILTERS = ("active", "inactive")
-STORE_SETTINGS_FIELDS = ("label", "image_quota", "period", "currency", "tryons_per_shopper", "store_info")
+STORE_SETTINGS_FIELDS = ("label", "image_quota", "chat_quota", "period", "currency", "tryons_per_shopper", "store_info")
 
 
 def _positive_int(raw, maximum):
@@ -764,6 +764,15 @@ def _positive_int(raw, maximum):
         return None
     value = int(raw)
     return value if 1 <= value <= maximum else None
+
+
+def _non_negative_int(raw, maximum):
+    """Strict ASCII digits only, 0..maximum, else None (0 is allowed: chat_quota 0 = unlimited)."""
+    raw = (raw or "").strip()
+    if not (raw.isascii() and raw.isdigit()):
+        return None
+    value = int(raw)
+    return value if 0 <= value <= maximum else None
 
 
 def _apply_store_filter(request, tokens):
@@ -806,6 +815,14 @@ def _validate_store_settings(post, merchant, lang):
         errors.append(_fill(t("store_settings_err_quota", lang), max=STORE_QUOTA_MAX))
     else:
         cleaned["image_quota"] = quota
+
+    # A submission without the field (older form) leaves chat_quota untouched.
+    if "chat_quota" in post:
+        chat_quota = _non_negative_int(post.get("chat_quota"), STORE_QUOTA_MAX)
+        if chat_quota is None:
+            errors.append(_fill(t("store_settings_err_chat_quota", lang), max=STORE_QUOTA_MAX))
+        else:
+            cleaned["chat_quota"] = chat_quota
 
     period = post.get("period") or ""
     if period not in ApiToken.Period.values:

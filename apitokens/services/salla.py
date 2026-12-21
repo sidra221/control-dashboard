@@ -383,3 +383,200 @@ def fetch_all_products(connection):
         page += 1
     # وصلنا السقف ولسا في صفحات: المزامنة بتحدّث يلي انجاب بس ما بتحذف شي
     raise CatalogIncomplete("page_cap")
+
+
+# ---------------------------------------------------------------------------
+# الاشتراكات والتجارب (app.subscription.* و app.trial.*)
+# المرجع: docs.salla.dev App Events. ملاحظات من التوثيق:
+# - item_type = "plan" لاشتراك التطبيق و "addon" لإضافة؛ الإضافات منتجاهلها.
+# - plan_name ممكن يوصل null بالاشتراك المتكرر، فمنطابق كمان على السعر.
+# - مفيش حدث "تعليق": الإلغاء (canceled) بيبقي الخدمة لحد end_date.
+# ---------------------------------------------------------------------------
+
+ACTIVATING_EVENTS = {"app.subscription.started", "app.subscription.renewed"}
+TRIAL_ACTIVATING_EVENTS = {"app.trial.started"}
+ENDING_EVENTS = {"app.subscription.expired", "app.trial.expired"}
+CANCEL_EVENTS = {"app.subscription.canceled", "app.trial.canceled"}
+SUBSCRIPTION_EVENT_PREFIXES = ("app.subscription.", "app.trial.")
+EXPIRY_GRACE = timedelta(days=2)
+
+
+def is_subscription_event(event):
+    return str(event or "").startswith(SUBSCRIPTION_EVENT_PREFIXES)
+
+
+def _parse_date(value):
+    """سلة بتبعت تاريخ ISO كامل أو بس "2023-07-27" — الأخير منعتبره نهاية ذاك اليوم UTC."""
+    from django.utils.dateparse import parse_date, parse_datetime
+
+    if not value:
+        return None
+    text = str(value).strip()
+    try:
+        if len(text) == 10:  # "2023-07-28": parse_datetime بيعتبرها منتصف الليل
+            day = parse_date(text)
+            if day is None:
+                return None
+            return datetime(day.year, day.month, day.day, 23, 59, 59, tzinfo=dt_timezone.utc)
+        parsed = parse_datetime(text)
+        if parsed is None:
+            return None
+    except (TypeError, ValueError):
+        return None
+    if timezone.is_naive(parsed):
+        parsed = timezone.make_aware(parsed, dt_timezone.utc)
+    return parsed
+
+
+def _price_key(value):
+    """"20.00" → "20"، "14.99" → "14.99" (مفتاح مطابقة السعر)."""
+    try:
+        number = Decimal(str(value))
+    except (InvalidOperation, TypeError, ValueError):
+        return ""
+    text = format(number.normalize(), "f")
+    return text
+
+
+def _plan_lookup(quotas, subscription, default, kind):
+    """بيدوّر على الباقة بالاسم ثم بالسعر (بدون حساسية للأحرف والمسافات).
+    مجهول = الرصيد الافتراضي مع تحذير، حتى ما يتخنق متجر دافع بصمت."""
+    normalized = {str(k).strip().casefold(): v for k, v in (quotas or {}).items()}
+    candidates = (subscription.plan_name, _price_key(subscription.price))
+    for key in candidates:
+        key = str(key or "").strip().casefold()
+        if key and key in normalized:
+            return int(normalized[key])
+    logger.warning(
+        "salla_unknown_plan kind=%s merchant=%s plan_name=%r price=%r — using default %s",
+        kind, getattr(subscription, "salla_merchant_id", ""), subscription.plan_name,
+        subscription.price, default,
+    )
+    return default
+
+
+def plan_quota(subscription):
+    return _plan_lookup(settings.SALLA_PLAN_QUOTAS, subscription, settings.SALLA_DEFAULT_IMAGE_QUOTA, "image")
+
+
+def plan_chat_quota(subscription):
+    return _plan_lookup(
+        settings.SALLA_PLAN_CHAT_QUOTAS, subscription, settings.SALLA_DEFAULT_CHAT_QUOTA, "chat",
+    )
+
+
+def record_subscription_event(payload):
+    """بيسجّل حالة الاشتراك (حتى لو الربط لسا مش موجود) وبيطبّقها على حساب التاجر.
+    بيرجّع الاشتراك، أو None لو الحدث مش لخطة (إضافة addon) أو بلا رقم تاجر."""
+    from ..models import SallaSubscription
+
+    event = payload.get("event") or ""
+    merchant_id = str(payload.get("merchant") or "")
+    data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
+    if not merchant_id or not is_subscription_event(event):
+        return None
+    if str(data.get("item_type") or "plan") != "plan":
+        return None  # إضافات التطبيق (addon) ما بتغيّر باقة الحساب
+
+    with transaction.atomic():
+        subscription, _ = SallaSubscription.objects.select_for_update().get_or_create(
+            salla_merchant_id=merchant_id,
+        )
+        subscription.last_event = event[:80]
+        new_end = _parse_date(data.get("end_date"))
+        is_trial_event = event.startswith("app.trial.")
+
+        if event in ACTIVATING_EVENTS or event in TRIAL_ACTIVATING_EVENTS:
+            subscription.is_active = True
+            subscription.is_trial = event in TRIAL_ACTIVATING_EVENTS
+            subscription.subscription_id = str(data.get("subscription_id") or "")[:32]
+            subscription.plan_name = (data.get("plan_name") or "")[:120]
+            subscription.plan_type = (data.get("plan_type") or "")[:32]
+            subscription.price = str(data.get("price") if data.get("price") is not None else "")[:32]
+            subscription.end_date = new_end
+            new_period = True
+        elif event in ENDING_EVENTS or event in CANCEL_EVENTS:
+            new_period = False
+            if is_trial_event and subscription.is_active and not subscription.is_trial:
+                # انتهاء/إلغاء تجربة وصل بعد ما صار اشتراك مدفوع — منتجاهله.
+                logger.info("salla_trial_event_after_paid merchant=%s event=%s", merchant_id, event)
+            elif (
+                subscription.is_active and new_end and subscription.end_date
+                and new_end < subscription.end_date
+            ):
+                # حدث لفترة قديمة وصل بعد تجديد — ما منعطّل متجر دافع.
+                logger.info("salla_stale_ending_event merchant=%s event=%s", merchant_id, event)
+            elif event in CANCEL_EVENTS and new_end and new_end > timezone.now():
+                # إلغاء مع فترة مدفوعة لسا ما خلصت: الخدمة بتضل لحد end_date
+                # (المسح اليومي بيقفلها بعدين).
+                subscription.end_date = new_end
+            else:
+                subscription.is_active = False
+                if new_end:
+                    subscription.end_date = new_end
+        else:
+            new_period = False
+        subscription.save()
+
+    connection = SallaConnection.objects.filter(
+        salla_merchant_id=merchant_id,
+    ).select_related("merchant").first()
+    if connection is not None:
+        apply_subscription(connection, subscription, new_period=new_period)
+    return subscription
+
+
+def expire_overdue_subscriptions(now=None):
+    """شبكة أمان لو ضاع إشعار الانتهاء/الإلغاء: أي اشتراك فعّال عدّى end_date
+    بأكتر من يومين بينقفل. بيرجّع عدد الاشتراكات المقفولة."""
+    from ..models import SallaSubscription
+
+    cutoff = (now or timezone.now()) - EXPIRY_GRACE
+    count = 0
+    for subscription in SallaSubscription.objects.filter(is_active=True, end_date__lt=cutoff):
+        subscription.is_active = False
+        subscription.last_event = "sweep.expired"
+        subscription.save(update_fields=["is_active", "last_event", "updated_at"])
+        connection = SallaConnection.objects.filter(
+            salla_merchant_id=subscription.salla_merchant_id,
+        ).select_related("merchant").first()
+        if connection is not None:
+            apply_subscription(connection, subscription)
+        count += 1
+    return count
+
+
+def apply_subscription(connection, subscription=None, new_period=False):
+    """بيطبّق الباقة على حساب التاجر: الرصيد الشهري، وتوقيف الودجت لما ينتهي
+    الاشتراك. متجر ما إله اشتراك مسجّل (قبل الباقات) بيضل متل ما هو."""
+    from ..models import SallaSubscription
+
+    if subscription is None:
+        subscription = SallaSubscription.objects.filter(
+            salla_merchant_id=connection.salla_merchant_id,
+        ).first()
+        if subscription is None:
+            return
+    merchant = connection.merchant
+    fields = []
+    if subscription.is_active:
+        quota = plan_quota(subscription)
+        if merchant.image_quota != quota:
+            merchant.image_quota = quota
+            fields.append("image_quota")
+        chat_quota = plan_chat_quota(subscription)
+        if merchant.chat_quota != chat_quota:
+            merchant.chat_quota = chat_quota
+            fields.append("chat_quota")
+        if new_period:
+            merchant.images_used = 0
+            merchant.period_start = timezone.now()
+            fields += ["images_used", "period_start"]
+    should_be_active = (
+        subscription.is_active and connection.is_active and not merchant.suspended_by_staff
+    )
+    if merchant.is_active != should_be_active:
+        merchant.is_active = should_be_active
+        fields.append("is_active")
+    if fields:
+        merchant.save(update_fields=fields)

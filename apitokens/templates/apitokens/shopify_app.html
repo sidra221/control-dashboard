@@ -1,0 +1,43 @@
+{% load static %}<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ PRODUCT_NAME }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'apitokens/peplo-tokens.css' %}">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  .peplo-brand { max-width: 520px; }
+  main { max-width: 520px; margin: 32px auto 64px; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 14px; padding: 28px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  h1 { font-size: 22px; margin: 0 0 8px; color: var(--heading); }
+  p { color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="peplo-brand"><span class="mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"></span>{{ PRODUCT_NAME }}</div>
+<main>
+  <div class="card">
+    {% if error == "not_configured" %}
+      <h1>{{ PRODUCT_NAME }} is temporarily unavailable</h1>
+      <p>Please try again later.</p>
+    {% elif error == "denied" %}
+      <h1>Permissions were not approved</h1>
+      <p>{{ PRODUCT_NAME }} needs to read your products to recommend them to your customers. Please reinstall the app from Shopify to try again.</p>
+    {% elif error == "session" %}
+      <h1>Please open {{ PRODUCT_NAME }} from your Shopify admin</h1>
+      <p>Go to Apps in your Shopify admin and open {{ PRODUCT_NAME }}.</p>
+    {% elif error == "exchange" %}
+      <h1>Installation could not be completed</h1>
+      <p>Something went wrong while connecting your store. Please try again from your Shopify admin.</p>
+    {% else %}
+      <h1>This link is invalid or has expired</h1>
+      <p>Please open {{ PRODUCT_NAME }} again from your Shopify admin.</p>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

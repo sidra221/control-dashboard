@@ -12,8 +12,10 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
 from .models import (
-    ApiToken, Conversation, Product, SallaConnection, SizeChart, TryOnEvent, ZidConnection,
+    ApiToken, Conversation, Product, SallaConnection, ShopifyConnection, SizeChart, TryOnEvent,
+    ZidConnection,
 )
+from .services import shopify as shopify_service
 from .services import catalog as catalog_service
 from .services import discounts, kieai, llm, quota, ratelimit, saudi, sizing
 
@@ -1835,6 +1837,29 @@ def zid_store_key(request):
             if _bare_host(candidate.store_url) == host:
                 connection = candidate
                 break
+    if connection is None or not connection.merchant.is_active:
+        return _cors_response({"ok": False, "error": "store_not_connected"}, status=404)
+    response = _cors_response({"ok": True, "store_key": connection.merchant.token})
+    response["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+    return response
+
+
+@require_http_methods(["GET", "OPTIONS"])
+def shopify_store_key(request):
+    """Shopify app embed block (نفسه لكل المتاجر) بيبعت نطاق myshopify.com —
+    منرجّع مفتاح الودجت للمتجر المثبّت. المفتاح أصلاً علني (بينحط بصفحات المتجر)."""
+    if request.method == "OPTIONS":
+        return _cors_response({}, status=200)
+    shop = (request.GET.get("shop") or "").strip().lower()
+    if not shopify_service.is_valid_shop_domain(shop):
+        return _cors_response({"ok": False, "error": "invalid_shop"}, status=400)
+    connection = (
+        ShopifyConnection.objects.filter(
+            shop_domain=shop, is_active=True, uninstalled_at__isnull=True,
+        )
+        .select_related("merchant")
+        .first()
+    )
     if connection is None or not connection.merchant.is_active:
         return _cors_response({"ok": False, "error": "store_not_connected"}, status=404)
     response = _cors_response({"ok": True, "store_key": connection.merchant.token})
