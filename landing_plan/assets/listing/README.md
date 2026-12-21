@@ -25,3 +25,10 @@ Zid and Salla share the same files (named zid-*; copy/rename for Salla). Arabic 
 - Dashboard/portal header uses the PEPLO mark; the real portal still shows a "C" mark and indigo theme.
 - Widget uses the real widget's indigo colours, not brand teal/wine.
 - Shopify shot 5 shows a corner launcher; docs say the Shopify install is not yet a theme extension, so confirm the claim before submitting.
+
+## Real Salla captures (2026-12-21, demo store, 1308x593)
+Taken after the uninstall/reinstall test, from the demo store storefront (real widget, brand colours, Arabic). No customer data; the chat is a test question.
+- `real-salla-storefront-ar.jpg`: storefront with the PEPLO launcher.
+- `real-salla-chat-open-ar.jpg`: widget open with the greeting.
+- `real-salla-chat-reply-ar.jpg`: reply with a real product card from the store catalogue.
+Small size (1308x593): enough for Salla (no pixel spec found in the docs); Shopify needs 1600x900, so keep the Shopify mockups until real Shopify captures exist.
