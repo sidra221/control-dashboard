@@ -1082,9 +1082,9 @@ html { overflow-x: hidden; }
 
 /* =================== اللغتان: عربي (RTL) / إنجليزي (LTR) =================== */
 html.i18n-pending body { visibility: hidden; }
-.lang-toggle { font: 700 13px/1 var(--font-body); letter-spacing: .04em; color: var(--wine); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; min-width: 44px; min-height: 40px; padding: 0 14px; cursor: pointer; transition: background .2s, border-color .2s; }
-.lang-toggle:hover { background: var(--cream); border-color: var(--wine); }
-.lang-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.lang-toggle { font: 500 13px/1 var(--font-body); color: var(--wine); opacity: .6; background: none; border: 0; border-radius: 4px; padding: 10px 6px; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity .2s; }
+.lang-toggle:hover { opacity: 1; }
+.lang-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; opacity: 1; }
 .nav-cta { align-items: center; }
 
 html[lang="en"] { --font-head: "Inter", system-ui, "Segoe UI", Roboto, sans-serif; --font-body: "Inter", system-ui, "Segoe UI", Roboto, sans-serif; --font-roman: "Inter", system-ui, sans-serif; }
@@ -1127,7 +1127,6 @@ html { -webkit-text-size-adjust: 100%; }
   .nav .brand .wordmark { height: 20px; }
   .nav-cta .btn-sm { padding: 9px 14px; font-size: 14px; }
   .nav-login { display: none; }
-  .lang-toggle { min-width: 42px; padding: 0 12px; }
   .hero { padding-top: 36px; }
   .hero h1 { font-size: clamp(28px, 8vw, 34px); }
   .lead { font-size: 16.5px; }
