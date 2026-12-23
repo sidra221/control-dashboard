@@ -3,7 +3,7 @@ from datetime import timedelta
 from io import StringIO
 
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from .models import ApiToken, ZidConnection, ZidSubscription
@@ -92,3 +92,21 @@ class ZidSubscriptionFixesTests(TestCase):
     def test_install_event_without_trial_is_only_logged(self):
         self.event("app.market.application.install", plan_type="Paid")
         self.assertFalse(ZidSubscription.objects.filter(store_id="507530").exists())
+
+
+class ArabicPlanNameQuotaTests(SimpleTestCase):
+    """أسماء باقات زد العربية (بوابة الشركاء بتفرض حروف عربية بالاسم العربي) بتحلّ لنفس الرصيد."""
+
+    def _sub(self, name):
+        from types import SimpleNamespace
+        return SimpleNamespace(plan_id="", plan_name=name, store_id="s1")
+
+    def test_arabic_and_english_names_map_to_same_quotas(self):
+        from apitokens.services import zid
+        for ar, en, images, chats in [
+            ("مجانية", "Free", 10, 100), ("ستارتر", "Starter", 100, 1000),
+            ("جروث", "Growth", 300, 3000), ("برو", "Pro", 1000, 10000),
+        ]:
+            self.assertEqual(zid.plan_quota(self._sub(ar)), images, ar)
+            self.assertEqual(zid.plan_quota(self._sub(en)), images, en)
+            self.assertEqual(zid.plan_chat_quota(self._sub(ar)), chats, ar)

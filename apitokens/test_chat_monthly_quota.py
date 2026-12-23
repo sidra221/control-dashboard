@@ -165,5 +165,13 @@ class ShippedDefaultsTests(TestCase):
     def test_plan_tables_match_approved_pricing(self):
         from config import settings as base
 
-        self.assertEqual(base.ZID_PLAN_QUOTAS, {"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000})
-        self.assertEqual(base.ZID_PLAN_CHAT_QUOTAS, {"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000})
+        english = ("Free", "Starter", "Growth", "Pro")
+        arabic = ("مجانية", "ستارتر", "جروث", "برو")  # بوابة زد تفرض حروف عربية بالاسم العربي
+        self.assertEqual({k: base.ZID_PLAN_QUOTAS[k] for k in english}, {"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000})
+        self.assertEqual(
+            {k: base.ZID_PLAN_CHAT_QUOTAS[k] for k in english},
+            {"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000},
+        )
+        for en, ar in zip(english, arabic):
+            self.assertEqual(base.ZID_PLAN_QUOTAS[ar], base.ZID_PLAN_QUOTAS[en])
+            self.assertEqual(base.ZID_PLAN_CHAT_QUOTAS[ar], base.ZID_PLAN_CHAT_QUOTAS[en])
