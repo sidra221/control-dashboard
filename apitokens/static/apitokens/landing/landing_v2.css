@@ -1078,3 +1078,74 @@ h1, h2, h3 { color: var(--ink); }
 
 /* حماية: ما نسمح بتمرير أفقي لو عنصر متحرّك طلع شوي برا العرض لحظة التحميل */
 html { overflow-x: hidden; }
+
+
+/* =================== اللغتان: عربي (RTL) / إنجليزي (LTR) =================== */
+html.i18n-pending body { visibility: hidden; }
+.lang-toggle { font: 700 13px/1 var(--font-body); letter-spacing: .04em; color: var(--wine); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; min-width: 44px; min-height: 40px; padding: 0 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+.lang-toggle:hover { background: var(--cream); border-color: var(--wine); }
+.lang-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.nav-cta { align-items: center; }
+
+html[lang="en"] { --font-head: "Inter", system-ui, "Segoe UI", Roboto, sans-serif; --font-body: "Inter", system-ui, "Segoe UI", Roboto, sans-serif; --font-roman: "Inter", system-ui, sans-serif; }
+html[lang="en"] body { line-height: 1.7; }
+html[lang="en"] h1, html[lang="en"] h2 { line-height: 1.2; letter-spacing: -.01em; }
+html[dir="ltr"] .eyebrow { direction: ltr; justify-content: flex-start; }
+html[dir="ltr"] .integ .eyebrow, html[dir="ltr"] .inst .eyebrow { justify-content: center; }
+html[dir="ltr"] .why .eyebrow { justify-content: flex-start; }
+html[dir="ltr"] .progress, html[dir="ltr"] .nav-links a::after { transform-origin: left center; }
+html[dir="ltr"] .js:not(.rm) .hl { background-position: left bottom; }
+html[dir="ltr"] .arc-lbl { text-align: left; }
+html[dir="ltr"] .stage > * { direction: ltr; }
+@media (max-width: 1100px) { html[dir="ltr"] .stage { direction: ltr; } }
+html[dir="ltr"] .tl-item:not(:last-child)::after { right: auto; left: 21px; }
+html[dir="ltr"] .pv-list li:hover { transform: translateX(6px); }
+html[dir="ltr"] .js:not(.rm) .ticker-track { animation-name: ticker-ltr; }
+@keyframes ticker-ltr { to { transform: translateX(-50%); } }
+html[dir="ltr"] .how-step:not(:last-child) .how-cap::before { left: calc(50% + 10px); right: auto; transform: scaleX(-1); }
+html[dir="ltr"] .how-step:not(:last-child) .how-cap::after { left: auto; right: calc(-50% - 10px); transform: rotate(135deg); }
+html[dir="ltr"] .how-step:not(:last-child)::after { background: linear-gradient(to right, rgba(79, 19, 43, .22), rgba(79, 19, 43, .08)); }
+html[dir="ltr"] .faq summary { text-align: left; }
+@media (min-width: 901px) {
+  html[dir="ltr"] .lp-svg { transform: scaleX(-1); }
+  html[dir="ltr"] .lp-node--store { left: 6%; right: auto; transform: translate(-50%, -50%); }
+  html[dir="ltr"] .lp-node--cust { left: auto; right: 6%; transform: translate(50%, -50%); }
+  html[dir="ltr"] .lp-label--1 { left: 28%; }
+  html[dir="ltr"] .lp-label--2 { left: 72%; }
+}
+
+/* =================== الموبايل =================== */
+html { -webkit-text-size-adjust: 100%; }
+.btn, .nav-cta a, .faq summary { min-height: 44px; }
+@media (max-width: 900px) {
+  .nav-in { gap: 10px; }
+  .nav-cta { gap: 8px; }
+}
+@media (max-width: 560px) {
+  .container { padding-inline: 18px; }
+  .nav-in { min-height: 58px; }
+  .nav .brand .wordmark { height: 20px; }
+  .nav-cta .btn-sm { padding: 9px 14px; font-size: 14px; }
+  .nav-login { display: none; }
+  .lang-toggle { min-width: 42px; padding: 0 12px; }
+  .hero { padding-top: 36px; }
+  .hero h1 { font-size: clamp(28px, 8vw, 34px); }
+  .lead { font-size: 16.5px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .hero-note { font-size: 13.5px; line-height: 1.8; }
+  .ticker-set { gap: 36px; padding-inline-end: 36px; }
+  .ticker { font-size: 17px; }
+  .footer-in { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .footer-in nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+  .code pre { font-size: 12.5px; padding: 20px 14px; }
+  .cta-card .hero-actions { flex-direction: column; align-items: stretch; }
+  .cta-card .hero-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .faq summary { padding-block: 14px; }
+}
+@media (max-width: 380px) {
+  .arch-stage { transform: scale(.9); }
+  .nav-cta .btn-sm { padding: 8px 11px; font-size: 13px; }
+}
+.nav-cta .btn, .nav-cta .lang-toggle { white-space: nowrap; }
+html[lang="en"] .nav-links { gap: 22px; }
