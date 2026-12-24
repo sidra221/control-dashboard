@@ -237,6 +237,9 @@ SUPPORT_WHATSAPP = os.environ.get("SUPPORT_WHATSAPP", "966530307054").strip()
 PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "PEPLO").strip() or "PEPLO"
 TERMS_COMPANY_NAME = os.environ.get("TERMS_COMPANY_NAME", "").strip()
 TERMS_GOVERNING_LAW = os.environ.get("TERMS_GOVERNING_LAW", "").strip()
+# نسخ إنجليزية للنسخة الإنجليزية من الصفحة (فاضي = بيرجع للنص العربي).
+TERMS_COMPANY_NAME_EN = os.environ.get("TERMS_COMPANY_NAME_EN", "").strip()
+TERMS_GOVERNING_LAW_EN = os.environ.get("TERMS_GOVERNING_LAW_EN", "").strip()
 # هيدر عنوان الزبون الحقيقي لحد محاولات دخول التاجر (مثلاً HTTP_X_REAL_IP خلف nginx). فاضي = REMOTE_ADDR.
 PORTAL_CLIENT_IP_HEADER = os.environ.get("PORTAL_CLIENT_IP_HEADER", "").strip()
 
