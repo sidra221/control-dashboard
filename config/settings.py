@@ -188,7 +188,8 @@ SALLA_PLAN_QUOTAS = json.loads(
 )
 SALLA_PLAN_CHAT_QUOTAS = json.loads(
     os.environ.get("SALLA_PLAN_CHAT_QUOTAS", "")
-    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000,'
+    ' "مجانية": 100, "ستارتر": 1000, "جروث": 3000, "برو": 10000}'
 )
 
 # تطبيق زد (من بوابة الشركاء partner.zid.sa ← General settings ← API keys).
@@ -200,12 +201,15 @@ ZID_DEFAULT_IMAGE_QUOTA = int(os.environ.get("ZID_DEFAULT_IMAGE_QUOTA", "10"))
 ZID_DEFAULT_CHAT_QUOTA = int(os.environ.get("ZID_DEFAULT_CHAT_QUOTA", "100"))
 ZID_PLAN_CHAT_QUOTAS = json.loads(
     os.environ.get("ZID_PLAN_CHAT_QUOTAS", "")
-    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000,'
+    ' "مجانية": 100, "ستارتر": 1000, "جروث": 3000, "برو": 10000}'
 )
 # رصيد صور التجربة الشهري لكل باقة بزد — المفتاح اسم الباقة (plan_name) أو رقمها
 # (plan_id) متل ما بتطلع ببوابة الشركاء. مؤقت لحد ما تتحدد الباقات النهائية.
 ZID_PLAN_QUOTAS = json.loads(
-    os.environ.get("ZID_PLAN_QUOTAS", "") or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000}'
+    os.environ.get("ZID_PLAN_QUOTAS", "")
+    or '{"Free": 10, "Starter": 100, "Growth": 300, "Pro": 1000,'
+    ' "مجانية": 10, "ستارتر": 100, "جروث": 300, "برو": 1000}'
 )
 
 # تطبيق Shopify العام (Dev Dashboard / Partner). الـ secret بيوقّع webhooks التطبيق
@@ -221,7 +225,8 @@ SHOPIFY_PLAN_QUOTAS = json.loads(
 )
 SHOPIFY_PLAN_CHAT_QUOTAS = json.loads(
     os.environ.get("SHOPIFY_PLAN_CHAT_QUOTAS", "")
-    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000}'
+    or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000,'
+    ' "مجانية": 100, "ستارتر": 1000, "جروث": 3000, "برو": 10000}'
 )
 
 # إيميل الدعم اللي بيظهر بصفحة سياسة الخصوصية (/privacy/).
@@ -232,6 +237,9 @@ SUPPORT_WHATSAPP = os.environ.get("SUPPORT_WHATSAPP", "966530307054").strip()
 PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "PEPLO").strip() or "PEPLO"
 TERMS_COMPANY_NAME = os.environ.get("TERMS_COMPANY_NAME", "").strip()
 TERMS_GOVERNING_LAW = os.environ.get("TERMS_GOVERNING_LAW", "").strip()
+# نسخ إنجليزية للنسخة الإنجليزية من الصفحة (فاضي = بيرجع للنص العربي).
+TERMS_COMPANY_NAME_EN = os.environ.get("TERMS_COMPANY_NAME_EN", "").strip()
+TERMS_GOVERNING_LAW_EN = os.environ.get("TERMS_GOVERNING_LAW_EN", "").strip()
 # هيدر عنوان الزبون الحقيقي لحد محاولات دخول التاجر (مثلاً HTTP_X_REAL_IP خلف nginx). فاضي = REMOTE_ADDR.
 PORTAL_CLIENT_IP_HEADER = os.environ.get("PORTAL_CLIENT_IP_HEADER", "").strip()
 

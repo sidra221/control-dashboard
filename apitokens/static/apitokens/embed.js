@@ -263,6 +263,7 @@
     "  transition: transform .15s ease;",
     "}",
     ".bubble:hover { transform: scale(1.06); }",
+    ".bubble-logo { width: 34px; height: 32px; object-fit: contain; display: block; pointer-events: none; }",
     ".nudge {",
     "  position: fixed; bottom: 86px; " + SIDE + ": 14px; z-index: 999998;",
     "  max-width: 220px; background: #4F132B; color: #FBF1E1; font-size: 12.5px; line-height: 1.5;",
@@ -345,11 +346,21 @@
 
   var bubble = document.createElement("button");
   bubble.className = "bubble";
-  bubble.innerHTML =
+  var LOGO_URL = API_BASE + "/static/apitokens/landing/peplo-head.webp";
+  var BUBBLE_FALLBACK_SVG =
     '<svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
     '<path d="M12 3C7.03 3 3 6.58 3 11c0 2.49 1.28 4.7 3.3 6.17-.11.93-.45 2.22-1.27 3.49a.5.5 0 00.56.76c1.84-.56 3.26-1.42 4.1-2.03.74.14 1.52.21 2.31.21 4.97 0 9-3.58 9-8s-4.03-8-9-8z" fill="#fff"/>' +
     '<path d="M12.3 7.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" fill="#4F132B"/>' +
     "</svg>";
+  // شعار PEPLO على الفقاعة؛ لو الصورة ما انحمّلت منرجع للأيقونة العامة.
+  var bubbleImg = document.createElement("img");
+  bubbleImg.src = LOGO_URL;
+  bubbleImg.alt = "PEPLO";
+  bubbleImg.className = "bubble-logo";
+  bubbleImg.addEventListener("error", function () {
+    bubble.innerHTML = BUBBLE_FALLBACK_SVG;
+  });
+  bubble.appendChild(bubbleImg);
   bubble.title = "تحتاج مساعدة في اختيار إطلالتك؟";
   root.appendChild(bubble);
 

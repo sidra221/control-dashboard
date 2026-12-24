@@ -20,7 +20,7 @@ CONNECTION_SESSION_KEY = "zid_connection_id"
 
 
 PRIVACY_POLICY_UPDATED = "2026-12-21"
-TERMS_UPDATED = "2026-12-09"
+TERMS_UPDATED = "2026-12-24"
 
 
 @require_GET
@@ -46,6 +46,8 @@ def terms(request):
             "product_name": settings.PRODUCT_NAME,
             "company_name": settings.TERMS_COMPANY_NAME,
             "governing_law": settings.TERMS_GOVERNING_LAW,
+            "company_name_en": settings.TERMS_COMPANY_NAME_EN or settings.TERMS_COMPANY_NAME,
+            "governing_law_en": settings.TERMS_GOVERNING_LAW_EN or settings.TERMS_GOVERNING_LAW,
             "privacy_url": reverse("privacy"),
         },
     )
