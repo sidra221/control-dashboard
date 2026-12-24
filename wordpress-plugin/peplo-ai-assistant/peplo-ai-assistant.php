@@ -269,7 +269,7 @@ function peplo_render_settings_page() {
 				<?php wp_nonce_field( 'peplo_open_portal' ); ?>
 				<?php submit_button( __( 'Open your PEPLO dashboard', 'peplo-ai-assistant' ), 'primary', 'submit', false ); ?>
 			</form>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Disconnect your store from PEPLO? The chat assistant will be removed from your store.', 'peplo-ai-assistant' ) ); ?>');">
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;" onsubmit="return confirm('<?php echo esc_js( __( 'Disconnect your store from PEPLO? The chat assistant will be removed from your store.', 'peplo-ai-assistant' ) ); ?>');">
 				<input type="hidden" name="action" value="peplo_disconnect">
 				<?php wp_nonce_field( 'peplo_disconnect' ); ?>
 				<?php submit_button( __( 'Disconnect', 'peplo-ai-assistant' ), 'secondary', 'submit', false ); ?>
@@ -312,7 +312,7 @@ add_action(
 			return;
 		}
 		// Classic (non-deferred) script: the widget reads its own <script> tag attributes.
-		wp_enqueue_script( 'peplo-ai-assistant', peplo_api_base() . '/static/apitokens/embed.js', array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_script( 'peplo-ai-assistant', peplo_api_base() . '/static/apitokens/embed.js', array(), PEPLO_AI_VERSION, true );
 	}
 );
 
@@ -337,12 +337,5 @@ add_action(
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
 		}
-	}
-);
-
-add_action(
-	'plugins_loaded',
-	function () {
-		load_plugin_textdomain( 'peplo-ai-assistant', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 );

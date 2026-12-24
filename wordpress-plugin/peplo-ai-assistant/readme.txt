@@ -2,7 +2,7 @@
 Contributors: zero2one
 Tags: woocommerce, ai, chatbot, shopping assistant, arabic
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -26,6 +26,12 @@ This plugin connects your store to the PEPLO service at https://peplo-ai.com, op
 * **What is sent:** when you connect, your store address and the WooCommerce REST API key you approve; afterwards your product catalog and order data (via WooCommerce webhooks), and the chat messages and try-on photos that shoppers send to the assistant.
 * **When:** on connection, whenever products or orders change, and whenever a shopper uses the assistant.
 * [Privacy Policy](https://peplo-ai.com/privacy/) — [Terms of Service](https://peplo-ai.com/terms/)
+
+== Screenshots ==
+
+1. The plugin page before connecting: one button starts the connection through WooCommerce's own authorization screen.
+2. Connected store: the catalog is synced and the assistant is live. Open your PEPLO dashboard or disconnect with one click.
+3. Clear error messages, for example when the store address does not use HTTPS.
 
 == Installation ==
 
