@@ -1,16 +1,20 @@
 {% load static %}<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ lang }}" dir="{{ text_dir }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>PEPLO — مساعد مبيعات ذكي لمتجرك الإلكتروني</title>
-<meta name="description" data-ar="1" content="PEPLO مساعد ذكي يُركَّب على متجرك بسطر واحد: يحاور الزبون بلغته ولهجته، يرشّح من كتالوجك الحقيقي، ويتيح له تجربة المنتج على صورته قبل الشراء.">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ meta.description }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="ar" href="{{ url_ar }}">
+<link rel="alternate" hreflang="en" href="{{ url_en }}">
+<link rel="alternate" hreflang="x-default" href="{{ url_default }}">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="PEPLO — مساعد مبيعات ذكي لمتجرك الإلكتروني">
-<meta property="og:description" content="يحاور زبائنك، يقنعهم، ويجعلهم يرون أنفسهم بالمنتج. يُركَّب بسطر واحد.">
+<meta property="og:locale" content="{{ meta.og_locale }}">
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.og_description }}">
 <meta property="og:url" content="{{ page_url }}">
 <meta property="og:image" content="{{ og_image }}">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,10 +28,6 @@
   /* بوابة الحركات: بدون JS أو مع prefers-reduced-motion الصفحة كاملة وثابتة */
   (function (d) {
     d.classList.add("js");
-    try {
-      var q = new URLSearchParams(location.search).get("lang"), l = (q === "en" || q === "ar") ? q : localStorage.getItem("peplo_lang");
-      if (l === "en") { d.lang = "en"; d.dir = "ltr"; d.classList.add("i18n-pending"); setTimeout(function () { d.classList.remove("i18n-pending"); }, 1500); }
-    } catch (e) {}
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("rm");
   })(document.documentElement);
 </script>
@@ -49,7 +49,7 @@
       <a href="#faq" data-i18n="k6">الأسئلة</a>
     </nav>
     <div class="nav-cta">
-      <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language / تغيير اللغة">EN</button>
+      <a class="lang-toggle" href="{{ other_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" aria-label="{{ other_label_aria }}">{{ other_label }}</a>
       <a class="btn btn-ghost btn-sm nav-login" href="{% url 'portal:login' %}" data-i18n="k7">دخول</a>
       <a class="btn btn-wine btn-sm" href="{% url 'portal:register' %}" data-i18n="k8">ابدأ تجربتك</a>
     </div>
@@ -181,10 +181,10 @@
       </div>
       <div class="stage-right">
         <svg class="arc-svg" viewBox="0 0 460 640" width="460" height="640" aria-hidden="true"><path d="M71 73 A280 280 0 0 1 71 567" fill="none" stroke="rgba(79,19,43,.09)" stroke-width="28" stroke-linecap="round"/><path d="M71 73 A280 280 0 0 1 71 567" fill="none" stroke="rgba(79,19,43,.35)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
-        <div class="arc-node rv" style="left:86px;top:72px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></span><span class="arc-lbl" dir="rtl" data-i18n="k49">يفهم الاحتياج والمناسبة والميزانية.</span></div>
-        <div class="arc-node rv" style="left:174px;top:204px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/><path d="M18 7v3M6 17v-3"/></svg></span><span class="arc-lbl" dir="rtl" data-i18n="k50">يقترح بديلاً أنسب قبل أن يعرض أي خصم.</span></div>
-        <div class="arc-node rv" style="left:174px;top:368px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="arc-lbl" dir="rtl" data-i18n="k51">يجيب عن سياسات متجرك (شحن، إرجاع) من المعلومات التي تضعها أنت.</span></div>
-        <div class="arc-node rv" style="left:86px;top:500px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="arc-lbl" dir="rtl" data-i18n="k52">يتحدث بلغة الزبون ولهجته.</span></div>
+        <div class="arc-node rv" style="left:86px;top:72px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></span><span class="arc-lbl" dir="{{ text_dir }}" data-i18n="k49">يفهم الاحتياج والمناسبة والميزانية.</span></div>
+        <div class="arc-node rv" style="left:174px;top:204px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/><path d="M18 7v3M6 17v-3"/></svg></span><span class="arc-lbl" dir="{{ text_dir }}" data-i18n="k50">يقترح بديلاً أنسب قبل أن يعرض أي خصم.</span></div>
+        <div class="arc-node rv" style="left:174px;top:368px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="arc-lbl" dir="{{ text_dir }}" data-i18n="k51">يجيب عن سياسات متجرك (شحن، إرجاع) من المعلومات التي تضعها أنت.</span></div>
+        <div class="arc-node rv" style="left:86px;top:500px"><span class="arc-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="arc-lbl" dir="{{ text_dir }}" data-i18n="k52">يتحدث بلغة الزبون ولهجته.</span></div>
       </div>
     </div>
   </div>
@@ -287,7 +287,7 @@
         <pre><code><span class="c-d">&lt;</span><span class="c-t">script</span>
   <span class="c-a">src</span><span class="c-d">=</span><span class="c-s">"{{ widget_src }}"</span>
   <span class="c-a">data-store-key</span><span class="c-d">=</span><span class="c-s">"YOUR-STORE-KEY"</span><span class="c-d">&gt;&lt;/</span><span class="c-t">script</span><span class="c-d">&gt;</span></code></pre>
-        <div class="code-live" dir="rtl"><span class="live-dot"></span><span data-i18n="k92">المساعد يظهر في موقعك فور إضافة السطر</span></div>
+        <div class="code-live" dir="{{ text_dir }}"><span class="live-dot"></span><span data-i18n="k92">المساعد يظهر في موقعك فور إضافة السطر</span></div>
       </div>
     </div>
   </div>
@@ -372,16 +372,15 @@
     <a href="#top" class="brand" aria-label="PEPLO"><span class="brand-badge"><img class="brand-head" src="{% static 'apitokens/landing/peplo-head.webp' %}?v={{ asset_v }}" alt="" width="275" height="260"></span>{% include "apitokens/landing/_wordmark.html" %}</a>
     <nav aria-label="روابط" data-i18n-aria="k132">
       <a href="{% url 'privacy' %}" data-i18n="k116">الخصوصية</a>
+      <a href="{% url 'terms' %}" data-i18n="k133">الشروط</a>
       <a href="{% url 'portal:login' %}" data-i18n="k7">دخول</a>
+      {% if support_email %}<a href="mailto:{{ support_email }}" dir="ltr">{{ support_email }}</a>{% endif %}
       {% if whatsapp_url %}<a href="{{ whatsapp_url }}" rel="noopener" data-i18n="k117">تواصل عبر واتساب</a>{% endif %}
     </nav>
-    <p dir="ltr">© 2026 PEPLO</p>
+    <p dir="ltr">© 2026 PEPLO{% if company_name %} — <span dir="auto">{{ company_name }}</span>{% endif %}</p>
   </div>
 </footer>
 
-<script>window.PEPLO_URLS = {privacy: "{% url 'privacy' %}"};</script>
-<script src="{% static 'apitokens/landing/landing_i18n.js' %}?v={{ asset_v }}"></script>
-<script src="{% static 'apitokens/landing/landing_lang.js' %}?v={{ asset_v }}"></script>
 <script src="{% static 'apitokens/landing/landing_v2.js' %}?v={{ asset_v }}" defer></script>
 </body>
 </html>

@@ -131,5 +131,6 @@ window.PEPLO_EN = {
  "k129": "Drag to compare the customer's photo before and after the try-on",
  "k130": "The store, assistant and customer loop",
  "k131": "Navigation",
- "k132": "Links"
+ "k132": "Links",
+ "k133": "Terms"
 };

@@ -2,11 +2,11 @@ import re
 
 from django.conf import settings
 
-from .i18n import DEFAULT_LANGUAGE, get_translations
+from .i18n import detect_language, get_translations
 
 
 def language(request):
-    lang = getattr(request, "session", {}).get("lang", DEFAULT_LANGUAGE)
+    lang = detect_language(request)
     return {
         "LANG": lang,
         "DIR": "rtl" if lang == "ar" else "ltr",

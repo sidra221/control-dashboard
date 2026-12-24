@@ -111,10 +111,177 @@
   var sizeBySku = {};
   var recBySku = {};
   var cartTagged = false;
-  var UI = {
-    ar: { add: "أضف للسلة 🛒", added: "انضاف للسلة ✓ — كمّل طلبك", addFailed: "ما قدرنا نضيفه للسلة، جرّب من صفحة المنتج.", buy: "اشترِه الحين" },
-    en: { add: "Add to cart 🛒", added: "Added to cart ✓ — checkout", addFailed: "Couldn't add it to the cart, try from the product page.", buy: "Buy now" },
+  // كل نصوص الواجهة هون، بنسختين: en (الافتراضي) و ar (لهجة خليجية). المفاتيح الدالّية بتاخذ وسيط.
+  var T = {
+    en: {
+      title: "Shopping assistant",
+      placeholder: "Type your message...",
+      send: "Send",
+      bubbleTitle: "Need help choosing your look?",
+      typing: "Typing...",
+      add: "Add to cart 🛒",
+      added: "Added to cart ✓ — checkout",
+      addFailed: "Couldn't add it to the cart, try from the product page.",
+      buy: "Buy now",
+      yourSize: "Your size: ",
+      tryBtn: "Try it on 📸",
+      photoTip: "Tip: a half- or full-body photo gives a better result than a close-up of your face 📸",
+      resultAlt: "Your look — click to enlarge",
+      resultTitle: "Click to enlarge",
+      resultBuy: "Love it, I want to buy it",
+      welcome:
+        "Hi there! 👋 You're in the right place — tell me what you have in mind and I'll point you to the best pick. " +
+        "You can also see how an item looks on you before you decide 😊",
+      welcomeNoTryon: function (n) {
+        return "Hi there! 👋 Looks like you're interested in " + n + ". Want to know more, or should I find similar options? I'm happy to help 👌";
+      },
+      welcomeTryon: function (n) {
+        return "Hi there! 👋 Like the look of " + n + "? 😍 Want to see it on you before you order? Upload your photo and try it, " +
+          "and if it's not quite right I'll find other options that suit you 👌";
+      },
+      nudges: [
+        "See how any item looks on you before you order — try the virtual fitting! 😍",
+        "Why order and hope for the best? Try the item on virtually first! ✨",
+        "Shop smart — try clothes on before you buy! 🛍️",
+        "Not sure what to wear for your occasion? Tell me and I'll find you the best option 👌",
+        "Don't know your size? Give me your height and weight and I'll tell you exactly 📏",
+        "Upload your photo and see the dress on you before you order 📸",
+        "Got a wedding or a party? Let me help you pick your look ✨",
+        "Looking for a certain color or budget? Tell me and I'll search for you 🔍",
+        "Try on a few pieces and compare before you decide 😉",
+        "I'm here if you need any help choosing your look 💬",
+      ],
+      nudgeProduct: function (n) {
+        return [
+          "Want to see " + n + " on you before you order? Try it virtually now! ✨",
+          "Not sure about " + n + "? Upload your photo and see how it looks on you 😍",
+        ];
+      },
+      tryonLoading: "Getting your look ready... this may take a few seconds ⏳",
+      tryonFailed: "Something went wrong while preparing your look, please try again.",
+      tryonFeedback: "What do you think? Do you like the look? 😊",
+      oneLeft: "You have one try-on left today",
+      noTryonsLeft: "No try-ons left today",
+      tryonUnavailable: "Try-on unavailable right now",
+      canTryAfter: function (w) { return "You can try again in " + w; },
+      chatFailed: "We couldn't reach the assistant, please try again.",
+      genericError: "Something went wrong, please try again.",
+      shopperLimit: function (w) {
+        return "You've used all of today's try-ons. " + (w ? "You can try again in " + w + "." : "You can try again tomorrow.");
+      },
+      storeLimit: function () { return "The store has reached today's try-on limit. Please try again tomorrow."; },
+      rateLimited: function (w) {
+        return w ? "Too many requests. Please wait " + w + " and try again." : "Too many requests. Please wait a moment and try again.";
+      },
+      chatLimit: function (w) {
+        return "You've reached today's chat limit. " + (w ? "It comes back in " + w + "." : "It comes back tomorrow.");
+      },
+      errors: {
+        invalid_token: "There's a problem with the store setup — please contact the store owner.",
+        token_disabled: "The service is temporarily unavailable for this store.",
+        quota_exceeded: "The image allowance for this period has run out.",
+        assistant_not_configured: "The AI assistant isn't ready yet.",
+        assistant_unavailable: "The AI assistant is busy right now, please try again shortly 🙏",
+        tryon_not_configured: "The try-on feature isn't ready yet.",
+        product_not_found: "That product isn't in the catalog.",
+        photo_too_large: "The photo is too large, please try a smaller one (under 8 MB).",
+      },
+    },
+    ar: {
+      title: "مساعد التسوق",
+      placeholder: "اكتب رسالتك...",
+      send: "إرسال",
+      bubbleTitle: "تحتاج مساعدة في اختيار إطلالتك؟",
+      typing: "يكتب...",
+      add: "أضف للسلة 🛒",
+      added: "انضاف للسلة ✓ — كمّل طلبك",
+      addFailed: "ما قدرنا نضيفه للسلة، جرّب من صفحة المنتج.",
+      buy: "اشترِه الحين",
+      yourSize: "مقاسك: ",
+      tryBtn: "جرّب شكلك فيه 📸",
+      photoTip: "نصيحة: صورة نص الجسم أو كاملة تعطيك نتيجة أدق من صورة الوجه المقرّبة 📸",
+      resultAlt: "شكلك فيه — اضغط للتكبير",
+      resultTitle: "اضغط للتكبير",
+      resultBuy: "عجبني، أبي أشتريه",
+      welcome:
+        "هلا والله! 👋 وصلت للمكان الصح — قل لي وش في بالك، وأدلّك على أحلى خيار. وإذا تبي، " +
+        "تقدر بعد تشوف شكل القطعة عليك قبل لا تقرر 😊",
+      welcomeNoTryon: function (n) {
+        return "هلا والله! 👋 شكلك مهتم بـ" + n + ". تبي تعرف عنه أكثر، أو أطلع لك خيارات قريبة منه؟ أنا حاضر 👌";
+      },
+      welcomeTryon: function (n) {
+        return "هلا والله! 👋 شكل " + n + " عاجبك 😍 ودّك تشوف شكله عليك قبل لا تطلبه؟ ارفع صورتك وجرّبه، " +
+          "وإذا ما عجبك أطلع لك خيارات ثانية تناسبك 👌";
+      },
+      nudges: [
+        "تقدر تشوف شكل أي قطعة عليك الحين قبل لا تطلبها — جرّب القياس الافتراضي! 😍",
+        "ليش تطلب وأنت مو متأكد؟ جرّب القطعة عليك افتراضياً أول وشوف شكلها! ✨",
+        "خلّك ذكي في تسوّقك — جرّب الملابس عليك قبل لا تشتري! 🛍️",
+        "محتار وش تلبس لمناسبتك؟ قل لي وأنا أطلع لك أحلى خيار 👌",
+        "ما تعرف مقاسك؟ عطني طولك ووزنك وأقول لك مقاسك بالضبط 📏",
+        "ارفع صورتك وشوف الفستان عليك قبل لا تطلبه 📸",
+        "عندك عرس أو سهرة؟ خلني أساعدك تختار إطلالتك ✨",
+        "تبي شي بلون معيّن أو بميزانية محددة؟ قل لي وأدوّر لك 🔍",
+        "جرّب أكثر من قطعة عليك وقارن بينهم قبل لا تقرر 😉",
+        "أنا هنا إذا احتجت أي مساعدة في اختيار إطلالتك 💬",
+      ],
+      nudgeProduct: function (n) {
+        return [
+          "ودّك تشوف " + n + " عليك قبل لا تطلبه؟ جرّبه افتراضياً الحين! ✨",
+          "متردد في " + n + "؟ ارفع صورتك وشوف شكله عليك 😍",
+        ];
+      },
+      tryonLoading: "نجهّز إطلالتك... ممكن تاخذ كم ثانية ⏳",
+      tryonFailed: "صار خطأ وقت تجهيز الإطلالة، جرّب مرة ثانية.",
+      tryonFeedback: "وش رأيك؟ عجبتك الإطلالة؟ 😊",
+      oneLeft: "باقي لك تجربة وحدة اليوم",
+      noTryonsLeft: "خلصت تجاربك اليوم",
+      tryonUnavailable: "التجربة غير متاحة حالياً",
+      canTryAfter: function (w) { return "تقدر تجرّب بعد " + w; },
+      chatFailed: "ما قدرنا نوصل للمساعد، جرّب مرة ثانية.",
+      genericError: "صار خطأ، جرّب مرة ثانية.",
+      shopperLimit: function (w) {
+        return "استخدمت كل تجاربك لهذا اليوم 🙏 " + (w ? "تقدر تجرّب مرة ثانية بعد " + w + "." : "تقدر تجرّب مرة ثانية بكرة.");
+      },
+      storeLimit: function () { return "المتجر وصل حدّ التجارب لهذا اليوم، جرّب بكرة 🙏"; },
+      rateLimited: function (w) {
+        return w ? "طلباتك كثيرة، انتظر " + w + " وجرّب مرة ثانية." : "طلباتك كثيرة، انتظر شوي وجرّب مرة ثانية.";
+      },
+      chatLimit: function (w) {
+        return "وصلت حدّ المحادثة لهذا اليوم 🙏 " + (w ? "ترجع لك بعد " + w + "." : "ترجع لك بكرة.");
+      },
+      errors: {
+        invalid_token: "فيه مشكلة في إعداد المتجر — تواصل مع صاحب المتجر.",
+        token_disabled: "الخدمة موقوفة مؤقتاً لهذا المتجر.",
+        quota_exceeded: "خلص رصيد الصور المسموح لهذي الفترة.",
+        assistant_not_configured: "المساعد الذكي مو جاهز للحين.",
+        assistant_unavailable: "فيه ضغط على المساعد الذكي الحين، جرّب بعد شوي 🙏",
+        tryon_not_configured: "خاصية تجربة اللبس مو جاهزة للحين.",
+        product_not_found: "المنتج مو موجود في الكتالوج.",
+        photo_too_large: "الصورة كبيرة مرّة، جرّب صورة أصغر (أقل من 8 ميغا).",
+      },
+    },
   };
+
+  // لغة صفحة المتجر قبل ما الزبون يكتب شي: lang للصفحة أول، ولو فاضي لغة المتصفح. الافتراضي إنجليزي.
+  function pageLang() {
+    var dl = "";
+    var nl = "";
+    try {
+      dl = String((document.documentElement && document.documentElement.lang) || "").trim().toLowerCase();
+    } catch (e) {}
+    if (/^ar([-_]|$)/.test(dl)) return "ar";
+    if (!dl) {
+      try {
+        nl = String((window.navigator && window.navigator.language) || "").trim().toLowerCase();
+      } catch (e) {}
+      if (/^ar([-_]|$)/.test(nl)) return "ar";
+    }
+    return "en";
+  }
+
+  // المحلّل الوحيد للغة: لو الزبون كتب رسالة منتبع حروفها (عربي -> ar، غيره -> en)،
+  // ولو لسا ما كتب منستخدم لغة الصفحة.
   function uiLang() {
     // رسالة بلا حروف (أرقام بس متل "180 85"، أو إيموجي) ما بتحدد لغة — منرجع للي قبلها.
     var lastUser = "";
@@ -123,7 +290,13 @@
         lastUser = history[i].content; break;
       }
     }
-    return /[\u0600-\u06FF]/.test(lastUser) || !lastUser ? "ar" : "en";
+    if (!lastUser) return pageLang();
+    return /[\u0600-\u06FF]/.test(lastUser) ? "ar" : "en";
+  }
+  // نص من القاموس بلغة الواجهة الحالية.
+  function tr(key, arg) {
+    var v = T[uiLang()][key];
+    return typeof v === "function" ? v(arg) : v;
   }
 
   // الرد بيتقرا كـ JSON حتى لو الحالة 429 (السيرفر بيرجّع جسم JSON مع rate_limited).
@@ -269,7 +442,7 @@
     "  max-width: 220px; background: #4F132B; color: #FBF1E1; font-size: 12.5px; line-height: 1.5;",
     "  padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 24px -6px rgba(0,0,0,.35);",
     "  font-family: 'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;",
-    "  display: none; cursor: pointer; direction: rtl; text-align: right;",
+    "  display: none; cursor: pointer; text-align: start;",
     "}",
     ".nudge.open { display: block; animation: sw-nudge-in .25s ease; }",
     "@keyframes sw-nudge-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }",
@@ -282,6 +455,11 @@
     "  border: 1px solid #e6dccb;",
     "}",
     ".panel.open { display: flex; }",
+    // الاتجاه بيجي من dir على اللوحة (rtl للعربي، ltr للإنجليزي). فقاعات المحادثة بتضل بمكانها الفيزيائي
+    // (الزبون يمين، المساعد يسار) بالاتجاهين، ونص كل رسالة بيتّجه حسب لغته (dir=auto).
+    ".msg { text-align: start; }",
+    ".panel[dir=rtl] .msg.user { align-self: flex-start; }",
+    ".panel[dir=rtl] .msg.bot, .panel[dir=rtl] .card, .panel[dir=rtl] .typing { align-self: flex-end; }",
     ".head {",
     "  background: linear-gradient(135deg, #477571, #3a625e); color: #fff;",
     "  padding: 14px 16px; font-weight: 700; font-size: 14px;",
@@ -361,21 +539,9 @@
     bubble.innerHTML = BUBBLE_FALLBACK_SVG;
   });
   bubble.appendChild(bubbleImg);
-  bubble.title = "تحتاج مساعدة في اختيار إطلالتك؟";
+  bubble.title = tr("bubbleTitle");
   root.appendChild(bubble);
 
-  var NUDGE_MESSAGES = [
-    "تقدر تشوف شكل أي قطعة عليك الحين قبل لا تطلبها — جرّب القياس الافتراضي! 😍",
-    "ليش تطلب وأنت مو متأكد؟ جرّب القطعة عليك افتراضياً أول وشوف شكلها! ✨",
-    "خلّك ذكي في تسوّقك — جرّب الملابس عليك قبل لا تشتري! 🛍️",
-    "محتار وش تلبس لمناسبتك؟ قل لي وأنا أطلع لك أحلى خيار 👌",
-    "ما تعرف مقاسك؟ عطني طولك ووزنك وأقول لك مقاسك بالضبط 📏",
-    "ارفع صورتك وشوف الفستان عليك قبل لا تطلبه 📸",
-    "عندك عرس أو سهرة؟ خلني أساعدك تختار إطلالتك ✨",
-    "تبي شي بلون معيّن أو بميزانية محددة؟ قل لي وأدوّر لك 🔍",
-    "جرّب أكثر من قطعة عليك وقارن بينهم قبل لا تقرر 😉",
-    "أنا هنا إذا احتجت أي مساعدة في اختيار إطلالتك 💬",
-  ];
   var nudgeIndex = 0;
   var nudgeHideTimer = null;
   var nudge = document.createElement("div");
@@ -385,11 +551,11 @@
   var panel = document.createElement("div");
   panel.className = "panel";
   panel.innerHTML =
-    '<div class="head"><span>مساعد التسوق</span><button class="close">✕</button></div>' +
+    '<div class="head"><span class="title"></span><button class="close">✕</button></div>' +
     '<div class="msgs"></div>' +
     '<div class="inputrow">' +
-    '<input type="text" placeholder="اكتب رسالتك..." />' +
-    "<button class=\"send\">إرسال</button>" +
+    '<input type="text" />' +
+    '<button class="send"></button>' +
     "</div>";
   root.appendChild(panel);
 
@@ -397,6 +563,24 @@
   var inputEl = panel.querySelector('input[type="text"]');
   var sendBtn = panel.querySelector(".send");
   var closeBtn = panel.querySelector(".close");
+  var titleEl = panel.querySelector(".title");
+
+  // بيحدّث نصوص اللوحة الثابتة واتجاهها حسب اللغة الحالية (بيتنادى عند الفتح وبعد كل رسالة للزبون).
+  var appliedLang = "";
+  function applyLang() {
+    var lang = uiLang();
+    if (lang === appliedLang) return;
+    appliedLang = lang;
+    var dir = lang === "ar" ? "rtl" : "ltr";
+    panel.setAttribute("dir", dir);
+    panel.setAttribute("lang", lang);
+    nudge.setAttribute("dir", dir);
+    titleEl.textContent = T[lang].title;
+    inputEl.setAttribute("placeholder", T[lang].placeholder);
+    sendBtn.textContent = T[lang].send;
+    bubble.title = T[lang].bubbleTitle;
+  }
+  applyLang();
 
   var fileInput = document.createElement("input");
   fileInput.type = "file";
@@ -422,6 +606,7 @@
       clearTimeout(nudgeHideTimer);
     }
     nudge.classList.remove("open");
+    applyLang();
     panel.classList.add("open");
     if (isFirstOpen) {
       // منستنى جواب صفحة المنتج شوي بس، حتى ما يتأخر الترحيب لو السيرفر بطيء.
@@ -430,17 +615,11 @@
         if (welcomed) return;
         welcomed = true;
         if (!pageProduct) {
-          addBotMessage(
-            "هلا والله! 👋 وصلت للمكان الصح — قل لي وش في بالك، وأدلّك على أحلى خيار. وإذا تبي، " +
-              "تقدر بعد تشوف شكل القطعة عليك قبل لا تقرر 😊"
-          );
+          addBotMessage(tr("welcome"));
           return;
         }
         var name = "«" + shortTitle(pageProduct.title) + "»";
-        var text = pageProduct.tryon_supported === false
-          ? "هلا والله! 👋 شكلك مهتم بـ" + name + ". تبي تعرف عنه أكثر، أو أطلع لك خيارات قريبة منه؟ أنا حاضر 👌"
-          : "هلا والله! 👋 شكل " + name + " عاجبك 😍 ودّك تشوف شكله عليك قبل لا تطلبه؟ ارفع صورتك وجرّبه، " +
-            "وإذا ما عجبك أطلع لك خيارات ثانية تناسبك 👌";
+        var text = pageProduct.tryon_supported === false ? tr("welcomeNoTryon", name) : tr("welcomeTryon", name);
         addBotMessage(text, function () {
           addRecommendationCard(pageProduct);
         });
@@ -467,13 +646,10 @@
     if (hasEngaged || panel.classList.contains("open")) {
       return;
     }
-    var messages = NUDGE_MESSAGES;
+    applyLang();
+    var messages = tr("nudges");
     if (pageProduct && pageProduct.tryon_supported !== false) {
-      var name = "«" + shortTitle(pageProduct.title) + "»";
-      messages = [
-        "ودّك تشوف " + name + " عليك قبل لا تطلبه؟ جرّبه افتراضياً الحين! ✨",
-        "متردد في " + name + "؟ ارفع صورتك وشوف شكله عليك 😍",
-      ];
+      messages = tr("nudgeProduct", "«" + shortTitle(pageProduct.title) + "»");
     }
     nudge.textContent = messages[nudgeIndex % messages.length];
     nudgeIndex++;
@@ -492,6 +668,7 @@
   function addUserMessage(text) {
     var el = document.createElement("div");
     el.className = "msg user";
+    el.setAttribute("dir", "auto");
     el.textContent = text;
     msgsEl.appendChild(el);
     scrollToBottom();
@@ -506,6 +683,7 @@
   function addBotMessage(text, onDone) {
     var el = document.createElement("div");
     el.className = "msg bot";
+    el.setAttribute("dir", "auto");
     msgsEl.appendChild(el);
     var chars = Array.from(text);
     if (reduceMotion || chars.length === 0) {
@@ -533,6 +711,7 @@
   function addErrorMessage(text) {
     var el = document.createElement("div");
     el.className = "msg error";
+    el.setAttribute("dir", "auto");
     el.textContent = text;
     msgsEl.appendChild(el);
     scrollToBottom();
@@ -541,7 +720,7 @@
   function addTyping() {
     var el = document.createElement("div");
     el.className = "typing";
-    el.textContent = "يكتب...";
+    el.textContent = tr("typing");
     msgsEl.appendChild(el);
     scrollToBottom();
     return el;
@@ -550,6 +729,7 @@
   function addDiscountMessage(offer) {
     var el = document.createElement("div");
     el.className = "msg discount";
+    el.setAttribute("dir", "auto");
     var text = "🎁 " + offer.code;
     if (offer.description) {
       text += " — " + offer.description;
@@ -562,7 +742,7 @@
   function sizeBadge(size) {
     var badge = document.createElement("div");
     badge.className = "size-badge";
-    badge.textContent = (uiLang() === "ar" ? "مقاسك: " : "Your size: ") + size + " ✓";
+    badge.textContent = tr("yourSize") + size + " ✓";
     return badge;
   }
 
@@ -604,7 +784,7 @@
       var rec = recBySku[sku];
       var link = card.querySelector("a.buy");
       if (controlCart() && rec && rec.product_id && link && !card.querySelector("button.addcart")) {
-        link.replaceWith(controlCartButton(rec, UI[uiLang()]));
+        link.replaceWith(controlCartButton(rec, T[uiLang()]));
       }
     }
   }
@@ -612,6 +792,7 @@
   function addRecommendationCard(rec) {
     var card = document.createElement("div");
     card.className = "card";
+    card.setAttribute("dir", "auto");
     card.setAttribute("data-sku", rec.sku);
     recBySku[rec.sku] = rec;
     var img = document.createElement("img");
@@ -643,14 +824,14 @@
     var tryBtn = document.createElement("button");
     tryBtn.className = "tryon";
     if (rec.tryon_supported === false) tryBtn.style.display = "none";
-    tryBtn.textContent = rec.tryon_button_label || "جرّب شكلك فيه 📸";
+    tryBtn.textContent = rec.tryon_button_label || tr("tryBtn");
     // لو الزبون خلّص تجاربه أو الخاصية واقفة، الكرت الجديد بيطلع زره معطّل من البداية.
     applyTryonButton(tryBtn);
     tryBtn.addEventListener("click", function () {
       if (savedPhoto) {
         runTryon(rec.sku, savedPhoto);
       } else {
-        addBotMessage("نصيحة: صورة نص الجسم أو كاملة تعطيك نتيجة أدق من صورة الوجه المقرّبة 📸");
+        addBotMessage(tr("photoTip"));
         pendingSku = rec.sku;
         fileInput.value = "";
         fileInput.click();
@@ -658,7 +839,7 @@
     });
     card.appendChild(tryBtn);
 
-    var labels = UI[uiLang()];
+    var labels = T[uiLang()];
     if (IS_SHOPIFY && rec.variant_id) {
       var addBtn = document.createElement("button");
       addBtn.className = "addcart";
@@ -779,8 +960,8 @@
     card.className = "card result";
     var img = document.createElement("img");
     img.src = imageUrl;
-    img.alt = "شكلك فيه — اضغط للتكبير";
-    img.title = "اضغط للتكبير";
+    img.alt = tr("resultAlt");
+    img.title = tr("resultTitle");
     img.addEventListener("click", function () {
       lightboxImg.src = imageUrl;
       lightbox.classList.add("open");
@@ -792,23 +973,12 @@
       buyLink.href = productUrl;
       buyLink.target = "_blank";
       buyLink.rel = "noopener";
-      buyLink.textContent = "عجبني، أبي أشتريه";
+      buyLink.textContent = tr("resultBuy");
       card.appendChild(buyLink);
     }
     msgsEl.appendChild(card);
     scrollToBottom();
   }
-
-  var ERROR_MESSAGES = {
-    invalid_token: "فيه مشكلة في إعداد المتجر — تواصل مع صاحب المتجر.",
-    token_disabled: "الخدمة موقوفة مؤقتاً لهذا المتجر.",
-    quota_exceeded: "خلص رصيد الصور المسموح لهذي الفترة.",
-    assistant_not_configured: "المساعد الذكي مو جاهز للحين.",
-    assistant_unavailable: "فيه ضغط على المساعد الذكي الحين، جرّب بعد شوي 🙏",
-    tryon_not_configured: "خاصية تجربة اللبس مو جاهزة للحين.",
-    product_not_found: "المنتج مو موجود في الكتالوج.",
-    photo_too_large: "الصورة كبيرة مرّة، جرّب صورة أصغر (أقل من 8 ميغا).",
-  };
 
   // مدة بالثواني -> نص قصير ("5 ساعات و20 دقيقة" / "2 hours 20 min"). فاضي لو ما فيه مدة.
   function arCount(n, one, two, few, many) {
@@ -835,33 +1005,14 @@
     return parts.join(" ");
   }
 
-  var ERROR_MESSAGES_EN = {
-    quota_exceeded: "The image allowance for this period has run out.",
-  };
-
   function friendlyError(code, data) {
     var lang = uiLang();
-    var ar = lang === "ar";
     var wait = formatWait(data && data.retry_after_seconds, lang);
-    if (code === "shopper_limit_reached") {
-      if (ar) return "استخدمت كل تجاربك لهذا اليوم 🙏 " + (wait ? "تقدر تجرّب مرة ثانية بعد " + wait + "." : "تقدر تجرّب مرة ثانية بكرة.");
-      return "You've used all of today's try-ons. " + (wait ? "You can try again in " + wait + "." : "You can try again tomorrow.");
-    }
-    if (code === "store_daily_limit") {
-      return ar
-        ? "المتجر وصل حدّ التجارب لهذا اليوم، جرّب بكرة 🙏"
-        : "The store has reached today's try-on limit. Please try again tomorrow.";
-    }
-    if (code === "rate_limited") {
-      if (ar) return wait ? "طلباتك كثيرة، انتظر " + wait + " وجرّب مرة ثانية." : "طلباتك كثيرة، انتظر شوي وجرّب مرة ثانية.";
-      return wait ? "Too many requests. Please wait " + wait + " and try again." : "Too many requests. Please wait a moment and try again.";
-    }
-    if (code === "chat_limit_reached") {
-      if (ar) return "وصلت حدّ المحادثة لهذا اليوم 🙏 " + (wait ? "ترجع لك بعد " + wait + "." : "ترجع لك بكرة.");
-      return "You've reached today's chat limit. " + (wait ? "It comes back in " + wait + "." : "It comes back tomorrow.");
-    }
-    if (!ar && ERROR_MESSAGES_EN[code]) return ERROR_MESSAGES_EN[code];
-    return ERROR_MESSAGES[code] || (ar ? "صار خطأ، جرّب مرة ثانية." : "Something went wrong, please try again.");
+    if (code === "shopper_limit_reached") return tr("shopperLimit", wait);
+    if (code === "store_daily_limit") return tr("storeLimit");
+    if (code === "rate_limited") return tr("rateLimited", wait);
+    if (code === "chat_limit_reached") return tr("chatLimit", wait);
+    return T[lang].errors[code] || T[lang].genericError;
   }
 
   // "shopper" = خلّص الزبون تجاربه، "store" = المتجر/الرصيد واقف، "" = متاحة.
@@ -883,16 +1034,15 @@
       return;
     }
     var lang = uiLang();
-    var ar = lang === "ar";
     btn.disabled = true;
     btn.setAttribute("aria-disabled", "true");
     if (reason === "shopper") {
-      btn.textContent = ar ? "خلصت تجاربك اليوم" : "No try-ons left today";
+      btn.textContent = tr("noTryonsLeft");
       var wait = formatWait(tryonState.retryAfter, lang);
-      if (wait) btn.setAttribute("title", ar ? "تقدر تجرّب بعد " + wait : "You can try again in " + wait);
+      if (wait) btn.setAttribute("title", tr("canTryAfter", wait));
       else btn.removeAttribute("title");
     } else {
-      btn.textContent = ar ? "التجربة غير متاحة حالياً" : "Try-on unavailable right now";
+      btn.textContent = tr("tryonUnavailable");
       btn.removeAttribute("title");
     }
   }
@@ -952,6 +1102,7 @@
     inputEl.value = "";
     addUserMessage(text);
     history.push({ role: "user", content: text });
+    applyLang();
     tagShopifyCart();
 
     sendBtn.disabled = true;
@@ -1013,7 +1164,7 @@
       .catch(function () {
         typingEl.remove();
         sendBtn.disabled = false;
-        addErrorMessage("ما قدرنا نوصل للمساعد، جرّب مرة ثانية.");
+        addErrorMessage(tr("chatFailed"));
       });
   }
 
@@ -1040,7 +1191,7 @@
     tryonBusy = true;
     var loadingEl = document.createElement("div");
     loadingEl.className = "typing";
-    loadingEl.textContent = "نجهّز إطلالتك... ممكن تاخذ كم ثانية ⏳";
+    loadingEl.textContent = tr("tryonLoading");
     msgsEl.appendChild(loadingEl);
     scrollToBottom();
 
@@ -1068,16 +1219,16 @@
         // تلميح خفيف مرة وحدة بس لما تبقى للزبون تجربة وحدة.
         var lastOne = toCount(data.shopper_remaining) === 1 && !lastTryonNoteShown;
         if (lastOne) lastTryonNoteShown = true;
-        addBotMessage("وش رأيك؟ عجبتك الإطلالة؟ 😊", function () {
+        addBotMessage(tr("tryonFeedback"), function () {
           if (lastOne) {
-            addBotMessage(uiLang() === "ar" ? "باقي لك تجربة وحدة اليوم" : "You have one try-on left today");
+            addBotMessage(tr("oneLeft"));
           }
         });
       })
       .catch(function () {
         loadingEl.remove();
         tryonBusy = false;
-        addErrorMessage("صار خطأ وقت تجهيز الإطلالة، جرّب مرة ثانية.");
+        addErrorMessage(tr("tryonFailed"));
       });
   }
 

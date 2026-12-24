@@ -1,9 +1,9 @@
 {% load static %}<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ LANG }}" dir="{{ DIR }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ PRODUCT_NAME }} — مساعد التسوق الذكي</title>
+<title>{{ PRODUCT_NAME }} — {{ T.portal_zid_app_title }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,29 +29,29 @@
 <main>
   <div class="card">
   {% if connection %}
-    <span class="status ok">الخدمة جاهزة</span>
-    <h1>تم تفعيل {{ PRODUCT_NAME }} على متجرك</h1>
-    <p>يظهر مساعد التسوق الذكي الآن لزوار متجرك: يقترح المنتجات المناسبة، ويتيح تجربة الملابس افتراضياً بصورة العميل.</p>
+    <span class="status ok">{{ T.portal_zid_app_ready }}</span>
+    <h1>{{ activated_text }}</h1>
+    <p>{{ T.portal_zid_app_intro }}</p>
     <dl>
-      <dt>المتجر</dt><dd>{{ connection.store_name|default:connection.store_id }}</dd>
-      <dt>المنتجات المتزامنة</dt><dd>{{ product_count }}</dd>
-      <dt>آخر مزامنة</dt><dd>{% if connection.last_synced_at %}{{ connection.last_synced_at|date:"Y-m-d H:i" }}{% else %}جارية الآن{% endif %}</dd>
+      <dt>{{ T.portal_zid_app_store }}</dt><dd>{{ connection.store_name|default:connection.store_id }}</dd>
+      <dt>{{ T.portal_zid_app_products }}</dt><dd>{{ product_count }}</dd>
+      <dt>{{ T.portal_zid_app_last_sync }}</dt><dd>{% if connection.last_synced_at %}{{ connection.last_synced_at|date:"Y-m-d H:i" }}{% else %}{{ T.portal_zid_app_syncing }}{% endif %}</dd>
     </dl>
-    <p style="margin-top:20px">من لوحة متجرك تتابع تجارب اللبس والطلبات والمبيعات التي جاءت بعدها، ورصيدك من الصور.</p>
-    <a class="btn" href="{% url 'zid-portal-entry' %}" target="_blank" rel="noopener">افتح لوحة متجرك</a>
+    <p style="margin-top:20px">{{ T.portal_zid_app_dash_note }}</p>
+    <a class="btn" href="{% url 'zid-portal-entry' %}" target="_blank" rel="noopener">{{ T.portal_zid_app_open_portal }}</a>
   {% else %}
-    <span class="status err">تعذّر التفعيل</span>
+    <span class="status err">{{ T.portal_zid_app_failed }}</span>
     {% if error == "denied" %}
-      <h1>لم تتم الموافقة على الصلاحيات</h1>
-      <p>يحتاج {{ PRODUCT_NAME }} إلى الاطلاع على منتجات متجرك ليقترحها على عملائك.</p>
+      <h1>{{ T.portal_zid_app_denied_h }}</h1>
+      <p>{{ denied_text }}</p>
     {% elif error == "not_configured" %}
-      <h1>الخدمة غير متاحة مؤقتاً</h1>
-      <p>يُرجى المحاولة لاحقاً.</p>
+      <h1>{{ T.portal_zid_app_unavail_h }}</h1>
+      <p>{{ T.portal_zid_app_unavail_p }}</p>
     {% else %}
-      <h1>انتهت صلاحية طلب التفعيل</h1>
-      <p>حدث خطأ أثناء ربط متجرك. يُرجى إعادة المحاولة.</p>
+      <h1>{{ T.portal_zid_app_expired_h }}</h1>
+      <p>{{ T.portal_zid_app_expired_p }}</p>
     {% endif %}
-    {% if error != "not_configured" %}<a class="btn" href="{% url 'zid-install' %}">إعادة المحاولة</a>{% endif %}
+    {% if error != "not_configured" %}<a class="btn" href="{% url 'zid-install' %}">{{ T.portal_zid_app_retry }}</a>{% endif %}
   {% endif %}
   </div>
 </main>

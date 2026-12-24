@@ -241,7 +241,7 @@ class SignupThrottleTests(SignupBase):
     def test_11th_post_in_window_is_429_even_with_valid_data(self):
         for i in range(portal_auth.IP_MAX_REGISTER_POSTS):
             self.assertEqual(self.signup(client=Client(), phone=f"+96650000{i:04d}").status_code, 302)
-        resp = self.signup(client=Client(), phone="+966509999999")
+        resp = self.signup(client=Client(HTTP_ACCEPT_LANGUAGE="ar"), phone="+966509999999")
         self.assertEqual(resp.status_code, 429)
         self.assert_headers(resp)
         self.assertIn("محاولات كثيرة", resp.content.decode())

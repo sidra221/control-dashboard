@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الشروط والأحكام — {{ product_name }}</title>
+<title>{% if en_first %}Terms of Service — {{ product_name }}{% else %}الشروط والأحكام — {{ product_name }}{% endif %}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,12 +18,14 @@
   ul { padding-inline-start: 20px; margin: 6px 0; }
   .meta { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 12px; }
   [lang="en"] { direction: ltr; text-align: left; }
+  main.en-first { display: flex; flex-direction: column; }
+  main.en-first article[lang="en"] { order: -1; }
   a { color: var(--accent-dark); }
 </style>
 </head>
 <body>
 <div class="peplo-brand"><span class="mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"></span>{{ PRODUCT_NAME }}</div>
-<main>
+<main{% if en_first %} class="en-first"{% endif %}>
   <article>
     <h1>الشروط والأحكام</h1>
     <p class="meta">تطبيق {{ product_name }} — مساعد التسوق الذكي{% if company_name %}، تقدّمه {{ company_name }}{% endif %}. آخر تحديث: {{ updated }}</p>

@@ -16,7 +16,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
 
 from . import portal_auth
-from .i18n import LANGUAGES, t
+from .i18n import LANGUAGES, detect_language, t
 from .models import (
     ApiToken, Conversation, DiscountCode, LlmUsage, MerchantAccount, PhoneOtp, Product, RateBucket, SallaConnection, ShopifyConnection, SizeChart, WooCommerceConnection, ZidConnection,
     ZidSubscription,
@@ -47,7 +47,7 @@ def set_language(request):
 @staff_member_required
 def dashboard(request):
     new_token = None
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     # رابط البوابة بيظهر مرة وحدة: منسحبو من الجلسة سواء انعرض أو لا
     new_portal_link = _pop_portal_link(request)
 
@@ -189,7 +189,7 @@ def _pop_portal_link(request):
 @require_http_methods(["POST"])
 def portal_link(request, pk):
     merchant = get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     action = request.POST.get("action")
     if action == "generate":
         key = portal_auth.generate_portal_key(merchant)
@@ -209,7 +209,7 @@ def portal_link(request, pk):
 @require_http_methods(["POST"])
 def portal_account_link(request, pk):
     """بيربط حساب معلّق (سجّل بنفسه) بمتجر. الـ unique على merchant هو الحماية الأخيرة من السباق."""
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     raw = request.POST.get("merchant", "")
     if not (raw.isascii() and raw.isdigit()):
         return HttpResponseBadRequest("invalid merchant")
@@ -244,7 +244,7 @@ def portal_account_link(request, pk):
 @require_http_methods(["POST"])
 def portal_account_delete(request, pk):
     """حذف نهائي لحساب معلّق بس. الحذف مشروط (merchant null) بنفس الاستعلام فما في سباق مع الربط."""
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     deleted, _ = MerchantAccount.objects.filter(pk=pk, merchant__isnull=True).delete()
     if deleted:
         messages.success(request, t("portal_admin_pending_msg_deleted", lang))
@@ -269,7 +269,7 @@ def toggle_active(request, pk):
 @staff_member_required
 def catalog(request, pk):
     merchant = get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
 
     if request.method == "POST" and request.POST.get("action") in ("size_chart", "size_chart_delete"):
         category = request.POST.get("category", "").strip()[:120]
@@ -323,7 +323,7 @@ def catalog(request, pk):
     )
 
 
-def _replace_catalog(merchant, upload, lang="ar"):
+def _replace_catalog(merchant, upload, lang="en"):
     try:
         raw = upload.read().decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -375,7 +375,7 @@ def _replace_catalog(merchant, upload, lang="ar"):
 def shopify_connect(request, pk):
     merchant = get_object_or_404(ApiToken, pk=pk)
     connection = getattr(merchant, "shopify_connection", None)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
 
     if request.method == "POST":
         action = request.POST.get("action", "connect")
@@ -456,7 +456,7 @@ def shopify_connect(request, pk):
 def woocommerce_connect(request, pk):
     merchant = get_object_or_404(ApiToken, pk=pk)
     connection = getattr(merchant, "woocommerce_connection", None)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
 
     if request.method == "POST":
         action = request.POST.get("action", "connect")
@@ -553,7 +553,7 @@ def _normalize_shop_domain(value):
 @staff_member_required
 def discount_codes(request, pk):
     merchant = get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
 
     if request.method == "POST":
         action = request.POST.get("action", "add")
@@ -652,7 +652,7 @@ SALLA_SNIPPET_PATH = settings.BASE_DIR / "apitokens" / "static" / "apitokens" / 
 def salla_integration(request):
     """تطبيق سلة: الإعدادات المطلوبة، رابط الإشعارات والسكربت للصقهم ببوابة
     الشركاء، والمتاجر المربوطة (بتنضاف لحالها لما التاجر يركّب التطبيق)."""
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     if request.method == "POST" and request.POST.get("action") == "resync":
         connection = get_object_or_404(SallaConnection, pk=request.POST.get("connection_id"))
         try:
@@ -693,7 +693,7 @@ ZID_SNIPPET_PATH = settings.BASE_DIR / "apitokens" / "static" / "apitokens" / "z
 def zid_integration(request):
     """تطبيق زد: المتاجر المفعّلة وباقاتها، الإعدادات المطلوبة، والقيم اللي
     بتنحط ببوابة شركاء زد."""
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     if request.method == "POST" and request.POST.get("action") == "resync":
         connection = get_object_or_404(ZidConnection, pk=request.POST.get("connection_id"))
         try:
@@ -896,7 +896,7 @@ def _store_settings_context(merchant, lang, form=None):
 def store_settings(request, pk):
     """Staff edit of a store's label, quota, period, currency, per-shopper limit and store info."""
     merchant = get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     if request.method == "GET":
         return render(request, "apitokens/store_settings.html", _store_settings_context(merchant, lang))
 
@@ -941,7 +941,7 @@ def store_topup(request, pk):
     renews and nobody has to remember to undo a quota bump. The credit is therefore capped at what
     was already consumed this period."""
     get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     amount = _positive_int(request.POST.get("amount"), STORE_TOPUP_MAX)
     if amount is None:
         messages.error(request, _fill(t("store_settings_err_topup_amount", lang), max=STORE_TOPUP_MAX))
@@ -981,7 +981,7 @@ def store_new_period(request, pk):
     """Start a fresh period right now: images_used=0, period_start=now (quota alerts re-arm by
     themselves because they are keyed on period_start)."""
     get_object_or_404(ApiToken, pk=pk)
-    lang = request.session.get("lang", "ar")
+    lang = detect_language(request)
     with transaction.atomic():
         merchant = ApiToken.objects.select_for_update().get(pk=pk)
         old_used, old_start = merchant.images_used, merchant.period_start

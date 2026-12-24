@@ -144,7 +144,7 @@ class WidgetQuotaHandlingStaticTests(SimpleTestCase):
         for needle in (
             "window.ControlCart.cartId()", "controlCart().add(", "trackEvent(\"add_to_cart\"", "trackEvent(\"buy_click\"",
             "function sizeBadge", "function markSize", "window.ControlWidget = {", "function uiLang()",
-            "tryon_supported !== false", "var NUDGE_MESSAGES",
+            "tryon_supported !== false", "nudges: [", "function pageLang()", "function applyLang()",
         ):
             self.assertIn(needle, js, needle)
         self.assertNotIn("tryonPrivacyNote", js)
@@ -239,6 +239,7 @@ async function scenario(opts) {
     localStorage: opts.storageThrows
       ? { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } }
       : { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+    navigator: opts.navLang ? { language: opts.navLang } : {},
     location: { href: "https://shop.example/p/1" },
     matchMedia: () => ({ matches: true }),
     dispatchEvent() {},
@@ -257,6 +258,8 @@ async function scenario(opts) {
       body,
       // كود WooCommerce (isWoo) بيدوّر على meta/عناصر بالصفحة — بالحاضنة ما في صفحة حقيقية.
       querySelector() { return null; },
+      // Existing scenarios run on an Arabic page; opts.lang overrides (null = no lang attribute at all).
+      documentElement: { lang: opts.lang === undefined ? "ar" : (opts.lang || "") },
       createElement(tag) { const e = new El(tag); created.push(e); return e; },
     },
   };
@@ -372,6 +375,49 @@ const page = (extra) => ({ "/widget/page-product/": [{ status: 200, body: Object
   await w.chat("هلا");
   out.blocked = { page: JSON.parse(w.fetchLog[0].init.body), chat: JSON.parse(w.fetchLog.find((f) => f.path === "/widget/chat/").init.body) };
 
+  // 7. language resolution: page lang / browser language before any message, then follow the shopper's script.
+  const NOPRODUCT = { "/widget/page-product/": [{ status: 200, body: { ok: false } }] };
+  const snap = (w) => {
+    const panel = w.find("panel");
+    return {
+      dir: panel.attrs.dir, title: panel.querySelector(".title").textContent,
+      placeholder: panel.querySelector('input[type="text"]').attrs.placeholder,
+      send: panel.querySelector(".send").textContent,
+      bot: w.msgs().filter((m) => m.cls.indexOf("msg bot") === 0).map((m) => m.text),
+      nudgeDir: w.find("nudge").attrs.dir,
+    };
+  };
+  out.lang = {};
+  for (const [name, o] of [
+    ["noLangNoNav", { lang: null }], ["en", { lang: "en-US" }], ["ar", { lang: "ar" }], ["arSA", { lang: "ar-SA" }],
+    ["navArNoLang", { lang: null, navLang: "ar-EG" }], ["navArButEnPage", { lang: "en", navLang: "ar" }],
+    ["fr", { lang: "fr", navLang: "ar" }],
+  ]) {
+    w = await scenario(Object.assign({ responses: NOPRODUCT }, o));
+    await w.open(); w.flush((ms) => ms === 1500); await settle();
+    out.lang[name] = snap(w);
+  }
+  // English page, shopper writes Arabic -> panel flips to rtl/Arabic; and back again.
+  w = await scenario({ responses: NOPRODUCT, lang: "en" });
+  await w.open(); await w.chat("هلا");
+  out.lang.enThenArabic = snap(w);
+  out.lang.enThenArabicErr = w.msgs().filter((m) => m.cls === "msg error").map((m) => m.text);
+  // Arabic page, shopper writes English -> ltr/English labels; digits-only message keeps the previous language.
+  w = await scenario({ responses: Object.assign({}, NOPRODUCT, { "/widget/chat/": [{ status: 200, body: { ok: false, error: "chat_limit_reached", retry_after_seconds: 5400 } }] }), lang: "ar" });
+  await w.open(); await w.chat("hello");
+  out.lang.arThenEnglish = snap(w);
+  out.lang.arThenEnglishErr = w.msgs().filter((m) => m.cls === "msg error").map((m) => m.text);
+  await w.chat("180 85");
+  out.lang.digitsKeepEnglish = snap(w).dir;
+  // English page: try-on button / limit texts in English
+  w = await scenario({ responses: page({ shopper_tryons_left: 0, tryon_available: false, tryon_retry_after_seconds: 7500 }), lang: "en" });
+  await w.open();
+  out.lang.enTryon = w.tryBtns().map(btnState);
+  w = await scenario({ responses: page(), lang: "en" });
+  await w.open();
+  out.lang.enTryBtn = w.tryBtns().map(btnState);
+  out.lang.enWelcome = w.msgs().filter((m) => m.cls.indexOf("msg bot") === 0).map((m) => m.text);
+
   console.log(JSON.stringify(out));
 })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
 """
@@ -470,3 +516,50 @@ class WidgetNodeBehaviourTests(SimpleTestCase):
         blocked = self.out["blocked"]
         self.assertRegex(blocked["page"]["shopper_id"], self.SHOPPER_RE)
         self.assertEqual(blocked["page"]["shopper_id"], blocked["chat"]["shopper_id"])
+
+    def test_language_resolution_before_any_message(self):
+        lang = self.out["lang"]
+        # Default is English: no lang attribute and no browser hint, or any non-Arabic page.
+        for name in ("noLangNoNav", "en", "fr", "navArButEnPage"):
+            snap = lang[name]
+            self.assertEqual(snap["dir"], "ltr", name)
+            self.assertEqual(snap["title"], "Shopping assistant", name)
+            self.assertEqual(snap["placeholder"], "Type your message...", name)
+            self.assertEqual(snap["send"], "Send", name)
+            self.assertEqual(snap["nudgeDir"], "ltr", name)
+            self.assertTrue(snap["bot"] and snap["bot"][0].startswith("Hi there!"), name)
+        # Arabic page lang, or (only when the page has no lang) an Arabic browser language.
+        for name in ("ar", "arSA", "navArNoLang"):
+            snap = lang[name]
+            self.assertEqual(snap["dir"], "rtl", name)
+            self.assertEqual(snap["title"], "مساعد التسوق", name)
+            self.assertEqual(snap["placeholder"], "اكتب رسالتك...", name)
+            self.assertEqual(snap["send"], "إرسال", name)
+            self.assertEqual(snap["nudgeDir"], "rtl", name)
+            self.assertTrue(snap["bot"] and snap["bot"][0].startswith("هلا والله!"), name)
+
+    def test_panel_follows_the_script_of_the_shoppers_messages(self):
+        lang = self.out["lang"]
+        s = lang["enThenArabic"]
+        self.assertEqual((s["dir"], s["title"], s["send"]), ("rtl", "مساعد التسوق", "إرسال"))
+        self.assertEqual(s["placeholder"], "اكتب رسالتك...")
+        s = lang["arThenEnglish"]
+        self.assertEqual((s["dir"], s["title"], s["send"]), ("ltr", "Shopping assistant", "Send"))
+        self.assertEqual(s["placeholder"], "Type your message...")
+        self.assertTrue(any("You've reached today's chat limit." in m and "1 hour 30 min" in m for m in lang["arThenEnglishErr"]))
+        self.assertEqual(lang["digitsKeepEnglish"], "ltr")
+
+    def test_english_tryon_texts_on_english_page(self):
+        lang = self.out["lang"]
+        b = lang["enTryon"][0]
+        self.assertTrue(b["disabled"])
+        self.assertEqual(b["text"], "No try-ons left today")
+        self.assertIn("2 hours 5 min", b["title"])
+        self.assertEqual(lang["enTryBtn"][0]["text"], "Try it on 📸")
+        self.assertTrue(any("Like the look of" in m for m in lang["enWelcome"]), lang["enWelcome"])
+
+    def test_widget_css_has_no_hardcoded_rtl(self):
+        js = _js()
+        self.assertNotIn("direction: rtl", js)
+        self.assertIn('.panel[dir=rtl]', js)
+        self.assertIn('setAttribute("dir", dir)', js)

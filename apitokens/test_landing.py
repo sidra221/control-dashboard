@@ -99,8 +99,11 @@ class LandingV2Tests(TestCase):
 class RootLandingTests(TestCase):
     """الجذر / = صفحة الهبوط v2؛ لوحة الستاف على /dashboard/ ومحمية."""
 
-    def test_root_serves_landing_v2_publicly(self):
+    def test_root_redirects_to_language_path_and_pages_are_public(self):
         res = self.client.get("/")
+        self.assertEqual(res.status_code, 302)
+        self.assertEqual(res["Location"], "/en/")
+        res = self.client.get("/ar/")
         self.assertEqual(res.status_code, 200)
         self.assertTemplateUsed(res, "apitokens/landing/landing_v2.html")
 

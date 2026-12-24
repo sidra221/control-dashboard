@@ -33,13 +33,13 @@ class SendTests(SimpleTestCase):
         self.assertEqual(args[0], "https://api.lightotp.com/SendMessage")
         self.assertEqual(kwargs["headers"]["X-Api-Key"], "key-123")
         self.assertEqual(kwargs["headers"]["Content-Type"], "application/json")
-        self.assertEqual(kwargs["headers"]["Accept-Language"], "ar")
+        self.assertEqual(kwargs["headers"]["Accept-Language"], "en")
         self.assertEqual(kwargs["timeout"], 15)
         payload = kwargs["json"]
         self.assertEqual(payload, {
             "otpCode": "123456",
             "toPhoneE164": "+966551234567",
-            "languageCode": "ar",
+            "languageCode": "en",
             "idempotencyKey": lightotp.event_key("otp:1"),
         })  # ما في templateId ولا bodyParameters: القالب عند LightOTP
 
@@ -47,9 +47,12 @@ class SendTests(SimpleTestCase):
         _, post = self.send(lang="en")
         self.assertEqual(post.call_args.kwargs["headers"]["Accept-Language"], "en")
         self.assertEqual(post.call_args.kwargs["json"]["languageCode"], "en")
-        _, post = self.send(lang="fr")  # لغة غير مدعومة عندنا ← عربي
+        _, post = self.send(lang="ar")
         self.assertEqual(post.call_args.kwargs["headers"]["Accept-Language"], "ar")
         self.assertEqual(post.call_args.kwargs["json"]["languageCode"], "ar")
+        _, post = self.send(lang="fr")  # unsupported language -> English (the default)
+        self.assertEqual(post.call_args.kwargs["headers"]["Accept-Language"], "en")
+        self.assertEqual(post.call_args.kwargs["json"]["languageCode"], "en")
 
     def test_idempotency_key_is_a_uuid(self):
         import uuid

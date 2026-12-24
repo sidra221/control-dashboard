@@ -45,6 +45,9 @@ urlpatterns = [
     path("zid/callback/", zid_views.callback, name="zid-callback"),
     path("zid/app/", zid_views.app, name="zid-app"),
     path("zid/app/portal/", zid_views.portal_entry, name="zid-portal-entry"),
+    path("robots.txt", landing_views.robots_txt, name="robots"),
+    path("sitemap.xml", landing_views.sitemap_xml, name="sitemap"),
+    path(".well-known/security.txt", landing_views.security_txt, name="security-txt"),
     path("privacy/", zid_views.privacy, name="privacy"),
     path("terms/", zid_views.terms, name="terms"),
     # الصفحة التسويقية العامة (PEPLO)
@@ -59,6 +62,8 @@ urlpatterns = [
     path("demo/checkout/", demo_views.checkout, name="demo-checkout"),
     path("portal/", include("apitokens.portal_urls")),
     # الجذر = الصفحة التسويقية (v2). لوحة الستاف صارت على /dashboard/ (باقي مساراتها بدون تغيير).
-    path("", landing_views.landing_v2, name="home"),
+    path("", landing_views.landing_root, name="home"),
+    path("ar/", landing_views.landing_ar, name="landing-ar"),
+    path("en/", landing_views.landing_en, name="landing-en"),
     path("", include("apitokens.urls")),
 ]

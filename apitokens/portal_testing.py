@@ -23,7 +23,7 @@ def patch_otp_send(testcase, side_effect=None):
     الأكواد المرسلة: sent_codes(mock)."""
     counter = itertools.count(1)
 
-    def default(*, phone, code, event, lang="ar"):
+    def default(*, phone, code, event, lang="en"):
         return lightotp.SendResult(f"msg-{next(counter)}", "Pending")
 
     patcher = mock.patch(SEND_TARGET, side_effect=side_effect or default)
