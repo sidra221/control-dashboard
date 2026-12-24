@@ -3,7 +3,9 @@
 """
 
 LANGUAGES = ("ar", "en")
-DEFAULT_LANGUAGE = "ar"
+DEFAULT_LANGUAGE = "en"
+# اللغة الاحتياطية للنصوص: كل مفتاح عنده نص عربي دايماً.
+_TEXT_FALLBACK = "ar"
 
 TRANSLATIONS = {
     # ===== base.html =====
@@ -432,11 +434,44 @@ TRANSLATIONS.update(PORTAL_ADMIN_TRANSLATIONS)
 def get_translations(lang):
     if lang not in LANGUAGES:
         lang = DEFAULT_LANGUAGE
-    return {key: values.get(lang, values[DEFAULT_LANGUAGE]) for key, values in TRANSLATIONS.items()}
+    return {key: values.get(lang, values.get(DEFAULT_LANGUAGE, values[_TEXT_FALLBACK])) for key, values in TRANSLATIONS.items()}
 
 
 def t(key, lang):
     if lang not in LANGUAGES:
         lang = DEFAULT_LANGUAGE
     entry = TRANSLATIONS.get(key, {})
-    return entry.get(lang, entry.get(DEFAULT_LANGUAGE, key))
+    return entry.get(lang, entry.get(DEFAULT_LANGUAGE, entry.get(_TEXT_FALLBACK, key)))
+
+
+def _accept_language_choice(header):
+    """أول لغة مدعومة (ar/en) بترتيب الـ q بالـ Accept-Language، أو None."""
+    ranked = []
+    for pos, part in enumerate((header or "")[:500].split(",")):
+        pieces = part.strip().split(";")
+        tag = pieces[0].strip().lower()
+        if not tag:
+            continue
+        q = 1.0
+        for param in pieces[1:]:
+            name, _, val = param.strip().partition("=")
+            if name.strip().lower() == "q":
+                try:
+                    q = float(val)
+                except ValueError:
+                    q = 0.0
+        primary = tag.split("-")[0]
+        if q > 0 and primary in LANGUAGES:
+            ranked.append((-q, pos, primary))
+    return min(ranked)[2] if ranked else None
+
+
+def detect_language(request, default=None):
+    """session['lang'] (اختيار صريح) -> Accept-Language (ar/en) -> DEFAULT_LANGUAGE (en)."""
+    session = getattr(request, "session", None)
+    if session is not None:
+        lang = session.get("lang")
+        if lang in LANGUAGES:
+            return lang
+    meta = getattr(request, "META", None) or {}
+    return _accept_language_choice(meta.get("HTTP_ACCEPT_LANGUAGE", "")) or (default or DEFAULT_LANGUAGE)

@@ -29,7 +29,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from .i18n import DEFAULT_LANGUAGE, LANGUAGES, t
+from .i18n import detect_language, t
 from .models import ApiToken, MerchantAccount
 from .services import lightotp
 
@@ -283,8 +283,7 @@ def accept_terms(merchant):
 
 
 def _lang(request):
-    lang = request.session.get("lang", DEFAULT_LANGUAGE)
-    return lang if lang in LANGUAGES else DEFAULT_LANGUAGE
+    return detect_language(request)
 
 
 # ---------- التسجيل بالدعوة ----------

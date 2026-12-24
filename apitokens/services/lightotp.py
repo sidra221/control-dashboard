@@ -142,12 +142,12 @@ def send_otp(*, api_key, phone, default_region, code, idempotency_key=None, lang
     return _post("/SendMessage", api_key, payload, lang)
 
 
-def send_otp_message(*, phone, code, event, lang="ar"):
+def send_otp_message(*, phone, code, event, lang="en"):
     """بيرسل كود التحقق. المفتاح من الإعدادات؛ idempotencyKey مشتق من الحدث."""
     api_key = getattr(settings, "LIGHTOTP_API_KEY", "")
     if not api_key:
         raise LightOtpNotConfigured("LIGHTOTP_API_KEY")
-    lang = "en" if lang == "en" else "ar"
+    lang = "ar" if lang == "ar" else "en"
     return send_otp(
         api_key=api_key,
         phone=phone,

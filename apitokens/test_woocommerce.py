@@ -590,7 +590,7 @@ class ConnectViewTests(PublicDnsMixin, TestCase):
     @patch("apitokens.views.woocommerce_service.get_store_info", return_value={"currency": "SAR"})
     def test_connect_saves_and_starts_background_sync(self, _info, mock_start):
         with self.captureOnCommitCallbacks(execute=True):
-            resp = self.client.post(self.url, self.form, follow=True)
+            resp = self.client.post(self.url, self.form, follow=True, HTTP_ACCEPT_LANGUAGE="ar")
         conn = WooCommerceConnection.objects.get(merchant=self.merchant)
         self.assertEqual(conn.site_url, "https://shop.example.com")
         self.assertEqual((conn.consumer_key, conn.consumer_secret), ("ck_1", "cs_1"))

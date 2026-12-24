@@ -10,6 +10,8 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_safe
 
 from . import portal_auth
+from .i18n import detect_language, get_translations
+from .landing_views import preferred_lang
 from .models import MerchantAccount, ZidConnection
 from .services import zid as zid_service
 
@@ -23,13 +25,25 @@ PRIVACY_POLICY_UPDATED = "2026-12-21"
 TERMS_UPDATED = "2026-12-24"
 
 
+def _vary_by_language(response):
+    """الصفحتان ثنائيتا اللغة: الإنجليزي بيطلع أول لمن لغة الزائر إنجليزي (الافتراضي)."""
+    response["Vary"] = "Accept-Language, Cookie"
+    return response
+
+
 @require_safe
 def privacy(request):
     """سياسة الخصوصية — زد (وسلة) بيطلبوا رابطها إجبارياً للمراجعة."""
-    return render(
-        request,
-        "apitokens/privacy.html",
-        {"updated": PRIVACY_POLICY_UPDATED, "contact_email": settings.SUPPORT_EMAIL},
+    return _vary_by_language(
+        render(
+            request,
+            "apitokens/privacy.html",
+            {
+                "updated": PRIVACY_POLICY_UPDATED,
+                "contact_email": settings.SUPPORT_EMAIL,
+                "en_first": preferred_lang(request) == "en",
+            },
+        )
     )
 
 
@@ -37,10 +51,11 @@ def privacy(request):
 def terms(request):
     """الشروط والأحكام — مسودة للمراجعة قبل التقديم لسلة/زد. اسم الشركة والقانون الحاكم
     بيظهروا بس لما ينضبطوا بالإعدادات (ما منخترع معلومات قانونية)."""
-    return render(
+    return _vary_by_language(render(
         request,
         "apitokens/terms.html",
         {
+            "en_first": preferred_lang(request) == "en",
             "updated": TERMS_UPDATED,
             "contact_email": settings.SUPPORT_EMAIL,
             "product_name": settings.PRODUCT_NAME,
@@ -50,13 +65,24 @@ def terms(request):
             "governing_law_en": settings.TERMS_GOVERNING_LAW_EN or settings.TERMS_GOVERNING_LAW,
             "privacy_url": reverse("privacy"),
         },
-    )
+    ))
+
+
+def _render_app(request, ctx, status=200):
+    """صفحة تطبيق زد: عربي افتراضياً (منصة زد عربية) إلا إذا اختار التاجر لغة أو متصفحه إنجليزي."""
+    lang = detect_language(request, default="ar")
+    T = get_translations(lang)
+    product = settings.PRODUCT_NAME
+    ctx = dict(ctx, LANG=lang, DIR="rtl" if lang == "ar" else "ltr", T=T,
+               activated_text=T["portal_zid_app_activated"].replace("{product}", product),
+               denied_text=T["portal_zid_app_denied_p"].replace("{product}", product))
+    return render(request, "apitokens/zid_app.html", ctx, status=status)
 
 
 @require_GET
 def install(request):
     if not settings.ZID_CLIENT_ID:
-        return render(request, "apitokens/zid_app.html", {"error": "not_configured"}, status=503)
+        return _render_app(request, {"error": "not_configured"}, status=503)
     state = secrets.token_urlsafe(24)
     request.session[STATE_SESSION_KEY] = state
     return redirect(zid_service.authorize_url(state))
@@ -67,14 +93,14 @@ def callback(request):
     expected_state = request.session.pop(STATE_SESSION_KEY, None)
     code = request.GET.get("code", "")
     if not expected_state or not secrets.compare_digest(expected_state, request.GET.get("state", "")):
-        return render(request, "apitokens/zid_app.html", {"error": "state"}, status=400)
+        return _render_app(request, {"error": "state"}, status=400)
     if not code:
-        return render(request, "apitokens/zid_app.html", {"error": "denied"}, status=400)
+        return _render_app(request, {"error": "denied"}, status=400)
     try:
         connection = zid_service.complete_installation(code)
     except zid_service.ZidError:
         logger.exception("zid_installation_failed")
-        return render(request, "apitokens/zid_app.html", {"error": "exchange"}, status=502)
+        return _render_app(request, {"error": "exchange"}, status=502)
     # بعد التثبيت مباشرة منبلّش أول مزامنة بالخلفية (تاسك المزامنة). رجعة
     # لـ /zid/app/ بدون جلسة بتمرق من OAuth كمان — إذا الربط كان مفعّل ومتزامن
     # وإشعاراته مسجّلة ما منعيد المزامنة الكاملة والتسجيل كل زيارة.
@@ -102,9 +128,8 @@ def app(request):
     )
     if connection is None:
         return redirect("zid-install")
-    return render(
+    return _render_app(
         request,
-        "apitokens/zid_app.html",
         {"connection": connection, "product_count": connection.merchant.products.count()},
     )
 

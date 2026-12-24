@@ -113,7 +113,7 @@ class StaffVisibilityTests(TestCase):
         done = make("Done", terms_accepted_version=PORTAL_TERMS_VERSION)
         make_account(done)
         ApiToken.objects.filter(label="Done").update(terms_accepted_at="2026-11-09T10:00:00Z")
-        html = self.client.get(reverse("apitokens:dashboard")).content.decode()
+        html = self.client.get(reverse("apitokens:dashboard"), HTTP_ACCEPT_LANGUAGE="ar").content.decode()
         self.assertIn("لم يوافق على السياسة بعد", html)
         self.assertIn("وافق على السياسة بتاريخ 2026-11-09", html)
 

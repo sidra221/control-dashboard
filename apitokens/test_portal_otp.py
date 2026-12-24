@@ -852,8 +852,15 @@ class ResendViewTests(OtpBase):
         self.client.post(RESEND)
         self.assertEqual(self.sender.call_args.kwargs["lang"], "en")
 
-    def test_fresh_session_defaults_to_arabic(self):
+    def test_fresh_session_defaults_to_english(self):
         fresh = Client()
+        account = self.new_account()
+        _put_session(fresh, account)
+        fresh.post(RESEND)
+        self.assertEqual(self.sender.call_args.kwargs["lang"], "en")
+
+    def test_fresh_session_with_arabic_browser_gets_arabic(self):
+        fresh = Client(HTTP_ACCEPT_LANGUAGE="ar-SA,ar;q=0.9")
         account = self.new_account()
         _put_session(fresh, account)
         fresh.post(RESEND)
