@@ -7,7 +7,7 @@ import secrets
 from django.conf import settings
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_safe
 
 from . import portal_auth
 from .models import MerchantAccount, ZidConnection
@@ -23,7 +23,7 @@ PRIVACY_POLICY_UPDATED = "2026-12-21"
 TERMS_UPDATED = "2026-12-24"
 
 
-@require_GET
+@require_safe
 def privacy(request):
     """سياسة الخصوصية — زد (وسلة) بيطلبوا رابطها إجبارياً للمراجعة."""
     return render(
@@ -33,7 +33,7 @@ def privacy(request):
     )
 
 
-@require_GET
+@require_safe
 def terms(request):
     """الشروط والأحكام — مسودة للمراجعة قبل التقديم لسلة/زد. اسم الشركة والقانون الحاكم
     بيظهروا بس لما ينضبطوا بالإعدادات (ما منخترع معلومات قانونية)."""
