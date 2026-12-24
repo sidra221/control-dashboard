@@ -198,6 +198,7 @@ apitokens/
 config/
   settings.py  settings_test.py  urls.py
 dev/woocommerce-test/     بيئة WooCommerce محلية للتجربة (docker-compose)
+wordpress-plugin/         إضافة ووردبريس «PEPLO AI Assistant» (ربط بضغطة وحدة عبر wc-auth؛ نقاط السيرفر بـ apitokens/woocommerce_plugin_views.py)
 docs/OPERATIONS.md        النشر والتشغيل
 ```
 

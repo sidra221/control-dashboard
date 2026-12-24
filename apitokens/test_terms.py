@@ -41,3 +41,8 @@ class TermsPageTests(TestCase):
         self.assertIn("provided by Co S", en)
         self.assertIn("governed by the laws of KSA", en)
         self.assertNotIn("أنظمة المملكة", en)
+
+    def test_head_requests_allowed_on_public_policy_pages(self):
+        for name in ("terms", "privacy"):
+            self.assertEqual(self.client.head(reverse(name)).status_code, 200)
+            self.assertEqual(self.client.post(reverse(name)).status_code, 405)
