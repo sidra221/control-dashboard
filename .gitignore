@@ -7,3 +7,4 @@ staticfiles/
 
 # متجر WooCommerce التجريبي
 dev/woocommerce-test/.admin-password
+wordpress-plugin/*.zip

@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apitokens import demo_views, landing_views
-from apitokens import salla_webhooks, shopify_views, shopify_webhooks, widget_views, woocommerce_webhooks, zid_views, zid_webhooks
+from apitokens import salla_webhooks, shopify_views, shopify_webhooks, widget_views, woocommerce_plugin_views, woocommerce_webhooks, zid_views, zid_webhooks
 
 admin.site.site_header = settings.PRODUCT_NAME
 admin.site.site_title = settings.PRODUCT_NAME
@@ -12,6 +12,11 @@ admin.site.index_title = "لوحة التحكم"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("apitokens.api_urls")),
+    path("woocommerce/connect/start/", woocommerce_plugin_views.connect_start, name="woo-connect-start"),
+    path("woocommerce/connect/callback/", woocommerce_plugin_views.connect_callback, name="woo-connect-callback"),
+    path("woocommerce/connect/status/", woocommerce_plugin_views.connect_status, name="woo-connect-status"),
+    path("woocommerce/connect/disconnect/", woocommerce_plugin_views.connect_disconnect, name="woo-connect-disconnect"),
+    path("woocommerce/connect/portal/", woocommerce_plugin_views.connect_portal, name="woo-connect-portal"),
     path("widget/chat/", widget_views.chat, name="widget-chat"),
     path("widget/tryon/", widget_views.tryon, name="widget-tryon"),
     path("widget/event/", widget_views.event, name="widget-event"),

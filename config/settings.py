@@ -199,6 +199,9 @@ ZID_CLIENT_SECRET = os.environ.get("ZID_CLIENT_SECRET", "").strip()
 ZID_WEBHOOK_SECRET = os.environ.get("ZID_WEBHOOK_SECRET", "").strip()
 ZID_DEFAULT_IMAGE_QUOTA = int(os.environ.get("ZID_DEFAULT_IMAGE_QUOTA", "10"))
 ZID_DEFAULT_CHAT_QUOTA = int(os.environ.get("ZID_DEFAULT_CHAT_QUOTA", "100"))
+# ربط WooCommerce من إضافة ووردبريس: الباقة المجانية (الدفع/الترقية خارج المنصة، بيعدّلها الستاف).
+WOO_DEFAULT_IMAGE_QUOTA = int(os.environ.get("WOO_DEFAULT_IMAGE_QUOTA", "10"))
+WOO_DEFAULT_CHAT_QUOTA = int(os.environ.get("WOO_DEFAULT_CHAT_QUOTA", "100"))
 ZID_PLAN_CHAT_QUOTAS = json.loads(
     os.environ.get("ZID_PLAN_CHAT_QUOTAS", "")
     or '{"Free": 100, "Starter": 1000, "Growth": 3000, "Pro": 10000,'

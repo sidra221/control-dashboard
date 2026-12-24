@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PEPLO AI Assistant 1.0.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "PEPLO AI Assistant"
+msgstr "مساعد بيبلو الذكي"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "You do not have permission to do this."
+msgstr "ليس لديك صلاحية لتنفيذ هذا الإجراء."
+
+msgid "Your store address must use HTTPS to connect."
+msgstr "يجب أن يستخدم عنوان متجرك HTTPS ليتم الربط."
+
+msgid "PEPLO could not reach your store address from the internet."
+msgstr "تعذّر على بيبلو الوصول إلى عنوان متجرك من الإنترنت."
+
+msgid "The service is busy right now. Please try again in a few minutes."
+msgstr "الخدمة مشغولة حالياً. حاول مرة أخرى بعد دقائق."
+
+msgid "Could not open the dashboard. Please try again."
+msgstr "تعذّر فتح لوحة التحكم. حاول مرة أخرى."
+
+msgid "Could not reach the PEPLO service. Please try again."
+msgstr "تعذّر الاتصال بخدمة بيبلو. حاول مرة أخرى."
+
+msgid "Your store was disconnected from PEPLO. You can also delete the API key named \"PEPLO AI Assistant\" under WooCommerce → Settings → Advanced → REST API."
+msgstr "تم فصل متجرك عن بيبلو. يمكنك أيضاً حذف مفتاح API باسم \"PEPLO AI Assistant\" من ووكومرس ← الإعدادات ← متقدم ← REST API."
+
+msgid "Connected."
+msgstr "تم الربط."
+
+msgid "%d product synced. The assistant is live on your store."
+msgid_plural "%d products synced. The assistant is live on your store."
+msgstr[0] "تمت مزامنة %d منتج. المساعد يعمل الآن على متجرك."
+msgstr[1] "تمت مزامنة %d منتج. المساعد يعمل الآن على متجرك."
+msgstr[2] "تمت مزامنة %d منتجين. المساعد يعمل الآن على متجرك."
+msgstr[3] "تمت مزامنة %d منتجات. المساعد يعمل الآن على متجرك."
+msgstr[4] "تمت مزامنة %d منتجاً. المساعد يعمل الآن على متجرك."
+msgstr[5] "تمت مزامنة %d منتج. المساعد يعمل الآن على متجرك."
+
+msgid "Your products are being synced now. The assistant is already live on your store."
+msgstr "تتم مزامنة منتجاتك الآن. المساعد يعمل بالفعل على متجرك."
+
+msgid "Open your PEPLO dashboard"
+msgstr "افتح لوحة بيبلو"
+
+msgid "Disconnect your store from PEPLO? The chat assistant will be removed from your store."
+msgstr "فصل متجرك عن بيبلو؟ سيُزال مساعد المحادثة من متجرك."
+
+msgid "Disconnect"
+msgstr "فصل الربط"
+
+msgid "Could not check the connection right now. Please reload this page in a moment."
+msgstr "تعذّر التحقق من الربط حالياً. أعد تحميل الصفحة بعد قليل."
+
+msgid "Connect your store to add an AI shopping assistant that recommends your products, answers questions and offers virtual try-on."
+msgstr "اربط متجرك لإضافة مساعد تسوّق ذكي يقترح منتجاتك ويجيب عن الأسئلة ويتيح تجربة الملابس افتراضياً."
+
+msgid "You will be asked to approve read/write access for PEPLO on the next screen (this is WooCommerce’s standard authorization). PEPLO reads your products and orders to give accurate answers and report sales."
+msgstr "ستُطلب منك الموافقة على صلاحية القراءة والكتابة لبيبلو في الشاشة التالية (وهي شاشة التفويض القياسية في ووكومرس). يقرأ بيبلو منتجاتك وطلباتك ليعطي إجابات دقيقة ويعرض تقارير المبيعات."
+
+msgid "Connect your store"
+msgstr "اربط متجرك"
+
+msgid "By connecting you accept the %1$s and %2$s."
+msgstr "بالربط فإنك توافق على %1$s و%2$s."
+
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+msgid "Terms of Service"
+msgstr "الشروط والأحكام"

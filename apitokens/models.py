@@ -487,6 +487,8 @@ class WooCommerceConnection(models.Model):
     is_active = models.BooleanField("فعّال", default=True)
     last_synced_at = models.DateTimeField("آخر مزامنة", null=True, blank=True)
     created_at = models.DateTimeField("تاريخ الربط", auto_now_add=True)
+    # ربط عبر إضافة ووردبريس: SHA-256 لسر الإضافة (بيستخدمه الفصل). فاضي = ربط يدوي من الستاف.
+    plugin_secret_hash = models.CharField(max_length=64, blank=True, default="", editable=False)
 
     class Meta:
         verbose_name = "ربط WooCommerce"
@@ -494,6 +496,17 @@ class WooCommerceConnection(models.Model):
 
     def __str__(self):
         return f"{self.site_url} ({self.merchant.label})"
+
+
+class WooConnectRequest(models.Model):
+    """طلب ربط من إضافة ووردبريس: الإضافة بتفتح الطلب بـ site_url وسر خاص فيها (نحفظ بصمته)،
+    وبترجع state عشوائي بيمرّ بـ WooCommerce (wc-auth) كـ user_id. الـ callback اللي بيحمل
+    المفاتيح بيمرق بس إذا state موجود وما انتهت صلاحيته، فما حدا يقدر يزوّر ربط لمتجر غيره."""
+
+    state = models.CharField(max_length=64, unique=True)
+    site_url = models.CharField(max_length=255)
+    secret_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class DiscountCode(models.Model):
