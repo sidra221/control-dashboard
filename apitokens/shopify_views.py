@@ -81,7 +81,28 @@ def callback(request):
     if not already_set_up:
         start_initial_sync(connection.pk)
     request.session[CONNECTION_SESSION_KEY] = connection.pk
-    return redirect("shopify-portal-entry")
+    # تثبيت جديد ← صفحة "فعّل الودجت" أولاً (الـ app embed ما بيشتغل لحاله)، وبعدها اللوحة
+    return redirect("shopify-portal-entry" if already_set_up else "shopify-setup")
+
+
+@require_GET
+def setup(request):
+    """بعد أول تثبيت: خطوة تفعيل الـ app embed بالثيم (Shopify ما بتفعّلها تلقائياً) ثم زر للوحة."""
+    connection = ShopifyConnection.objects.filter(
+        pk=request.session.get(CONNECTION_SESSION_KEY), is_active=True
+    ).first()
+    if connection is None:
+        return _error(request, "session", 400)
+    shop = connection.shop_domain
+    activate_url = (
+        f"https://{shop}/admin/themes/current/editor?context=apps"
+        f"&activateAppId={settings.SHOPIFY_CLIENT_ID}/peplo_embed"
+    )
+    return render(
+        request,
+        "apitokens/shopify_setup.html",
+        {"shop": shop, "activate_url": activate_url, "dashboard_url": "/shopify/portal/"},
+    )
 
 
 @require_GET

@@ -1,0 +1,49 @@
+{% load static %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ DIR }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ PRODUCT_NAME }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'apitokens/peplo-tokens.css' %}">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  .peplo-brand { max-width: 520px; }
+  main { max-width: 520px; margin: 32px auto 64px; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 14px; padding: 28px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  h1 { font-size: 22px; margin: 0 0 8px; color: var(--heading); }
+  p, li { color: var(--muted); line-height: 1.7; }
+  .btn { display: inline-block; background: var(--accent-dark); color: #fff; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  a { color: var(--accent-dark); }
+  .btn { color: #fff; }
+</style>
+</head>
+<body>
+<div class="peplo-brand"><span class="mark"><img src="{% static 'apitokens/landing/peplo-head.webp' %}" alt="" width="275" height="260"></span>{{ PRODUCT_NAME }}</div>
+<main>
+  <div class="card">
+    <h1>{% if LANG == "ar" %}تم التثبيت! بقيت خطوة واحدة{% else %}Installed. One step left{% endif %}</h1>
+    {% if LANG == "ar" %}
+      <p>لتظهر مساعدة {{ PRODUCT_NAME }} في متجرك <strong>{{ shop }}</strong>، فعّل «PEPLO» من <em>App embeds</em> في محرّر الثيم ثم اضغط Save.</p>
+    {% else %}
+      <p>To show the {{ PRODUCT_NAME }} assistant on your store <strong>{{ shop }}</strong>, turn on <strong>PEPLO</strong> under <em>App embeds</em> in the theme editor, then click Save.</p>
+    {% endif %}
+    <p><a class="btn" href="{{ activate_url }}" target="_top" rel="noopener">{% if LANG == "ar" %}فتح محرّر الثيم{% else %}Open theme editor{% endif %}</a></p>
+    <ol>
+      {% if LANG == "ar" %}
+        <li>في محرّر الثيم افتح <strong>App embeds</strong> من الشريط الجانبي.</li>
+        <li>فعّل <strong>PEPLO</strong> ثم <strong>Save</strong>.</li>
+        <li>يلزم تفعيل قناة <strong>Online Store</strong> في متجرك.</li>
+      {% else %}
+        <li>In the theme editor, open <strong>App embeds</strong> in the sidebar.</li>
+        <li>Switch <strong>PEPLO</strong> on and click <strong>Save</strong>.</li>
+        <li>The <strong>Online Store</strong> sales channel must be enabled on your store.</li>
+      {% endif %}
+    </ol>
+    <p><a href="{{ dashboard_url }}">{% if LANG == "ar" %}متابعة إلى لوحة التحكم{% else %}Continue to your dashboard{% endif %}</a></p>
+  </div>
+</main>
+</body>
+</html>

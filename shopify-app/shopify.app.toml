@@ -20,7 +20,7 @@ redirect_urls = ["https://peplo-ai.com/shopify/callback/"]
 
 [webhooks]
 # Verify the current stable version on shopify.dev before deploying.
-api_version = "2026-10"
+api_version = "2026-07"
 
   # Mandatory privacy webhooks + uninstall + plan changes, all handled by one
   # endpoint that dispatches on the X-Shopify-Topic header.

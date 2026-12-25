@@ -29,6 +29,7 @@ urlpatterns = [
     path("shopify/app/", shopify_views.launch, name="shopify-app"),
     path("shopify/install/", shopify_views.launch, name="shopify-install"),
     path("shopify/callback/", shopify_views.callback, name="shopify-callback"),
+    path("shopify/setup/", shopify_views.setup, name="shopify-setup"),
     path("shopify/portal/", shopify_views.portal_entry, name="shopify-portal-entry"),
     path(
         "webhooks/shopify/<str:token>/",
