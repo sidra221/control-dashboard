@@ -24,6 +24,7 @@ PEPLO adds a chat assistant to your WooCommerce store. It knows your catalog, re
 This plugin connects your store to the PEPLO service at https://peplo-ai.com, operated by Zero2One. It is required for the assistant to work.
 
 * **What is sent:** when you connect, your store address and the WooCommerce REST API key you approve; afterwards your product catalog and order data (via WooCommerce webhooks), and the chat messages and try-on photos that shoppers send to the assistant.
+* **Script loaded from PEPLO:** once your store is connected, every page of your storefront loads the chat widget script from `https://peplo-ai.com/static/apitokens/embed.js`. The script is part of the hosted service and is not bundled in this plugin. Before connecting, or after disconnecting, nothing is loaded and no visitor data is sent. When a shopper opens the assistant, the widget sends their messages (and any try-on photo they choose to upload) to peplo-ai.com.
 * **When:** on connection, whenever products or orders change, and whenever a shopper uses the assistant.
 * [Privacy Policy](https://peplo-ai.com/privacy/) — [Terms of Service](https://peplo-ai.com/terms/)
 

@@ -60,6 +60,13 @@ Suggested changes:
 - Optional hardening: a documented staff action or management command `create_review_account`, so that the account can be recreated; do not add a global OTP bypass.
 - Also consider whether the first-time install can proceed to the dashboard without a phone/OTP step (see G-6).
 
+> Update 2026-12-25: `create_review_account` management command added (staff usage).
+> - Run on the server by staff only: `python manage.py create_review_account --confirm --shop <review-dev>.myshopify.com` (optional `--phone +9665...`, default `+966500000042`; that number never receives an OTP).
+> - Without `--confirm` it refuses. `--shop` must match an existing `ShopifyConnection` (the dev store must be installed first); without it a pending account with no store is created.
+> - It creates or resets ONE account: `phone_verified=True`, active, unlocked, random 24-char password printed once to stdout (only the hash is stored). Re-running rotates the password. Copy it straight into the Partner Dashboard test-instructions field; never into the repo, tickets or logs.
+> - It refuses if the store already has a different portal account. No global OTP bypass: all other accounts still require WhatsApp verification. The reviewer still has to accept the terms page on first login.
+> - Re-run after publication if the password is lost; remember that rotating it invalidates the credentials given to Shopify (requirement 4.5.5), so update the listing instructions at the same time.
+
 **G-4. Protected customer data access is not declared.**
 The app subscribes to `orders/create` and requests `read_orders`. Per the protected customer data page, public apps need to request access in the Dev Dashboard and, for level 1 or 2 fields, meet the listed requirements (minimum data, merchant-facing privacy agreement, retention, encryption at rest and in transit; level 2 adds backups encryption, test/prod separation, staff access limits, access log, incident response). Unapproved fields are redacted in responses and webhooks. The code only reads `id`, `total_price`, `currency`, `note_attributes` from orders (level 0/1 style), so it should work with the minimal request.
 Suggested: in the Dev Dashboard, complete the Protected customer data request (declare reason: order attribution; do NOT request name/email/phone/address) and answer the data protection questions truthfully. Check that the privacy page covers the required statements (retention periods, encryption). Review whether `read_orders` is really needed (the code treats it as optional, see `register_webhooks`); dropping it (and `orders/create`) would remove this whole review area but loses order attribution. Owner decision.
