@@ -13,7 +13,7 @@ embedded = false
 
 [access_scopes]
 # Managed installation: Shopify shows the consent screen for these scopes.
-scopes = "read_products,read_orders,read_legal_policies"
+scopes = "read_products,read_legal_policies"
 
 [auth]
 redirect_urls = ["https://peplo-ai.com/shopify/callback/"]

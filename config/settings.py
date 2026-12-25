@@ -219,7 +219,7 @@ ZID_PLAN_QUOTAS = json.loads(
 # وطلبات OAuth. فاضي = نقاط التطبيق العام بترجع 503 (الربط اليدوي القديم مش متأثر).
 SHOPIFY_CLIENT_ID = os.environ.get("SHOPIFY_CLIENT_ID", "").strip()
 SHOPIFY_API_SECRET = os.environ.get("SHOPIFY_API_SECRET", "").strip()
-SHOPIFY_SCOPES = os.environ.get("SHOPIFY_SCOPES", "read_products,read_orders,read_legal_policies").strip()
+SHOPIFY_SCOPES = os.environ.get("SHOPIFY_SCOPES", "read_products,read_legal_policies").strip()
 SHOPIFY_DEFAULT_IMAGE_QUOTA = int(os.environ.get("SHOPIFY_DEFAULT_IMAGE_QUOTA", "10"))
 SHOPIFY_DEFAULT_CHAT_QUOTA = int(os.environ.get("SHOPIFY_DEFAULT_CHAT_QUOTA", "100"))
 # الباقات بحسب الاسم متل ما بتتعرّف ببوابة Shopify (docs/PRICING.md).
