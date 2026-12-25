@@ -20,7 +20,10 @@ printf 'SHOPIFY_CLIENT_ID=%s\nSHOPIFY_API_SECRET=%s\n' "$CID" "$SEC" | ssh -o Ba
   set -e; cd /opt/control-dashboard
   cp .env ".env.bak-$(date +%Y%m%d-%H%M%S)"
   grep -v "^SHOPIFY_CLIENT_ID=\|^SHOPIFY_API_SECRET=" .env > .env.new || true
-  cat >> .env.new; mv .env.new .env; chmod 600 .env
+  cat >> .env.new
+  # keep the owner of the old file: the service runs as a non-root user
+  chown --reference=".env" .env.new; chmod 600 .env.new
+  mv .env.new .env
   systemctl restart control-dashboard; sleep 2
   systemctl is-active control-dashboard
 '

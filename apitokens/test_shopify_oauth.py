@@ -120,7 +120,7 @@ class CallbackTests(TestCase):
         post.return_value = token_response()
         info.return_value = {"name": "Peplo Test", "currency": "SAR", "primary_domain": "shop.example.com"}
         resp = self.callback(self.start())
-        self.assertRedirects(resp, "/shopify/portal/", fetch_redirect_response=False)
+        self.assertRedirects(resp, "/shopify/setup/", fetch_redirect_response=False)
         args, kwargs = post.call_args
         self.assertEqual(args[0], f"https://{SHOP}/admin/oauth/access_token")
         self.assertEqual(kwargs["data"]["code"], "authcode")
@@ -264,3 +264,23 @@ class TokenRefreshTests(TestCase):
     def test_manual_connection_without_refresh_token_keeps_old_behaviour(self):
         conn = self.make(refresh_token="", token_expires_at=None, access_token="static")
         self.assertEqual(svc.get_access_token(conn), "static")
+
+
+class ShopifySetupPageTests(TestCase):
+    def test_setup_requires_installed_session(self):
+        self.assertEqual(self.client.get("/shopify/setup/").status_code, 400)
+
+    @override_settings(SHOPIFY_CLIENT_ID="cid123")
+    def test_setup_page_has_activation_link_and_dashboard_link(self):
+        merchant = ApiToken.objects.create(label="S", image_quota=1)
+        conn = ShopifyConnection.objects.create(merchant=merchant, shop_domain=SHOP, refresh_token="r")
+        session = self.client.session
+        session[CONNECTION_SESSION_KEY] = conn.pk
+        session.save()
+        res = self.client.get("/shopify/setup/")
+        html = res.content.decode()
+        self.assertEqual(res.status_code, 200)
+        self.assertIn(f"https://{SHOP}/admin/themes/current/editor?context=apps&amp;activateAppId=cid123/peplo_embed", html)
+        self.assertIn("App embeds", html)
+        self.assertIn("Online Store", html)
+        self.assertIn('href="/shopify/portal/"', html)
