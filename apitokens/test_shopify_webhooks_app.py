@@ -246,3 +246,16 @@ class PrivacyTests(AppWebhookBase):
 
     def test_shop_redact_unknown_shop_is_200(self):
         self.assertEqual(self.post("shop/redact", {"shop_domain": "x.myshopify.com"}, shop="x.myshopify.com").status_code, 200)
+
+
+class NoTrailingSlashTests(AppWebhookBase):
+    def test_url_without_trailing_slash_is_served_not_redirected(self):
+        body = json.dumps({"shop_domain": SHOP}).encode()
+        resp = self.client.post(
+            "/webhooks/shopify/app", data=body, content_type="application/json",
+            HTTP_X_SHOPIFY_HMAC_SHA256=sign(body), HTTP_X_SHOPIFY_TOPIC="app/uninstalled",
+            HTTP_X_SHOPIFY_SHOP_DOMAIN=SHOP,
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.connection.refresh_from_db()
+        self.assertFalse(self.connection.is_active)

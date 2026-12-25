@@ -26,6 +26,9 @@ urlpatterns = [
     path("widget/zid-key/", widget_views.zid_store_key, name="widget-zid-key"),
     # webhooks التطبيق العام (خصوصية، uninstall، اشتراكات) — قبل مسار <token> حتى ما يبتلعها.
     path("webhooks/shopify/app/", shopify_webhooks.app_webhook, name="shopify-app-webhook"),
+    # Shopify strips the trailing slash from the subscription URI and does not
+    # follow redirects, so the no-slash form must answer directly (no 301).
+    path("webhooks/shopify/app", shopify_webhooks.app_webhook),
     path("shopify/app/", shopify_views.launch, name="shopify-app"),
     path("shopify/install/", shopify_views.launch, name="shopify-install"),
     path("shopify/callback/", shopify_views.callback, name="shopify-callback"),

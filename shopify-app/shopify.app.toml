@@ -5,7 +5,7 @@
 # you from your Partner / Dev Dashboard app, then keep the rest of this file.
 
 # Placeholder: the app's Client ID from the Dev Dashboard / Partner Dashboard.
-client_id = "REPLACE_WITH_CLIENT_ID"
+client_id = "588b4e38ebe8f7e2a4c4f02179fd5d46"
 name = "PEPLO"
 # Placeholder: your PEPLO server base URL (same value as SITE_BASE_URL).
 application_url = "https://peplo-ai.com/shopify/app/"
@@ -28,3 +28,7 @@ api_version = "2026-07"
   topics = ["app/uninstalled", "app_subscriptions/update"]
   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
   uri = "https://peplo-ai.com/webhooks/shopify/app/"
+
+[legal_compliance]
+buyer_privacy_policy_url = "https://peplo-ai.com/privacy/"
+buyer_terms_of_service_url = "https://peplo-ai.com/terms/"
